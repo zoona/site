@@ -2,6 +2,11 @@
   // Cloudflare Workers 정적 자산 배포 설정. public/은 Quartz 빌드 결과.
   "name": "site",
   "compatibility_date": "2026-12-01",
+  // zoona.com과 www를 이 사이트에 연결한다. DNS 레코드와 인증서는 Cloudflare가 만든다.
+  "routes": [
+    { "pattern": "zoona.com", "custom_domain": true },
+    { "pattern": "www.zoona.com", "custom_domain": true }
+  ],
   "build": {
     "command": "npx quartz plugin install && npx quartz build"
   },
