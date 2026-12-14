@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 470" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="17">
+<rect width="1100" height="470" fill="#fff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#555"/></marker></defs>
+<g stroke="#555" stroke-width="1.5" fill="none" marker-end="url(#a)">
+<path d="M190 150H238"/><path d="M420 150H468"/><path d="M650 150H698"/><path d="M880 150H928"/>
+</g>
+<!-- 1 image -->
+<text x="100" y="40" text-anchor="middle" font-weight="700">1. image</text>
+<rect x="20" y="70" width="160" height="160" fill="#eef2f7" stroke="#445"/>
+<g stroke="#99a" stroke-width="1"><path d="M60 70V230M100 70V230M140 70V230M20 110H180M20 150H180M20 190H180"/></g>
+<rect x="60" y="70" width="40" height="40" fill="#2f6feb" opacity=".85"/>
+<text x="100" y="258" text-anchor="middle" fill="#445">224 x 224 px</text>
+<text x="100" y="282" text-anchor="middle" fill="#445">16 x 16 px씩 자름</text>
+<!-- 2 patches -->
+<text x="330" y="40" text-anchor="middle" font-weight="700">2. patch 196개</text>
+<g fill="#eef2f7" stroke="#445"><rect x="250" y="130" width="40" height="40"/><rect x="298" y="130" width="40" height="40"/><rect x="370" y="130" width="40" height="40"/></g>
+<rect x="298" y="130" width="40" height="40" fill="#2f6feb" opacity=".85"/>
+<text x="354" y="156" text-anchor="middle" fill="#445">…</text>
+<text x="330" y="258" text-anchor="middle" fill="#445">14 x 14 = 196개</text>
+<text x="330" y="282" text-anchor="middle" fill="#445">patch 하나가 단어 하나</text>
+<!-- 3 vectors -->
+<text x="560" y="40" text-anchor="middle" font-weight="700">3. vector로 변환</text>
+<g fill="#fff" stroke="#445"><rect x="480" y="92" width="34" height="116"/><rect x="522" y="92" width="34" height="116"/><rect x="564" y="92" width="34" height="116"/><rect x="606" y="92" width="34" height="116"/></g>
+<rect x="480" y="92" width="34" height="116" fill="#f2a33a" opacity=".85" stroke="#445"/>
+<rect x="564" y="92" width="34" height="116" fill="#2f6feb" opacity=".85" stroke="#445"/>
+<text x="497" y="84" text-anchor="middle" font-size="14" fill="#a05a00">class</text>
+<text x="560" y="258" text-anchor="middle" fill="#445">펼친 뒤 행렬을 곱해 vector로</text>
+<text x="560" y="282" text-anchor="middle" fill="#445">+ position embedding</text>
+<text x="560" y="306" text-anchor="middle" fill="#a05a00">맨 앞에 class token 추가</text>
+<!-- 4 encoder -->
+<text x="790" y="40" text-anchor="middle" font-weight="700">4. Transformer encoder</text>
+<rect x="710" y="80" width="160" height="140" rx="10" fill="#f5f6f8" stroke="#445"/>
+<text x="790" y="130" text-anchor="middle">self-attention</text>
+<text x="790" y="158" text-anchor="middle">+ MLP</text>
+<text x="790" y="192" text-anchor="middle" fill="#445" font-size="15">여러 층 반복</text>
+<text x="790" y="258" text-anchor="middle" fill="#445">convolution 없음</text>
+<text x="790" y="282" text-anchor="middle" fill="#445">patch 전체에 attention</text>
+<!-- 5 out -->
+<text x="1010" y="40" text-anchor="middle" font-weight="700">5. 분류</text>
+<rect x="940" y="92" width="34" height="116" fill="#f2a33a" opacity=".85" stroke="#445"/>
+<path d="M980 150H1012" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="1018" y="128" width="70" height="44" rx="8" fill="#fff" stroke="#445"/>
+<text x="1053" y="156" text-anchor="middle">고양이</text>
+<text x="1010" y="258" text-anchor="middle" fill="#445">class token 자리의</text>
+<text x="1010" y="282" text-anchor="middle" fill="#445">출력만 보고 판정</text>
+<text x="550" y="370" text-anchor="middle" fill="#445" font-size="15">224 px는 논문의 사전학습 해상도, 196개는 거기서 계산한 값, "고양이"는 예시 라벨이다.</text>
+<text x="550" y="396" text-anchor="middle" fill="#445" font-size="15">파란 칸은 같은 patch 하나가 단계마다 바뀌는 모습, 주황 칸은 class token이다.</text>
+</svg>
