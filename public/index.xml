@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+<channel>
+  <title>zoona.com</title>
+  <link>https://zoona.com/</link>
+  <description>AI로 일하고 드론을 날립니다. 찍은 영상과 사진, 만든 음악, 다녀온 곳, 본 영화를 적어 둡니다.</description>
+  <language>ko</language>
+  <lastBuildDate>Mon, 14 Dec 2026 00:00:00 +0900</lastBuildDate>
+  <item>
+    <title>Vision Transformer (ViT)</title>
+    <link>https://zoona.com/ai/vit/</link>
+    <guid isPermaLink="true">https://zoona.com/ai/vit/</guid>
+    <pubDate>Mon, 14 Dec 2026 00:00:00 +0900</pubDate>
+    <description>image를 16x16 patch로 잘라 Transformer encoder로 분류하는 방법과 데이터 크기의 관계</description>
+  </item>
+  <item>
+    <title>NPU와 GPU</title>
+    <link>https://zoona.com/ai/npu-gpu/</link>
+    <guid isPermaLink="true">https://zoona.com/ai/npu-gpu/</guid>
+    <pubDate>Mon, 14 Dec 2026 00:00:00 +0900</pubDate>
+    <description>신경망 전용 칩이 GPU와 다른 점, 추론에 맞춘 이유, 가격과 전력</description>
+  </item>
+  <item>
+    <title>트랜스포머 동작 원리</title>
+    <link>https://zoona.com/ai/transformer/</link>
+    <guid isPermaLink="true">https://zoona.com/ai/transformer/</guid>
+    <pubDate>Sun, 06 Dec 2026 00:00:00 +0900</pubDate>
+    <description>토큰, 임베딩, attention, MLP가 다음 토큰 하나를 예측하기까지</description>
+  </item>
+  <item>
+    <title>머신러닝 알고리즘 5가지</title>
+    <link>https://zoona.com/ai/ml-algorithms/</link>
+    <guid isPermaLink="true">https://zoona.com/ai/ml-algorithms/</guid>
+    <pubDate>Tue, 01 Dec 2026 00:00:00 +0900</pubDate>
+    <description>Linear regression부터 KNN까지, 같은 좌표 위에 그리는 모양 비교</description>
+  </item>
+</channel>
+</rss>

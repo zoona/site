@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>zoona.com</title>
+<meta name="description" content="AI로 일하고 드론을 날립니다. 찍은 영상과 사진, 만든 음악, 다녀온 곳, 본 영화를 적어 둡니다.">
+<link rel="canonical" href="https://zoona.com/">
+<meta property="og:site_name" content="zoona.com">
+<meta property="og:type" content="website">
+<meta property="og:title" content="zoona.com">
+<meta property="og:description" content="AI로 일하고 드론을 날립니다. 찍은 영상과 사진, 만든 음악, 다녀온 곳, 본 영화를 적어 둡니다.">
+<meta property="og:url" content="https://zoona.com/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="color-scheme" content="light dark">
+<link rel="alternate" type="application/rss+xml" title="zoona.com" href="/index.xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script src="/static/theme.js?v=63dba154e6"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/static/base.css?v=7fa2761ef2">
+
+<link rel="stylesheet" href="/static/home.css?v=340816f815">
+</head>
+<body>
+<noscript><div class="noscript"><p>이 화면은 JavaScript가 필요합니다.</p><a href="/ai/">AI</a></div></noscript>
+
+<div id="stage" aria-hidden="true"></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="dom" aria-hidden="true"></div>
+<div id="cards" aria-hidden="true"></div>
+
+<header class="top">
+  <a class="name" href="/">Zoona</a>
+  <nav class="dots" aria-label="전시실"></nav>
+  <button class="about" type="button" aria-haspopup="dialog">About</button>
+</header>
+
+<section class="cap" aria-live="polite">
+  <h1 id="title"></h1>
+  <div class="row">
+    <div class="meta">
+      <div class="idx"><b id="num">01</b><span id="ko"></span></div>
+      <p class="desc" id="desc"></p>
+      <p class="fig" id="fig"></p>
+    </div>
+    <button class="enter" id="enter" type="button"><span id="enterTxt">들어가기</span><span class="ln" aria-hidden="true"></span></button>
+  </div>
+</section>
+
+<div class="count" aria-hidden="true"><span id="cnum">01</span><span class="bar"><i id="cbar"></i></span><span>07</span></div>
+<div class="hint" id="hint">휠, 끌기, 화살표 키로 넘깁니다. Enter로 들어갑니다.</div>
+
+<section class="soon" id="soon" role="dialog" aria-modal="true" aria-labelledby="soonT">
+  <div class="veil"></div>
+  <div class="in">
+    <h2 id="soonT"></h2>
+    <p>준비 중입니다.</p>
+    <p class="sub" id="soonSub"></p>
+    <button class="enter back" id="back" type="button"><span class="ln" aria-hidden="true"></span><span>전시실 목록</span></button>
+  </div>
+</section>
+
+<section class="aboutp" id="about" role="dialog" aria-modal="true" aria-label="소개">
+  <button class="close" id="aboutClose" type="button">Close</button>
+  <div class="in">
+    <p class="lead">Seven rooms: AI, flight, footage, stills, music, travel, cinema.</p>
+    <p class="ko">AI로 일하고 드론을 날립니다. 찍은 영상과 사진, 만든 음악, 다녀온 곳, 본 영화를 적어 둡니다.</p>
+    <ol id="aboutList"></ol>
+  </div>
+</section>
+
+<script type="application/json" id="rooms-data">[{"key": "ai", "en": "AI", "ko": "AI", "desc": "업무로 쓰는 AI 기술을 논문과 영상으로 공부하고 정리한 글", "fig": "그림: 문장 속 token 11개 사이의 attention 가중치", "meta": "글 4편", "href": "/ai/"}, {"key": "flight", "en": "Flight", "ko": "비행", "desc": "FPV 드론 비행 기록과 연습", "fig": "그림: 조종 입력을 흉내 낸 데이터로 계산한 비행 궤적", "sub": "비행 영상과 기록을 고르고 있습니다."}, {"key": "footage", "en": "Footage", "ko": "영상", "desc": "직접 찍고 편집한 영상", "fig": "그림: 컷 길이를 박자에 맞춘 편집 타임라인", "sub": "편집한 영상을 고르고 있습니다."}, {"key": "stills", "en": "Stills", "ko": "사진", "desc": "카메라로 찍은 사진", "fig": "그림: 조리개 값에 따라 열리고 닫히는 날 9개, 같은 노출의 셔터 속도", "sub": "사진을 고르고 있습니다."}, {"key": "music", "en": "Music", "ko": "음악", "desc": "만든 음악과 생성 모델로 만든 노래", "fig": "그림: 화음 네 개가 반복되는 곡의 주파수 분포를 시간 순으로 쌓은 것", "sub": "만든 곡을 고르고 있습니다."}, {"key": "travel", "en": "Travel", "ko": "여행", "desc": "다녀온 곳과 경로", "fig": "그림: 서울에서 나간 경로 9개", "sub": "다녀온 곳의 기록을 정리하고 있습니다."}, {"key": "cinema", "en": "Cinema", "ko": "영화", "desc": "본 영화와 메모", "fig": "그림: 영화 한 편의 프레임 평균색 720개", "sub": "본 영화의 메모를 정리하고 있습니다."}]</script>
+<script src="/static/art.js?v=4c02998b1f"></script>
+<script src="/static/home.js?v=9bf04cfaa3"></script>
+</body>
+</html>

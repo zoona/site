@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>트랜스포머 동작 원리 — zoona.com</title>
+<meta name="description" content="토큰, 임베딩, attention, MLP가 다음 토큰 하나를 예측하기까지">
+<link rel="canonical" href="https://zoona.com/ai/transformer/">
+<meta property="og:site_name" content="zoona.com">
+<meta property="og:type" content="article">
+<meta property="og:title" content="트랜스포머 동작 원리">
+<meta property="og:description" content="토큰, 임베딩, attention, MLP가 다음 토큰 하나를 예측하기까지">
+<meta property="og:url" content="https://zoona.com/ai/transformer/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="color-scheme" content="light dark">
+<link rel="alternate" type="application/rss+xml" title="zoona.com" href="/index.xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script src="/static/theme.js?v=63dba154e6"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/static/base.css?v=7fa2761ef2">
+
+<meta property="article:published_time" content="2026-12-06">
+<link rel="stylesheet" href="/static/article.css?v=154b9fec62">
+</head>
+<body>
+<header class="top">
+  <a href="/">Zoona</a>
+  <a class="back" href="/ai/"><span class="ln" aria-hidden="true"></span>AI</a>
+</header>
+
+<div class="page">
+  <article>
+    <header class="head grid">
+      <p class="kicker"><a href="/ai/">AI</a>영상 해설</p>
+      <h1>트랜스포머 동작 원리</h1>
+      <p class="dek">토큰, 임베딩, attention, MLP가 다음 토큰 하나를 예측하기까지</p>
+    </header>
+
+    <div class="layout grid">
+      <aside class="rail" aria-label="글 정보">
+        <div class="rail-inner">
+          <dl class="meta">
+            <dt>날짜</dt><dd><time class="num" datetime="2026-12-06">2026.12.06</time></dd>
+          </dl>
+          <nav class="toc" aria-label="이 글의 절">
+            <h2>차례</h2>
+            <ol>
+              <li><a href="#요약">요약</a></li>
+              <li><a href="#영상-구간">영상 구간</a></li>
+              <li><a href="#rnn과의-차이">RNN과의 차이</a></li>
+              <li><a href="#임베딩이-바뀌는-과정">임베딩이 바뀌는 과정</a></li>
+              <li><a href="#attention">attention</a></li>
+              <li><a href="#head-층-mlp">head, 층, MLP</a></li>
+              <li><a href="#규모와-비용">규모와 비용</a></li>
+              <li><a href="#영상에-없는-내용">영상에 없는 내용</a></li>
+              <li><a href="#확인-질문">확인 질문</a></li>
+            </ol>
+          </nav>
+        </div>
+      </aside>
+
+      <div class="prose">
+<p>원본은 유튜브 채널 Kind of Burgundy의 <a href="https://www.youtube.com/watch?v=Pj70LdIwEpo" rel="noopener">Transformers explained in 12 minutes</a>다(2026-11-29, 12분 6초). 유튜브 자동 자막과 영상 설명을 읽고 정리했다. 영상 화면은 보지 않았다. 그림은 새로 그린 것이다.</p>
+<p>영상을 순서대로 옮기지 않고 개념별로 줄여 정리했다. 영상의 어느 구간에 무엇이 나오는지는 아래 &quot;영상 구간&quot; 표에 있다.</p>
+<h2 id="요약">요약</h2>
+<div class="table" tabindex="0" role="region" aria-label="요약 표">
+<table>
+<thead><tr><th scope="col">구성 요소</th><th scope="col">하는 일</th></tr></thead>
+<tbody>
+<tr><td>토큰</td><td>모델이 읽고 쓰는 단위. 짧은 단어 하나거나 긴 단어의 조각</td></tr>
+<tr><td>임베딩</td><td>토큰을 숫자 목록(벡터)으로 바꾼 것. 뜻이 비슷하면 가까이 놓인다</td></tr>
+<tr><td>positional encoding</td><td>토큰의 순서 정보를 임베딩에 더한 신호</td></tr>
+<tr><td>attention</td><td>모든 토큰이 다른 모든 토큰을 보고 누구에게서 정보를 가져올지 정한다</td></tr>
+<tr><td>MLP</td><td>문장에 없는 지식을 임베딩에 더한다</td></tr>
+<tr><td>층</td><td>attention과 MLP 한 묶음. 여러 번 쌓는다</td></tr>
+</tbody>
+</table>
+</div>
+<p>모델은 지금까지의 글을 읽고 다음 토큰 하나를 예측한다. 그 토큰을 붙이고 다시 예측한다. 답변 전체가 이 반복이다.</p>
+<h2 id="영상-구간">영상 구간</h2>
+<div class="table" tabindex="0" role="region" aria-label="영상 구간 표">
+<table>
+<thead><tr><th scope="col">시각</th><th scope="col">내용</th></tr></thead>
+<tbody>
+<tr><td>0:00</td><td>2017년 Google 논문 &quot;Attention Is All You Need&quot; 소개</td></tr>
+<tr><td>0:45</td><td>다음 토큰 예측의 반복</td></tr>
+<tr><td>1:35</td><td>이전 방식 RNN의 문제</td></tr>
+<tr><td>2:46</td><td>임베딩</td></tr>
+<tr><td>3:52</td><td>attention의 세 단계</td></tr>
+<tr><td>6:36</td><td>head와 층</td></tr>
+<tr><td>7:13</td><td>MLP와 지식</td></tr>
+<tr><td>8:23</td><td>병렬 처리와 규모</td></tr>
+<tr><td>9:21</td><td>번역기에서 GPT로</td></tr>
+<tr><td>10:34</td><td>계산 비용과 context window</td></tr>
+<tr><td>11:10</td><td>정리와 논문 제목의 유래</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="rnn과의-차이">RNN과의 차이</h2>
+<p>RNN은 토큰을 순서대로 하나씩 읽으며 요약 하나를 갱신했다. 그래서 두 가지가 안 됐다.</p>
+<ul>
+<li>멀리 떨어진 단어를 잇지 못한다. bank가 은행인지 강둑인지는 문장 끝의 river가 정하는데, 그 정보가 사이의 토큰을 거치며 사라진다.</li>
+<li>병렬로 돌지 못한다. 앞 토큰이 끝나야 다음 토큰을 처리하니 GPU의 동시 계산 능력을 쓰지 못한다.</li>
+</ul>
+<p>트랜스포머는 모든 토큰을 동시에 본다. 대신 순서 정보가 사라지므로 positional encoding을 임베딩에 먼저 더한다.</p>
+<h2 id="임베딩이-바뀌는-과정">임베딩이 바뀌는 과정</h2>
+<p>원 논문의 임베딩은 숫자 512개다. 뜻의 공간 안의 좌표로 볼 수 있다.</p>
+<p>처음에는 같은 토큰이 어느 문장에서나 같은 좌표를 갖는다. 층을 지나면서 이 좌표가 그 문장에서의 뜻에 맞는 자리로 옮겨 간다. 트랜스포머 전체가 이 옮기기를 하는 장치다.</p>
+<h2 id="attention">attention</h2>
+<p>예문은 &quot;The animal didn&#x27;t cross the street because it was too tired&quot;다. it이 무엇을 가리키는지를 세 단계로 푼다.</p>
+<ol>
+<li><div>토큰마다 query를 만든다. 무엇을 찾는지를 나타내는 벡터다.</div></li>
+<li><div>토큰마다 key를 만든다. 자기가 어떤 정보를 가졌는지를 나타내는 벡터다.</div></li>
+<li><div>it의 query를 모든 key와 비교해 점수를 내고 softmax로 합이 100%인 비율로 바꾼다.</div></li>
+</ol>
+<figure class="wide">
+<div class="fig-plate" tabindex="0" role="region" aria-label="그림, 좁은 화면에서는 가로로 밀어 볼 수 있음"><img src="/ai/transformer/img/attention-it.svg" alt="it이 animal과 street에 주목하는 비율" width="960" height="330" loading="lazy" decoding="async"></div>
+<figcaption><b>그림</b><span>it이 animal과 street에 주목하는 비율</span><span class="hint">좁은 화면에서는 그림을 옆으로 밀어 봅니다</span></figcaption>
+</figure>
+<p>it은 이 비율대로 다른 토큰의 value를 받아들이고, 임베딩이 animal 쪽으로 옮겨 간다. tired를 wide로 바꾸면 비율이 뒤집힌다.</p>
+<p>query, key, value를 만드는 규칙은 사람이 쓰지 않는다. 다음 토큰 예측을 반복하며 parameter가 조금씩 고쳐진 결과다.</p>
+<h2 id="head-층-mlp">head, 층, MLP</h2>
+<ul>
+<li>head: attention을 여러 개 동시에 돌린다. head마다 보는 관계가 다르다. 원 논문은 8개다.</li>
+<li>층: 이 묶음을 쌓는다. 원 논문 6층, GPT-3 96층.</li>
+<li>MLP: attention 뒤에 임베딩마다 따로 지난다. attention은 문장 안의 정보를 옮길 뿐이라 &quot;The Eiffel Tower is in&quot; 뒤의 Paris처럼 문장에 없는 지식은 여기서 더해진다. GPT-3는 parameter의 약 3분의 2가 MLP에 있다.</li>
+</ul>
+<h2 id="규모와-비용">규모와 비용</h2>
+<p>트랜스포머가 앞선 이유는 병렬 처리다. 원 논문의 가장 큰 모델은 GPU 8개로 3.5일 학습해 번역 기록을 넘었다. 병렬 구조는 데이터와 층을 늘리는 만큼 좋아졌다.</p>
+<p>원래 구조는 문장을 읽는 encoder와 번역문을 쓰는 decoder로 나뉜다. OpenAI가 2018년에 decoder만 남겨 다음 토큰 예측으로 학습시킨 것이 GPT다. parameter는 2017년 약 2억 개에서 GPT-3의 1,750억 개로 늘었다.</p>
+<p>비용도 같은 곳에서 나온다. 모든 토큰이 모든 토큰을 보므로 글이 두 배면 계산은 네 배다. 세 배면 아홉 배다. context window라는 한도가 있는 이유다.</p>
+<h2 id="영상에-없는-내용">영상에 없는 내용</h2>
+<p>정리하면서 덧붙인 것이고 원본에는 없다.</p>
+<ul>
+<li>75%와 17%는 설명용 값이다. 실제 모델의 head 하나가 이렇게 깔끔한 비율을 내는 것은 아니고, 여러 head와 층에 걸쳐 나뉘어 처리된다.</li>
+<li>query와 key를 &quot;질문&quot;과 &quot;이름표&quot;로 부르는 것은 비유다. 실제로는 임베딩에 행렬을 곱해 만든 벡터이고, 비교는 두 벡터의 내적이다.</li>
+<li>MLP가 사실을 저장한다는 것은 연구에서 지지받는 가설이다. 영상도 연구자들의 견해라고 밝힌다. 특정 사실이 어느 층에 있는지 찾아 고치는 연구가 이 가설에 기대고 있다.</li>
+<li>영상은 층 사이의 residual connection과 layer normalization을 다루지 않는다. attention과 MLP는 임베딩을 새로 만드는 것이 아니라 기존 값에 변화분을 더한다. 본문의 &quot;옮겨 간다&quot;가 이 더하기다.</li>
+<li>positional encoding이 없으면 단어는 같고 순서만 다른 두 문장(&quot;개가 사람을 물었다&quot;와 &quot;사람이 개를 물었다&quot;)이 모델에게 같은 입력이 된다.</li>
+<li>생성할 때는 토큰 하나를 만들 때마다 앞 토큰들의 key와 value를 다시 계산하지 않고 저장해 둔다. 이것이 KV cache다. 긴 대화에서 GPU 메모리가 늘어나는 주된 이유다.</li>
+<li>context window의 한도는 계산량만으로 정해지지 않는다. 학습할 때 본 길이, 메모리, 위치 정보를 넣는 방식도 영향을 준다. 원 논문의 positional encoding은 사인과 코사인 함수였고 지금 모델은 RoPE 같은 다른 방식을 많이 쓴다.</li>
+<li>decoder만 남긴 GPT 계열 외에 encoder만 남긴 BERT 계열도 있다. 문장을 분류하거나 임베딩을 뽑는 데 쓴다.</li>
+</ul>
+<h2 id="확인-질문">확인 질문</h2>
+<ul>
+<li>RNN의 두 가지 문제를 각각 한 문장으로 말할 수 있나요?</li>
+<li>query, key, value가 각각 무슨 역할인지 it 예문으로 설명할 수 있나요?</li>
+<li>&quot;The Eiffel Tower is in&quot; 다음에 Paris가 나오려면 attention과 MLP가 각각 무엇을 해야 하나요?</li>
+<li>입력 길이가 세 배가 되면 attention 계산은 몇 배가 되나요?</li>
+<li>positional encoding이 없으면 구분하지 못하는 두 문장의 예를 들 수 있나요?</li>
+</ul>
+      </div>
+    </div>
+  </article>
+
+  <section class="more grid" aria-labelledby="h-more">
+    <h2 id="h-more">AI의 다른 글</h2>
+    <ol>
+      <li><a href="/ai/vit/"><time class="num" datetime="2026-12-14">2026.12.14</time><span class="t">Vision Transformer (ViT)</span><span class="k">논문 해설</span></a></li>
+      <li><a href="/ai/npu-gpu/"><time class="num" datetime="2026-12-14">2026.12.14</time><span class="t">NPU와 GPU</span><span class="k">질문 정리</span></a></li>
+      <li><a href="/ai/ml-algorithms/"><time class="num" datetime="2026-12-01">2026.12.01</time><span class="t">머신러닝 알고리즘 5가지</span><span class="k">영상 해설</span></a></li>
+    </ol>
+  </section>
+
+  <footer class="colophon grid">
+    <span class="l"><a href="/">zoona.com</a>, <span class="num">2026</span></span>
+    <span class="r">발표 자료는 <a href="https://decks.zoona.com/">decks.zoona.com<span class="arr" aria-hidden="true">&#8599;</span></a></span>
+  </footer>
+</div>
+</body>
+</html>

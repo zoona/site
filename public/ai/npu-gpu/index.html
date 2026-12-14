@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NPU와 GPU — zoona.com</title>
+<meta name="description" content="신경망 전용 칩이 GPU와 다른 점, 추론에 맞춘 이유, 가격과 전력">
+<link rel="canonical" href="https://zoona.com/ai/npu-gpu/">
+<meta property="og:site_name" content="zoona.com">
+<meta property="og:type" content="article">
+<meta property="og:title" content="NPU와 GPU">
+<meta property="og:description" content="신경망 전용 칩이 GPU와 다른 점, 추론에 맞춘 이유, 가격과 전력">
+<meta property="og:url" content="https://zoona.com/ai/npu-gpu/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="color-scheme" content="light dark">
+<link rel="alternate" type="application/rss+xml" title="zoona.com" href="/index.xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script src="/static/theme.js?v=63dba154e6"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/static/base.css?v=7fa2761ef2">
+
+<meta property="article:published_time" content="2026-12-14">
+<link rel="stylesheet" href="/static/article.css?v=154b9fec62">
+</head>
+<body>
+<header class="top">
+  <a href="/">Zoona</a>
+  <a class="back" href="/ai/"><span class="ln" aria-hidden="true"></span>AI</a>
+</header>
+
+<div class="page">
+  <article>
+    <header class="head grid">
+      <p class="kicker"><a href="/ai/">AI</a>질문 정리</p>
+      <h1>NPU와 GPU</h1>
+      <p class="dek">신경망 전용 칩이 GPU와 다른 점, 추론에 맞춘 이유, 가격과 전력</p>
+    </header>
+
+    <div class="layout grid">
+      <aside class="rail" aria-label="글 정보">
+        <div class="rail-inner">
+          <dl class="meta">
+            <dt>날짜</dt><dd><time class="num" datetime="2026-12-14">2026.12.14</time></dd>
+          </dl>
+          <nav class="toc" aria-label="이 글의 절">
+            <h2>차례</h2>
+            <ol>
+              <li><a href="#요약">요약</a></li>
+              <li><a href="#npu라는-이름이-가리키는-두-종류">NPU라는 이름이 가리키는 두 종류</a></li>
+              <li><a href="#신경망-계산의-모양">신경망 계산의 모양</a></li>
+              <li><a href="#gpu의-계산-방식">GPU의 계산 방식</a></li>
+              <li><a href="#npu의-구조-차이">NPU의 구조 차이</a></li>
+              <li><a href="#동작-순서">동작 순서</a></li>
+              <li><a href="#추론에-특화된-이유">추론에 특화된 이유</a></li>
+              <li><a href="#가격">가격</a></li>
+              <li><a href="#tops와-tflops">TOPS와 TFLOPS</a></li>
+              <li><a href="#llm-추론과-memory">LLM 추론과 memory</a></li>
+              <li><a href="#미확인-항목">미확인 항목</a></li>
+              <li><a href="#확인-질문">확인 질문</a></li>
+              <li><a href="#출처">출처</a></li>
+            </ol>
+          </nav>
+        </div>
+      </aside>
+
+      <div class="prose">
+<p>영상 해설이 아니라 소유자 질문(GPU와의 차이, 주요 특징, 가격, 추론 특화 이유, 동작 방식)에 답하려고 쓴 문서다.</p>
+<p>근거는 두 종류다. 제품 수치와 제조사 주장은 2026-12-14에 검색으로 확인했고 맨 아래 출처에 있다. 대부분 제조사 발표값이고, 독립 기관이 같은 조건에서 잰 비교는 찾지 못했다. 칩 구조와 학습, 추론에 관한 일반 설명은 기억으로 썼고 따로 확인하지 않았다. 그중 특히 불확실한 곳은 문장에 표시했다.</p>
+<h2 id="요약">요약</h2>
+<div class="table" tabindex="0" role="region" aria-label="요약 표">
+<table>
+<thead><tr><th scope="col">질문</th><th scope="col">답</th></tr></thead>
+<tbody>
+<tr><td>NPU</td><td>신경망 계산(행렬 곱과 덧셈의 반복)을 하도록 만든 칩. 다른 일은 못 하거나 느림</td></tr>
+<tr><td>GPU와의 차이</td><td>GPU는 프로그램을 짜서 무엇이든 병렬로 돌리는 범용 칩. NPU는 할 수 있는 일을 줄이고 그 면적과 전력을 신경망 계산에 씀</td></tr>
+<tr><td>추론 특화 이유</td><td>추론은 배포한 모델의 계산 내용이 정해져 있고 낮은 정밀도로 되는 경우가 많음. 학습은 대체로 그렇지 않음</td></tr>
+<tr><td>가격</td><td>같은 처리량에 전기를 덜 쓴다는 것이 제조사의 주된 주장. 칩 값과 운영까지 합친 비용이 싼지는 조건에 따라 다름</td></tr>
+</tbody>
+</table>
+</div>
+<figure class="wide">
+<div class="fig-plate" tabindex="0" role="region" aria-label="그림, 좁은 화면에서는 가로로 밀어 볼 수 있음"><img src="/ai/npu-gpu/img/npu-inference.svg" alt="학습과 추론의 계산 차이, NPU가 모델을 실행하기까지" width="960" height="560" loading="lazy" decoding="async"></div>
+<figcaption><b>그림</b><span>학습과 추론의 계산 차이, NPU가 모델을 실행하기까지</span><span class="hint">좁은 화면에서는 그림을 옆으로 밀어 봅니다</span></figcaption>
+</figure>
+<h2 id="npu라는-이름이-가리키는-두-종류">NPU라는 이름이 가리키는 두 종류</h2>
+<p>NPU(Neural Processing Unit)는 표준 규격이 아니라 부르는 이름이다. 크기가 전혀 다른 두 종류를 같이 가리킨다.</p>
+<div class="table" tabindex="0" role="region" aria-label="NPU라는 이름이 가리키는 두 종류 표">
+<table class="t-wide">
+<thead><tr><th scope="col">종류</th><th scope="col">위치</th><th scope="col">예</th><th scope="col">전력</th></tr></thead>
+<tbody>
+<tr><td>기기 안 NPU</td><td>휴대폰, 노트북의 SoC(CPU, GPU 등을 한 칩에 모은 것) 안의 한 구역</td><td>Apple Neural Engine, Qualcomm Hexagon NPU</td><td>수 W</td></tr>
+<tr><td>서버용 NPU</td><td>데이터센터 서버에 꽂는 카드</td><td>FuriosaAI RNGD, Rebellions ATOM과 REBEL-Quad</td><td>수십~수백 W</td></tr>
+</tbody>
+</table>
+</div>
+<p>기기 안 NPU는 사진 보정, 음성 인식, 배경 흐림 같은 작은 모델을 배터리로 돌리는 용도다. 서버용 NPU는 LLM(ChatGPT 같은 대형 언어 모델)의 추론을 GPU 대신 맡는 용도다. 한국 뉴스에서 &quot;NPU가 GPU를 대체한다&quot;고 할 때는 서버용을 말한다.</p>
+<p>Google이 자체 설계한 TPU(Tensor Processing Unit)처럼 NPU라고 부르지 않지만 같은 부류인 칩도 있다. 이런 칩을 묶어 AI 가속기 또는 AI ASIC(한 가지 용도로 만든 칩)이라고도 한다.</p>
+<h2 id="신경망-계산의-모양">신경망 계산의 모양</h2>
+<p>신경망이 하는 계산은 대부분 한 가지다. 숫자 묶음(vector)에 가중치 행렬을 곱하고 더한다. 이것을 층마다 반복한다. Transformer의 attention(token끼리 서로를 참고하는 계산)도 풀어 보면 행렬 곱이다(<a href="/ai/transformer/">트랜스포머 동작 원리</a>).</p>
+<p>곱하고 더하는 연산 하나를 MAC(multiply-accumulate)이라고 한다. LLM은 글을 token(단어나 단어 조각) 단위로 하나씩 만들어 내고, token 하나에 MAC이 수십억 번 넘게 일어난다(규모를 보이려는 어림이고 계산한 값이 아니다). 칩이 할 일은 둘이다. MAC을 최대한 많이 동시에 하는 것, 그리고 곱할 숫자를 memory에서 제때 가져오는 것이다.</p>
+<h2 id="gpu의-계산-방식">GPU의 계산 방식</h2>
+<p>GPU는 원래 게임 화면을 그리는 칩이다. 화면의 픽셀 수백만 개에 같은 계산을 동시에 하도록 작은 연산 코어를 수천 개 넣었다. 이 구조가 행렬 곱에도 맞아서 AI에 쓰이게 됐다.</p>
+<p>GPU는 프로그램을 받아 실행한다. 명령을 읽고 해석해 코어 묶음에 나눠 주는 회로, 어떤 프로그램이 와도 대응하는 캐시, 화면을 그리는 전용 회로가 들어 있다. 그래서 행렬 곱뿐 아니라 물리 시뮬레이션, 영상 인코딩, 새로 나온 연산까지 코드만 짜면 돌린다. NVIDIA의 CUDA가 이 코드를 짜는 도구이고 PyTorch 같은 프레임워크가 CUDA 위에서 돈다.</p>
+<p>요즘 데이터센터 GPU는 게임용 그대로가 아니다. 행렬 곱 전용 회로(Tensor Core)가 들어 있고 INT8, FP8 같은 낮은 정밀도 연산도 지원한다. GPU도 이미 AI 쪽으로 특화돼 왔다. &quot;GPU는 범용, NPU는 전용&quot;은 정도의 차이다.</p>
+<h2 id="npu의-구조-차이">NPU의 구조 차이</h2>
+<p>NPU는 &quot;신경망만 돌린다&quot;는 전제로 설계한다. GPU와 종류가 다른 칩이라기보다, 같은 방향으로 더 멀리 간 칩이다.</p>
+<ul>
+<li><strong>범용 회로를 줄임.</strong> 명령 해석과 분배, 그래픽 회로를 줄이고 그 면적을 MAC 회로 배열과 칩 안 memory에 쓴다. MAC 회로를 배열로 배치하고 한 회로의 결과가 옆 회로로 바로 전달되게 하는 설계가 흔하다. 이것으로 효율이 얼마나 오르는지는 제품마다 다르고, 공개된 값은 제조사 발표뿐이다.</li>
+<li><strong>낮은 정밀도를 기본 전제로 둠.</strong> 숫자 하나를 16bit나 32bit 부동소수점(FP16, FP32) 대신 8bit 정수(INT8)나 8bit 부동소수점(FP8)으로 다룬다. bit 수가 줄면 곱셈기 회로가 작아지고 memory에서 옮길 데이터도 준다(FP16에서 8bit로 가면 절반). 정밀도를 낮추는 변환이 quantization이다. GPU도 8bit 연산을 지원한다. 차이는 NPU가 처음부터 이것을 기준으로 회로를 짠다는 점이다.</li>
+<li><strong>데이터 이동을 줄임.</strong> 연산 회로 바로 옆에 작고 빠른 memory(SRAM)를 두고 자주 쓰는 값을 가까이에 둔다. 칩 전력에서 데이터 이동이 차지하는 몫이 크다는 것이 이 설계의 근거로 흔히 나오는 설명이다(확인하지 않은 통설).</li>
+<li><strong>실행 전에 정해 둠.</strong> 모델을 실행하기 전에 compiler가 연산을 어느 회로에서 어떤 순서로 할지, 값을 memory 어디에 둘지 정한다. 실행 중에 판단할 일이 적다.</li>
+</ul>
+<p>대가도 있다.</p>
+<ul>
+<li>그래픽과 범용 프로그래밍이 안 된다.</li>
+<li>compiler가 지원하지 않는 연산이 모델에 하나라도 있으면 그 부분은 CPU로 넘겨야 하고 느려진다.</li>
+<li>quantization으로 정확도가 떨어질 수 있다. 모델에 따라 보정 작업이 필요하다.</li>
+</ul>
+<h2 id="동작-순서">동작 순서</h2>
+<ol>
+<li><div>GPU로 모델을 학습한다. 가중치가 정해진다.</div></li>
+<li><div>NPU 제조사의 compiler가 모델을 읽는다. 층을 합치고, quantization을 하고, 연산 배치와 순서를 정한다.</div></li>
+<li><div>결과물을 NPU에 올린다. 가중치는 카드의 memory에 놓인다.</div></li>
+<li><div>입력이 들어오면 가중치를 memory에서 읽어 MAC 배열에 넣고, 층을 차례로 지나 출력을 낸다. 이 forward 계산을 요청마다 반복한다. LLM은 token 하나를 만들 때마다 한 번씩 반복한다.</div></li>
+</ol>
+<p>2번이 NPU를 쓰기 어려운 지점이다. GPU는 PyTorch 코드가 거의 그대로 돈다. NPU는 제조사 compiler가 그 모델을 지원해야 하고, 새 구조의 모델이 나오면 compiler가 따라올 때까지 기다려야 한다.</p>
+<h2 id="추론에-특화된-이유">추론에 특화된 이유</h2>
+<p>학습과 추론은 같은 모델을 쓰지만 계산이 다르다.</p>
+<div class="table" tabindex="0" role="region" aria-label="추론에 특화된 이유 표">
+<table class="t-wide">
+<thead><tr><th scope="col">항목</th><th scope="col">추론</th><th scope="col">학습</th></tr></thead>
+<tbody>
+<tr><td>계산 방향</td><td>입력에서 출력으로(forward)</td><td>forward 뒤에 오차를 거꾸로 보내며(backward) 가중치를 고침</td></tr>
+<tr><td>보관할 값</td><td>다음 계산에 쓸 값만</td><td>모든 층의 중간값을 backward가 끝날 때까지</td></tr>
+<tr><td>정밀도</td><td>8bit로 내려도 정확도 손실이 작은 모델이 많음</td><td>주로 16bit 이상</td></tr>
+<tr><td>계산 내용</td><td>배포한 모델 하나에서는 정해져 있음</td><td>연구자가 구조와 방법을 계속 바꿈</td></tr>
+<tr><td>가중치</td><td>읽기만 함</td><td>매 단계 다시 씀</td></tr>
+<tr><td>칩 사이 통신</td><td>카드 하나나 몇 장으로 되는 경우가 많음</td><td>수백~수천 장이 값을 계속 주고받음</td></tr>
+</tbody>
+</table>
+</div>
+<p>학습에서 정밀도가 문제인 이유는 이렇다. 학습은 가중치를 한 번에 아주 조금씩 고친다. 숫자를 표현하는 bit가 적으면 그 작은 변화가 표현할 수 있는 가장 작은 단위보다 작아져 0으로 사라진다. 그러면 가중치가 움직이지 않는다. 추론은 이미 정해진 가중치로 계산만 하므로 작은 오차가 쌓여도 답이 크게 달라지지 않는 경우가 많다. 다만 FP8로 학습하는 방법도 나와 있다고 알고 있다(확인하지 않음). 16bit 이상이 꼭 필요하다는 뜻은 아니다.</p>
+<p>추론은 NPU가 전제한 조건(정해진 계산, 낮은 정밀도, 읽기만 하는 가중치)에 대체로 맞는다. 학습은 대부분 맞지 않는다. 새 연산과 새 방법이 계속 나오고, 칩 수천 장을 빠른 통신으로 묶어야 한다. 범용이고 소프트웨어와 통신 장비가 갖춰진 GPU가 유리하다.</p>
+<p>&quot;NPU는 학습을 못 한다&quot;는 원리상의 한계가 아니라 설계 선택이다. 2026-12-14 검색에서 IBM 등의 설명 글은 Huawei Ascend를 학습도 지원하는 서버용 칩의 예로 들었다. Google TPU도 학습에 쓰인다고 알고 있지만 확인하지 않았다.</p>
+<p>시장 쪽 이유도 있다(이 문단은 기억으로 쓴 일반론이다). 학습은 모델 하나에 한 번 하고, 추론은 서비스하는 동안 계속 한다. 사용자가 늘수록 추론 비용이 커져서 추론 전용 칩의 수요가 생긴다. 학습 쪽은 NVIDIA와 CUDA의 점유율이 높아 새 회사가 들어갈 자리가 추론 쪽에 있다.</p>
+<h2 id="가격">가격</h2>
+<p>&quot;NPU가 싸다&quot;는 말에는 칩 값, 전기, 운영까지 합친 비용 세 가지가 섞여 있다.</p>
+<h3 id="칩-값">칩 값</h3>
+<p>FuriosaAI는 RNGD 가격을 공개하지 않는다. 2024년 Hot Chips(반도체 학회)에서 카드 한 장에 1만 달러쯤이라는 비공식 이야기가 돌았다는 내용이 검색 요약에 있었는데, 어느 기사인지는 특정하지 못했다. NVIDIA H100 가격은 확인하지 않았다(수만 달러로 알려져 있다).</p>
+<p>카드 한 장의 성능이 다르므로 장당 가격만 비교하면 의미가 없다. The Register는 RNGD 카드 한 장의 성능이 H100에 못 미친다고 썼다. 비교 단위는 &quot;같은 처리량을 내는 데 드는 돈&quot;이어야 한다.</p>
+<p>칩 값이 어떻게 정해지는지도 변수다. NVIDIA GPU 가격에는 높은 마진이 들어 있다고 알려져 있어 후발 회사가 더 낮게 부를 여지가 있다. 반대로 칩 설계비는 판매량으로 나눠야 하는데 NPU 회사는 판매량이 적다. 어느 쪽이 큰지는 확인하지 못했다(이 문단은 추론이다).</p>
+<h3 id="전기">전기</h3>
+<p>제조사 주장의 대부분이 전력 효율이다.</p>
+<div class="table" tabindex="0" role="region" aria-label="전기 표">
+<table class="t-wide">
+<thead><tr><th scope="col">칩</th><th scope="col">전력</th><th scope="col">memory</th><th scope="col">출처</th></tr></thead>
+<tbody>
+<tr><td>FuriosaAI RNGD</td><td>TDP 180 W (2024년 발표 때는 150 W)</td><td>HBM3 48 GB</td><td>제조사 자료</td></tr>
+<tr><td>Rebellions ATOM</td><td>85 W 미만</td><td>16 GB</td><td>제조사 자료</td></tr>
+<tr><td>Rebellions REBEL-Quad</td><td>600 W 미만</td><td>HBM3 144 GB</td><td>제조사 자료와 보도</td></tr>
+<tr><td>NVIDIA H100</td><td>700 W. Chips and Cheese는 PCIe 카드형을 350 W로 적음</td><td>확인 안 함</td><td>FuriosaAI 비교표, Chips and Cheese</td></tr>
+</tbody>
+</table>
+</div>
+<p>TDP는 칩이 내는 열을 기준으로 한 설계 전력이다. HBM(High Bandwidth Memory)은 GPU와 서버용 NPU에 붙는 빠른 memory다. 이 표의 전력만 나란히 보면 안 된다. 카드 한 장의 성능과 형태가 서로 다르다. H100의 700 W가 어느 형태의 값인지도 확인하지 못했다.</p>
+<p>제조사가 내놓은 효율 주장은 둘이다.</p>
+<ul>
+<li>FuriosaAI(2024년): LLM을 돌릴 때 RNGD가 H100보다 전력당 성능이 3배.</li>
+<li>Rebellions: Llama 3.3 70B(FP8)에서 REBEL-Quad가 &quot;최상위 GPU&quot;보다 처리량 1.6배, 전력 절반. 어느 GPU인지는 밝히지 않았다.</li>
+</ul>
+<p>둘 다 제조사가 조건을 골라 잰 값이다.</p>
+<p>전력이 비용으로 이어지는 논리는 다음과 같다. 전기 요금, 냉각 설비, 건물에 들어오는 전력 용량이 대체로 W를 따라 커진다. 전력 용량이 정해진 건물에서는 W당 처리량이 그 건물이 낼 수 있는 처리량의 상한이다. 같은 처리량을 내는 데 드는 칩 값과 전력 비용의 합이 낮으면 몇 년 운영한 총비용(TCO)이 낮아진다.</p>
+<p>이 논리는 전력 비용이 총비용에서 큰 몫이라는 전제에 서 있다. GPU 서버는 칩 구매비가 전력비보다 큰 경우가 흔하다고 알고 있고, 그렇다면 전력을 절반으로 줄여도 총비용은 그만큼 줄지 않는다. 실제 비중은 확인하지 못했다.</p>
+<h3 id="운영까지-합친-비용">운영까지 합친 비용</h3>
+<p>NPU가 불리해지는 조건은 다음과 같다.</p>
+<ul>
+<li><strong>GPU 쪽 소프트웨어 개선.</strong> GPU용 추론 소프트웨어(vLLM 등)가 계속 빨라진다. 같은 GPU로 1년 뒤에 처리량이 더 나오면 효율 차이가 준다. NPU 쪽 compiler도 좋아지지만 개발 인력이 훨씬 적다.</li>
+<li><strong>모델 교체.</strong> 새 모델이 나올 때마다 NPU compiler 지원을 기다려야 하면 그 기간 칩이 쓰이지 않는다.</li>
+<li><strong>용도 변경.</strong> GPU는 추론 수요가 줄면 학습이나 다른 일에 돌릴 수 있다. 추론 전용 NPU는 그럴 수 없다.</li>
+<li><strong>엔지니어 비용.</strong> CUDA를 아는 사람은 많고 NPU 제조사 도구를 아는 사람은 적다.</li>
+</ul>
+<p>지원되는 모델 하나를 오래, 많이 돌리는 서비스에서는 NPU가 싸질 수 있다. 모델을 자주 바꾸거나 규모가 작으면 GPU가 싸다. &quot;NPU가 GPU보다 싸다&quot;를 일반 사실로 말할 근거는 찾지 못했다.</p>
+<h3 id="기기-안-npu">기기 안 NPU</h3>
+<p>사정이 다르다. 따로 파는 부품이 아니라 SoC 안의 한 구역이라 값이 칩 가격에 묻혀 있다. 쓰는 이유도 비용이 아니라 배터리다. 같은 모델을 CPU나 GPU로 돌리면 전력을 더 쓴다.</p>
+<h2 id="tops와-tflops">TOPS와 TFLOPS</h2>
+<p>기기 안 NPU의 성능은 주로 TOPS(Trillion Operations Per Second, 1초에 연산 1조 번)로 광고한다. Microsoft는 Copilot+ PC의 조건으로 NPU 40 TOPS 이상을 정했다. Qualcomm Snapdragon X Elite의 NPU는 45 TOPS다. Apple M4는 38 TOPS라는 값이 돌지만 Apple 공식 자료에서 확인하지 못했다.</p>
+<p>서로 다른 회사의 TOPS는 그대로 비교할 수 없다. 세는 기준이 회사마다 다르기 때문이다. 어느 정밀도(INT8인지 그보다 낮은지)로 재는지, MAC 하나를 연산 한 번으로 세는지 곱셈과 덧셈 두 번으로 세는지가 통일돼 있지 않다고 알고 있다(확인하지 않음).</p>
+<p>TOPS는 회로가 최대로 돌 때의 이론값이기도 하다. memory가 데이터를 제때 못 대면 실제 속도는 그보다 낮다.</p>
+<p>서버용 칩은 TFLOPS(1초에 부동소수점 연산 1조 번)를 많이 쓴다. RNGD가 FP8 기준 512 TFLOPS, REBEL-Quad가 2,048 TFLOPS라고 제조사가 밝혔다. 이것도 이론 최댓값이다.</p>
+<h2 id="llm-추론과-memory">LLM 추론과 memory</h2>
+<p>LLM 추론은 연산 속도보다 memory 속도에 묶이는 경우가 많다. 요청을 하나씩 처리하면 token 하나를 만들 때마다 가중치 거의 전체를 memory에서 읽어야 한다. 가중치가 수십 GB면 연산 회로가 아무리 빨라도 memory가 1초에 보낼 수 있는 양(bandwidth)이 속도를 정한다. 여러 요청을 묶어 한 번에 처리(batch)하면 가중치를 한 번 읽어 여러 요청에 쓰므로 이 부담이 나뉜다.</p>
+<p>LLM은 앞서 처리한 token의 중간값도 보관해 두고 다음 token을 만들 때 다시 읽는다. 이것이 KV cache다. 대화가 길수록 커진다. 그래서 LLM 추론은 위 표의 &quot;다음 계산에 쓸 값만 보관&quot;보다 memory를 더 쓴다.</p>
+<p>이 때문에 서버용 NPU도 GPU와 같은 HBM을 쓴다. 제조사 자료에 따르면 RNGD의 memory bandwidth는 1.5 TB/s, REBEL-Quad는 4.8 TB/s다.</p>
+<p>여기서 풀리지 않는 점이 하나 있다. memory가 속도를 정한다면 연산 회로를 효율적으로 만든 것만으로는 &quot;전력당 3배&quot;가 설명되지 않는다. 낮은 정밀도로 옮길 데이터가 주는 것, 칩 안 memory, 측정 조건 선택이 각각 얼마나 기여했는지는 제조사 자료 요약에서 찾지 못했다. HBM은 GPU와 똑같이 사 와야 하는 비싼 부품이라, NPU가 연산 회로에서 아낀 만큼 전체 비용이 줄지 않는 이유 중 하나일 것이다(추론이다).</p>
+<h2 id="미확인-항목">미확인 항목</h2>
+<ul>
+<li>H100의 가격, memory 용량, 700 W가 어느 형태의 값인지.</li>
+<li>Google TPU의 학습 사용, FP8 학습.</li>
+<li>데이터센터 총비용에서 전력이 차지하는 비중.</li>
+<li>제조사 효율 주장을 같은 조건에서 다시 잰 독립 자료.</li>
+<li>&quot;MAC 배열에서 결과가 옆 회로로 전달된다&quot;는 설명은 NPU 일반에 대한 것이다. 제품마다 내부 구조가 다르다. FuriosaAI는 RNGD가 행렬 곱보다 일반적인 연산(tensor contraction, 여러 차원의 숫자 배열끼리 곱해 합치는 연산)을 기본 단위로 쓴다고 발표했는데, 그 내용은 읽지 않았다.</li>
+<li>출처 링크는 검색 요약으로 읽었고 원문 전체를 읽지는 않았다.</li>
+</ul>
+<h2 id="확인-질문">확인 질문</h2>
+<ol>
+<li><div>NPU가 GPU에서 줄인 것은 무엇이고, 그 대가로 못 하게 된 일은 무엇인가요?</div></li>
+<li><div>정밀도를 낮추면 칩에서 줄어드는 것 두 가지는 무엇인가요?</div></li>
+<li><div>학습에서 낮은 정밀도가 문제가 되는 이유는 무엇인가요?</div></li>
+<li><div>전력 효율이 총비용을 낮춘다는 논리는 어떤 전제에 서 있나요?</div></li>
+<li><div>NPU가 GPU보다 비싸지는 조건 두 가지를 들 수 있나요?</div></li>
+<li><div>서로 다른 회사의 TOPS를 그대로 비교할 수 없는 이유는 무엇인가요?</div></li>
+</ol>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://furiosa.ai/rngd" rel="noopener">FuriosaAI RNGD 제품 페이지</a></li>
+<li><a href="https://www.theregister.com/2025/07/22/sk_furiosa_ai_lg/" rel="noopener">The Register, FuriosaAI와 LG (2025-07-22)</a></li>
+<li><a href="https://chipsandcheese.com/p/furiosaais-rngd-at-hot-chips-2024-accelerating-ai-with-a-more-flexible-primitive" rel="noopener">Chips and Cheese, Hot Chips 2024의 RNGD</a></li>
+<li><a href="https://www.synopsys.com/blogs/chip-design/energy-efficient-ai-accelerator-data-centers.html" rel="noopener">Synopsys 블로그, Rebellions REBEL-Quad</a></li>
+<li><a href="https://www.ddaily.co.kr/page/view/2025110416183269602" rel="noopener">디지털데일리, 리벨 쿼드 공개</a></li>
+<li><a href="https://www.ibm.com/think/topics/npu-vs-gpu" rel="noopener">IBM, NPU vs GPU</a></li>
+<li><a href="https://www.fluence.network/blog/npu-vs-gpu/" rel="noopener">Fluence, NPU vs GPU</a></li>
+<li><a href="https://support.microsoft.com/en-us/topic/windows-next-generation-ai-device-hardware-requirements-35782169-6eab-4d63-a5c5-c498c3037364" rel="noopener">Microsoft, Copilot+ PC 최소 사양</a></li>
+<li><a href="https://www.qualcomm.com/snapdragon-x-elite" rel="noopener">Qualcomm, Snapdragon X Elite</a></li>
+</ul>
+      </div>
+    </div>
+  </article>
+
+  <section class="more grid" aria-labelledby="h-more">
+    <h2 id="h-more">AI의 다른 글</h2>
+    <ol>
+      <li><a href="/ai/vit/"><time class="num" datetime="2026-12-14">2026.12.14</time><span class="t">Vision Transformer (ViT)</span><span class="k">논문 해설</span></a></li>
+      <li><a href="/ai/transformer/"><time class="num" datetime="2026-12-06">2026.12.06</time><span class="t">트랜스포머 동작 원리</span><span class="k">영상 해설</span></a></li>
+      <li><a href="/ai/ml-algorithms/"><time class="num" datetime="2026-12-01">2026.12.01</time><span class="t">머신러닝 알고리즘 5가지</span><span class="k">영상 해설</span></a></li>
+    </ol>
+  </section>
+
+  <footer class="colophon grid">
+    <span class="l"><a href="/">zoona.com</a>, <span class="num">2026</span></span>
+    <span class="r">발표 자료는 <a href="https://decks.zoona.com/">decks.zoona.com<span class="arr" aria-hidden="true">&#8599;</span></a></span>
+  </footer>
+</div>
+</body>
+</html>

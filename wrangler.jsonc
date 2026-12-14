@@ -1,5 +1,5 @@
 {
-  // Cloudflare Workers 정적 자산 배포 설정. public/은 Quartz 빌드 결과.
+  // Cloudflare Workers 정적 자산 배포 설정. public/은 미리 만들어 둔 정적 파일이라 빌드 명령이 없다.
   "name": "site",
   "compatibility_date": "2026-12-01",
   // routes를 적으면 workers.dev 주소가 기본으로 꺼지므로 켜 둔다.
@@ -9,9 +9,6 @@
     { "pattern": "zoona.com", "custom_domain": true },
     { "pattern": "www.zoona.com", "custom_domain": true }
   ],
-  "build": {
-    "command": "npx quartz plugin install && npx quartz build"
-  },
   "assets": {
     "directory": "./public",
     "html_handling": "auto-trailing-slash",
