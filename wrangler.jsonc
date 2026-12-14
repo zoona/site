@@ -1,0 +1,13 @@
+{
+  // Cloudflare Workers 정적 자산 배포 설정. public/은 Quartz 빌드 결과.
+  "name": "site",
+  "compatibility_date": "2026-12-01",
+  "build": {
+    "command": "npx quartz plugin install && npx quartz build"
+  },
+  "assets": {
+    "directory": "./public",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}
