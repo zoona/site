@@ -12,6 +12,15 @@
   var ART = ROOMS.map(function (r) { for (var k = 0; k < A.ROOMS.length; k++) if (A.ROOMS[k].key === r.key) return k; return 0; });
   var PAL = ROOMS.map(function (_, i) { return A.palette(theme, ART[i]); });
 
+  // 방문 통계(stats.js)에 알린다. stats.js가 없거나 꺼져 있어도 아무 일도 일어나지 않는다.
+  // name이 null이면 WebGL 준비 실패: 곧 ?gl=0으로 다시 열므로 다음 페이지가 보내도록 이 탭에 남긴다.
+  function stat(name, d) {
+    try {
+      if (name) dispatchEvent(new CustomEvent("zoona:" + name, { detail: d }));
+      else sessionStorage.setItem("zs-webgl", String(d && d.message || d).slice(0, 200));
+    } catch (e) {}
+  }
+
   /* ---------- WebGL 준비 ---------- */
   var glc = document.getElementById("gl"), gl = null;
   if (Q.get("gl") !== "0") {
@@ -110,7 +119,9 @@
     });
     gl.uniform1i(loc.tex, 0);
   }
-  if (MODE === "gl") { try { initGL(); } catch (e) { console.warn(e); MODE = "dom"; glc.style.display = "none"; location.replace(location.pathname + "?gl=0" + (Q.get("theme") ? "&theme=" + Q.get("theme") : "") + location.hash); } }
+  if (MODE === "gl") { try { initGL(); } catch (e) { console.warn(e); stat(null, e); MODE = "dom"; glc.style.display = "none"; location.replace(location.pathname + "?gl=0" + (Q.get("theme") ? "&theme=" + Q.get("theme") : "") + location.hash); } }
+  document.documentElement.setAttribute("data-gl", MODE === "gl" ? "1" : "0");
+  glc.addEventListener("webglcontextlost", function () { stat("webgl-error", { message: "webglcontextlost" }); });
   function sizeGL() { if (MODE !== "gl") return; glc.width = Math.round(L.vw * L.dpr); glc.height = Math.round(L.vh * L.dpr); gl.viewport(0, 0, glc.width, glc.height); }
 
   /* ---------- 상태 ---------- */
@@ -154,6 +165,8 @@
     dots.forEach(function (d, k) { d.setAttribute("aria-current", k === i ? "true" : "false"); });
     document.getElementById("enter").setAttribute("aria-label", r.en + " 전시실 들어가기");
     if (history.replaceState) history.replaceState(null, "", location.pathname + location.search + "#" + KEYS[i]);
+    document.documentElement.setAttribute("data-room", KEYS[i]);
+    stat("room", { key: KEYS[i] });
   }
   var nav = document.querySelector(".dots"), dots = [];
   ROOMS.forEach(function (r, i) {
@@ -255,6 +268,7 @@
   var soon = document.getElementById("soon");
   function enter(i) {
     if (S.enter || S.inRoom >= 0) return;
+    stat("enter", { key: KEYS[i] });
     S.target = i;
     if (reduced || MODE === "dom" && reduced) { arrive(i); return; }
     S.cur = S.target = i; // 정렬된 상태에서 시작

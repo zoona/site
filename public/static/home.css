@@ -104,6 +104,7 @@ body.entering .card { opacity: 0 !important; transition: opacity .35s ease; }
 .aboutp .in { max-width: 44em; }
 .aboutp p.lead { margin: 0; font-family: var(--serif); font-size: clamp(34px, 4.6vw, 64px); line-height: 1.08; letter-spacing: -0.015em; }
 .aboutp p.ko { margin: 22px 0 0; font-size: 17px; font-weight: 500; line-height: 1.7; max-width: 30em; }
+.aboutp p.note { margin: 14px 0 0; font-size: 13px; line-height: 1.6; max-width: 36em; opacity: .62; }
 .aboutp ol { list-style: none; margin: 34px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 26px; font-size: 13px; }
 .aboutp ol button { opacity: .7; } .aboutp ol button:hover { opacity: 1; }
 .aboutp ol span { font-variant-numeric: tabular-nums; opacity: .5; margin-right: .5em; }

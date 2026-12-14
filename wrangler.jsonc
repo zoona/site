@@ -1,7 +1,10 @@
 {
-  // Cloudflare Workers 정적 자산 배포 설정. public/은 미리 만들어 둔 정적 파일이라 빌드 명령이 없다.
+  // Cloudflare Workers 배포 설정. public/은 미리 만들어 둔 정적 파일이라 빌드 명령이 없다.
+  // src/worker.js와 public/은 개인 저장소의 build_site.py가 만든다. 여기서 직접 고치지 않는다.
   "name": "site",
   "compatibility_date": "2026-12-01",
+  // /api/*만 처리하는 Worker. 의존 패키지 없는 모듈 하나라 번들 단계가 필요 없다.
+  "main": "./src/worker.js",
   // routes를 적으면 workers.dev 주소가 기본으로 꺼지므로 켜 둔다.
   "workers_dev": true,
   // zoona.com과 www를 이 사이트에 연결한다. DNS 레코드와 인증서는 Cloudflare가 만든다.
@@ -11,7 +14,24 @@
   ],
   "assets": {
     "directory": "./public",
+    // Worker 안에서 정적 파일을 꺼낼 때 쓰는 이름. /api 밖의 요청이 Worker에 잘못 오면 이것으로 넘긴다.
+    "binding": "ASSETS",
+    // /api/*만 Worker를 먼저 거친다. 나머지는 Worker를 부르지 않고 정적 파일로 바로 나가며 무료이고 횟수 제한이 없다.
+    // 무료 플랜 하루 요청 한도를 넘기면 /api/*만 429가 되고 페이지는 그대로 나온다.
+    "run_worker_first": ["/api/*"],
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
-  }
+  },
+  // 방문 통계를 적는 Analytics Engine. 데이터셋은 첫 기록 때 저절로 만들어진다. 석 달 보관.
+  // 무료 플랜은 하루 10만 건까지 적는다. Worker 요청 한도도 하루 10만 건이고 요청 하나가 한 건만 적으므로 넘지 않는다.
+  "analytics_engine_datasets": [
+    { "binding": "STATS", "dataset": "zoona_stats" }
+  ],
+  // Rate Limiting 바인딩. Cloudflare 위치마다 1분에 600건까지 적는다. 무료 플랜에서 되는지 문서에 적혀 있지 않아
+  // 꺼 두었다. 켤 때는 아래 주석을 풀고 배포해 확인한다. 없어도 Worker는 isolate마다 1분 300건으로 자른다.
+  // "ratelimits": [
+  //   { "name": "LIMIT", "namespace_id": "1001", "simple": { "limit": 600, "period": 60 } }
+  // ],
+  // Workers Logs는 끈다. 요청 기록에 헤더가 들어가 방문자 IP(cf-connecting-ip)가 남을 수 있어서다.
+  "observability": { "enabled": false }
 }
