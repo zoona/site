@@ -27,7 +27,10 @@
       try { fetch("/api/e", { method: "POST", body: body, keepalive: true, credentials: "omit", headers: { "Content-Type": "text/plain" } }).catch(function () {}); } catch (e) {}
     }
 
-    var path = L.pathname.slice(0, 200);
+    // home.js가 WebGL 준비에 실패해 ?gl=0으로 다시 여는 로드에는 data-stats-skip이 붙는다. 그 로드는 세지 않는다.
+    if (D.documentElement.hasAttribute("data-stats-skip")) return;
+    // 404 페이지는 요청 주소 대신 고정값(data-stats-path)을 보낸다.
+    var path = (D.documentElement.getAttribute("data-stats-path") || L.pathname).slice(0, 200);
     if (!/^\/(?!\/)[\x21-\x7e]*$/.test(path)) path = "/";
     var vw = D.documentElement.clientWidth || W.innerWidth;
     var dev = vw < 760 ? "m" : vw < 1100 ? "t" : "d";
@@ -72,9 +75,11 @@
     } catch (e) {}
 
     // 전시실 보기: 첫 화면에서 전시실마다 머문 시간을 모았다가 떠날 때 보낸다.
+    // 탭이 가려진 동안은 재지 않는다. 가려질 때 그때까지의 시간을 보내고, 다시 보일 때부터 새로 잰다.
     var room = D.documentElement.getAttribute("data-room") || "", since = performance.now(), dwell = {};
+    var hidden = D.visibilityState === "hidden";
     function stop() {
-      if (room) dwell[room] = (dwell[room] || 0) + (performance.now() - since) / 1000;
+      if (room && !hidden) dwell[room] = (dwell[room] || 0) + (performance.now() - since) / 1000;
       since = performance.now();
     }
     W.addEventListener("zoona:room", function (e) { stop(); room = e.detail && e.detail.key || ""; });
@@ -130,7 +135,8 @@
     }
     function safeFlush() { try { flush(); } catch (e) {} }
     D.addEventListener("visibilitychange", function () {
-      if (D.visibilityState === "hidden") safeFlush(); else since = performance.now();
+      if (D.visibilityState === "hidden") { if (!hidden) { safeFlush(); hidden = true; } }
+      else { hidden = false; since = performance.now(); }
     });
     W.addEventListener("pagehide", safeFlush);
   } catch (e) {}

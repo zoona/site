@@ -14,16 +14,17 @@
   ],
   "assets": {
     "directory": "./public",
-    // Worker 안에서 정적 파일을 꺼낼 때 쓰는 이름. /api 밖의 요청이 Worker에 잘못 오면 이것으로 넘긴다.
+    // Worker 안에서 정적 파일을 꺼낼 때 쓰는 이름. /api 밖의 요청이 Worker에 오면 이것으로 넘긴다.
     "binding": "ASSETS",
-    // /api/*만 Worker를 먼저 거친다. 나머지는 Worker를 부르지 않고 정적 파일로 바로 나가며 무료이고 횟수 제한이 없다.
-    // 무료 플랜 하루 요청 한도를 넘기면 /api/*만 429가 되고 페이지는 그대로 나온다.
+    // /api/*는 항상 Worker를 먼저 거친다. 나머지는 정적 파일에서 먼저 찾고, 있으면 Worker 없이 나간다(무료, 횟수 제한 없음).
+    // 맞는 파일이 없는 경로를 내비게이션이 아닌 방식으로 요청하면 main이 있으므로 Worker가 불리고 하루 요청 수에 잡힌다.
+    // 하루 10만 건 한도는 계정 전체에 걸린다. 넘기면 /api/*는 429가 되고, 있는 페이지는 그대로 나온다.
     "run_worker_first": ["/api/*"],
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
   },
   // 방문 통계를 적는 Analytics Engine. 데이터셋은 첫 기록 때 저절로 만들어진다. 석 달 보관.
-  // 무료 플랜은 하루 10만 건까지 적는다. Worker 요청 한도도 하루 10만 건이고 요청 하나가 한 건만 적으므로 넘지 않는다.
+  // 무료 플랜은 하루 10만 건까지 적는다. 계정 전체의 Worker 요청 한도도 하루 10만 건이고 요청 하나가 한 건만 적으므로 넘지 않는다.
   "analytics_engine_datasets": [
     { "binding": "STATS", "dataset": "zoona_stats" }
   ],

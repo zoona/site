@@ -119,7 +119,7 @@
     });
     gl.uniform1i(loc.tex, 0);
   }
-  if (MODE === "gl") { try { initGL(); } catch (e) { console.warn(e); stat(null, e); MODE = "dom"; glc.style.display = "none"; location.replace(location.pathname + "?gl=0" + (Q.get("theme") ? "&theme=" + Q.get("theme") : "") + location.hash); } }
+  if (MODE === "gl") { try { initGL(); } catch (e) { console.warn(e); stat(null, e); document.documentElement.setAttribute("data-stats-skip", ""); MODE = "dom"; glc.style.display = "none"; location.replace(location.pathname + "?gl=0" + (Q.get("theme") ? "&theme=" + Q.get("theme") : "") + location.hash); } }
   document.documentElement.setAttribute("data-gl", MODE === "gl" ? "1" : "0");
   glc.addEventListener("webglcontextlost", function () { stat("webgl-error", { message: "webglcontextlost" }); });
   function sizeGL() { if (MODE !== "gl") return; glc.width = Math.round(L.vw * L.dpr); glc.height = Math.round(L.vh * L.dpr); gl.viewport(0, 0, glc.width, glc.height); }
