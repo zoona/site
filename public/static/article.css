@@ -50,6 +50,9 @@ body { font-size: 16px; line-height: 1.6; letter-spacing: -0.006em; text-renderi
 .prose > * { max-width: 40rem; }
 .prose > .wide, .prose > .table { max-width: none; }
 .prose p { margin: 0 0 1.15em; text-wrap: pretty; }
+/* 글 끝의 출처와 작성 방식 절은 작게 */
+.prose h2[id="이-글에-대해"] { font-size: 14px; color: var(--muted); }
+.prose h2[id="이-글에-대해"] ~ * { font-size: 13.5px; line-height: 1.65; color: var(--muted); }
 .prose h2 { margin: 3.4em 0 .9em; font-size: 22px; line-height: 1.4; font-weight: 660; letter-spacing: -0.024em; color: var(--ink); }
 .prose > h2:first-child, .prose > h2:first-of-type { margin-top: 2.6em; }
 .prose > :first-child { margin-top: 0; }
