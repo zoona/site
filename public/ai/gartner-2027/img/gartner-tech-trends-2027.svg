@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 542" font-family="'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', system-ui, sans-serif">
+<text x="20" y="24" font-size="15" font-weight="700" fill="#1a2229">Gartner 2027년 전략 기술 트렌드 10개와 세 묶음</text>
+<text x="20" y="58" font-size="14" font-weight="700" fill="#1a2229">텍스트 밖의 AI 모델</text>
+<text x="740" y="58" font-size="12" font-weight="700" fill="#d24a1f" text-anchor="end">기간 1~3년(보도)</text>
+<text x="20" y="75" font-size="12" fill="#1a2229" fill-opacity=".6">Leverage the nontextual AI frontier</text>
+<rect x="20.0" y="86" width="232.0" height="74" rx="5" fill="#1a2229" fill-opacity=".07"/>
+<rect x="20.0" y="86" width="3" height="74" fill="#d24a1f"/>
+<text x="34.0" y="108" font-size="12" font-weight="700" fill="#d24a1f">1</text>
+<text x="54.0" y="108" font-size="13" font-weight="700" fill="#1a2229">Large Quantitative Models</text>
+<text x="54.0" y="130" font-size="12" fill="#1a2229" fill-opacity=".72">정량 데이터용 hybrid 신경망.</text>
+<text x="54.0" y="146" font-size="12" fill="#1a2229" fill-opacity=".72">규제 산업의 예측에 씀</text>
+<rect x="264.0" y="86" width="232.0" height="74" rx="5" fill="#1a2229" fill-opacity=".07"/>
+<rect x="264.0" y="86" width="3" height="74" fill="#d24a1f"/>
+<text x="278.0" y="108" font-size="12" font-weight="700" fill="#d24a1f">2</text>
+<text x="298.0" y="108" font-size="13" font-weight="700" fill="#1a2229">Speech Reasoning Models</text>
+<text x="298.0" y="130" font-size="12" fill="#1a2229" fill-opacity=".72">음성을 글로 옮기지 않고</text>
+<text x="298.0" y="146" font-size="12" fill="#1a2229" fill-opacity=".72">바로 듣고 추론하는 모델</text>
+<rect x="508.0" y="86" width="232.0" height="74" rx="5" fill="#1a2229" fill-opacity=".07"/>
+<rect x="508.0" y="86" width="3" height="74" fill="#d24a1f"/>
+<text x="522.0" y="108" font-size="12" font-weight="700" fill="#d24a1f">3</text>
+<text x="542.0" y="108" font-size="13" font-weight="700" fill="#1a2229">World Models</text>
+<text x="542.0" y="130" font-size="12" fill="#1a2229" fill-opacity=".72">공간, 시간, 인과를 다뤄 행동</text>
+<text x="542.0" y="146" font-size="12" fill="#1a2229" fill-opacity=".72">전에 결과를 시뮬레이션함</text>
+<line x1="20" y1="186" x2="740" y2="186" stroke="#1a2229" stroke-opacity=".16"/>
+<text x="20" y="208" font-size="14" font-weight="700" fill="#1a2229">자율 agent 운영 관리</text>
+<text x="740" y="208" font-size="12" font-weight="700" fill="#d24a1f" text-anchor="end">기간 3~5년(보도)</text>
+<text x="20" y="225" font-size="12" fill="#1a2229" fill-opacity=".6">Govern the autonomous agent platform</text>
+<rect x="20.0" y="236" width="172.5" height="106" rx="5" fill="#1a2229" fill-opacity=".07"/>
+<rect x="20.0" y="236" width="3" height="106" fill="#d24a1f"/>
+<text x="34.0" y="258" font-size="12" font-weight="700" fill="#d24a1f">4</text>
+<text x="54.0" y="258" font-size="13" font-weight="700" fill="#1a2229">AI Context</text>
+<text x="54.0" y="274" font-size="13" font-weight="700" fill="#1a2229">Platforms</text>
+<text x="54.0" y="312" font-size="12" fill="#1a2229" fill-opacity=".72">agent에 업무</text>
+<text x="54.0" y="328" font-size="12" fill="#1a2229" fill-opacity=".72">맥락을 공급하는 층</text>
+<rect x="202.5" y="236" width="172.5" height="106" rx="5" fill="#1a2229" fill-opacity=".07"/>
+<rect x="202.5" y="236" width="3" height="106" fill="#d24a1f"/>
+<text x="216.5" y="258" font-size="12" font-weight="700" fill="#d24a1f">5</text>
+<text x="236.5" y="258" font-size="13" font-weight="700" fill="#1a2229">Agent Coding</text>
+<text x="236.5" y="274" font-size="13" font-weight="700" fill="#1a2229">Harness</text>
+<text x="236.5" y="312" font-size="12" fill="#1a2229" fill-opacity=".72">coding agent 동작을</text>
+<text x="236.5" y="328" font-size="12" fill="#1a2229" fill-opacity=".72">관리하는 제어 체계</text>
+<rect x="385.0" y="236" width="172.5" height="106" rx="5" fill="#1a2229" fill-opacity=".07"/>
+<rect x="385.0" y="236" width="3" height="106" fill="#d24a1f"/>
+<text x="399.0" y="258" font-size="12" font-weight="700" fill="#d24a1f">6</text>
+<text x="419.0" y="258" font-size="13" font-weight="700" fill="#1a2229">AI Agent</text>
+<text x="419.0" y="274" font-size="13" font-weight="700" fill="#1a2229">Identity</text>
+<text x="419.0" y="312" font-size="12" fill="#1a2229" fill-opacity=".72">agent마다 신원과</text>
+<text x="419.0" y="328" font-size="12" fill="#1a2229" fill-opacity=".72">동적 권한 부여</text>
+<rect x="567.5" y="236" width="172.5" height="106" rx="5" fill="#1a2229" fill-opacity=".07"/>
+<rect x="567.5" y="236" width="3" height="106" fill="#d24a1f"/>
+<text x="581.5" y="258" font-size="12" font-weight="700" fill="#d24a1f">7</text>
+<text x="601.5" y="258" font-size="13" font-weight="700" fill="#1a2229">Autonomous</text>
+<text x="601.5" y="274" font-size="13" font-weight="700" fill="#1a2229">Exposure</text>
+<text x="601.5" y="290" font-size="13" font-weight="700" fill="#1a2229">Remediation</text>
+<text x="601.5" y="312" font-size="12" fill="#1a2229" fill-opacity=".72">취약점 찾기부터</text>
+<text x="601.5" y="328" font-size="12" fill="#1a2229" fill-opacity=".72">patch까지 자동화</text>
+<line x1="20" y1="368" x2="740" y2="368" stroke="#1a2229" stroke-opacity=".16"/>
+<text x="20" y="390" font-size="14" font-weight="700" fill="#1a2229">오래 버티는 유연한 구조</text>
+<text x="740" y="390" font-size="12" font-weight="700" fill="#d24a1f" text-anchor="end">기간 5년 이상(보도)</text>
+<text x="20" y="407" font-size="12" fill="#1a2229" fill-opacity=".6">Architect durable agility</text>
+<rect x="20.0" y="418" width="232.0" height="74" rx="5" fill="#1a2229" fill-opacity=".07"/>
+<rect x="20.0" y="418" width="3" height="74" fill="#d24a1f"/>
+<text x="34.0" y="440" font-size="12" font-weight="700" fill="#d24a1f">8</text>
+<text x="54.0" y="440" font-size="13" font-weight="700" fill="#1a2229">Sovereign Tech</text>
+<text x="54.0" y="462" font-size="12" fill="#1a2229" fill-opacity=".72">핵심 공급자에서 빠져나올 방법을</text>
+<text x="54.0" y="478" font-size="12" fill="#1a2229" fill-opacity=".72">기술과 법 양쪽으로 갖춤</text>
+<rect x="264.0" y="418" width="232.0" height="74" rx="5" fill="#1a2229" fill-opacity=".07"/>
+<rect x="264.0" y="418" width="3" height="74" fill="#d24a1f"/>
+<text x="278.0" y="440" font-size="12" font-weight="700" fill="#d24a1f">9</text>
+<text x="298.0" y="440" font-size="13" font-weight="700" fill="#1a2229">Disposable Applications</text>
+<text x="298.0" y="462" font-size="12" fill="#1a2229" fill-opacity=".72">목적이 끝나면 버리도록</text>
+<text x="298.0" y="478" font-size="12" fill="#1a2229" fill-opacity=".72">처음부터 만든 앱</text>
+<rect x="508.0" y="418" width="232.0" height="74" rx="5" fill="#1a2229" fill-opacity=".07"/>
+<rect x="508.0" y="418" width="3" height="74" fill="#d24a1f"/>
+<text x="522.0" y="440" font-size="12" font-weight="700" fill="#d24a1f">10</text>
+<text x="542.0" y="440" font-size="13" font-weight="700" fill="#1a2229">Wetware as a Service</text>
+<text x="542.0" y="462" font-size="12" fill="#1a2229" fill-opacity=".72">생물 시스템의 연산을</text>
+<text x="542.0" y="478" font-size="12" fill="#1a2229" fill-opacity=".72">원격으로 빌려 쓰는 방식</text>
+<text x="20" y="526" font-size="12" fill="#1a2229" fill-opacity=".6">묶음과 기간은 보도 기준. 보도자료는 10개를 묶음 없이 차례로 나열. 한 줄 뜻은 이 글의 요약</text>
+</svg>

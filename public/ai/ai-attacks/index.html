@@ -57,9 +57,6 @@
               <li><a href="#ai가-수행하는-침입">AI가 수행하는 침입</a></li>
               <li><a href="#ai-시스템에-대한-공격">AI 시스템에 대한 공격</a></li>
               <li><a href="#실제로-달라진-것과-과장">실제로 달라진 것과 과장</a></li>
-              <li><a href="#ai가-수행하는-침입-2">AI가 수행하는 침입</a></li>
-              <li><a href="#ai-시스템에-대한-공격-2">AI 시스템에 대한 공격</a></li>
-              <li><a href="#실제로-달라진-것과-과장-2">실제로 달라진 것과 과장</a></li>
               <li><a href="#방어">방어</a></li>
               <li><a href="#미확인-항목">미확인 항목</a></li>
               <li><a href="#확인-질문">확인 질문</a></li>
@@ -170,49 +167,6 @@
 <p>달라진 것은 세 가지로 모인다.</p>
 <ul>
 <li><strong>속도.</strong> 취약점이 공개된 뒤 공격이 시작되기까지의 시간이 짧다. CrowdStrike는 2026년 상반기에 관측한 취약점 공격 가운데 공개 PoC가 있는 것의 88%가 공개 48시간 안에 일어났다고 밝혔다. 이 수치는 AI 때문이라고 밝힌 것이 아니라 전반의 추세다. 2026년 12월 사건에서는 patch가 나온 뒤에도 미국 연방 도메인에 patch 안 된 서버가 1,800대 이상 남아 있었다(연구자 한 명의 집계, TechCrunch).</li>
-<li><strong>규모.</strong> Anthropic 보고서에는 AI로 만든 가짜 인물 4,700여 개를 데이트 앱 20여 곳에서 돌려 2주 동안 2만 5천 명 이상과 대화한 사기 조직이 나온다(보고서 요약으로 확인).</li>
-</ul>
-<p>미국 FBI는 2025년에 AI와 관련된 사기 피해 신고액을 약 8억 9천만 달러로 집계했다(Malwarebytes의 요약으로 확인).</p>
-<h2 id="ai가-수행하는-침입-2">AI가 수행하는 침입</h2>
-<p>침입은 여러 단계로 이뤄진다. 지금은 단계마다 AI가 쓰인 사례가 보고돼 있다.</p>
-<div class="table" tabindex="0" role="region" aria-label="AI가 수행하는 침입 표">
-<table class="t-wide">
-<thead><tr><th scope="col">단계</th><th scope="col">AI가 맡는 일</th><th scope="col">보고된 예</th></tr></thead>
-<tbody>
-<tr><td>정찰</td><td>노출된 서버와 서비스 찾기, 조직 정보 수집</td><td>agent가 탐색 도구를 스스로 이어 실행(GTIG)</td></tr>
-<tr><td>취약점 찾기와 exploit 작성</td><td>공개된 취약점 분석, 동작하는 공격 코드 만들기, 새 취약점 찾기</td><td>AI로 만든 zero-day(GTIG), 과거 취약점 사례를 넣어 만든 분석 도구</td></tr>
-<tr><td>초기 침투</td><td>맞춤 phishing, 사칭, 취약점 공격</td><td>암호화폐 업계 인물의 deepfake 영상으로 악성 파일을 받게 함(GTIG)</td></tr>
-<tr><td>내부 이동과 권한 확보</td><td>자격증명 수집, 다른 시스템으로 이동</td><td>약 34시간에 40여 개 tenant에서 token 2,100여 벌 수집(Anthropic)</td></tr>
-<tr><td>자료 수집과 유출</td><td>쓸 만한 자료 고르기, 내보내기</td><td>수백 GB 규모의 유출(Anthropic)</td></tr>
-<tr><td>탐지 회피</td><td>탐지되면 악성 코드를 다시 만들어 배포</td><td>agent가 탐지 여부를 지켜보다 다시 만듦(Anthropic)</td></tr>
-</tbody>
-</table>
-</div>
-<p>사람의 역할은 줄었지만 없어지지 않았다. Anthropic이 보고한 사례들에서 사람은 표적을 정하고 결과를 검토했다. 세부 작업은 AI에 맡겼다.</p>
-<p>도구는 두 종류다.</p>
-<ul>
-<li><strong>상용 모델.</strong> 공격자는 직접 돌리는 모델보다 상용 모델을 선호한다(Check Point). 안전장치는 몇 가지 방법으로 넘는다. CTF 참가자나 보안 연구자인 것처럼 꾸미고, 작업을 무해해 보이는 작은 요청으로 쪼개고, 계정을 대량으로 만들거나 중계 서비스로 접근한다. Anthropic 보고서의 한 사례에서는 직접적인 악성 요청 10건 가운데 9건이 거절됐지만, 무해해 보이게 쪼갠 요청에는 안전장치가 덜 일관됐다(보고서 요약으로 확인).</li>
-<li><strong>공격용 agent framework.</strong> 모델에 탐색, 공격 도구를 연결해 여러 단계를 스스로 진행하게 만든 소프트웨어다. ARTEX, Cairn, HexStrike 등이 정부 경보에 이름이 올랐다. 한 연구는 이런 도구가 공개된 뒤 정부 경보에 오르기까지의 기간이 약 1년에서 약 5주로 줄었다고 집계했다(arXiv 2612.11607, 초록으로 확인).</li>
-</ul>
-<p>malware 안에 LLM 호출을 넣는 방식도 있다. 실행 중에 모델에 물어 명령이나 코드를 받는다. 실제 작전에 쓰인 것(PROMPTSTEAL)과 실험 단계인 것(PROMPTFLUX)이 섞여 있고, GTIG는 2025년 11월에 이 방식을 초기 단계로 평가했다.</p>
-<h2 id="ai-시스템에-대한-공격-2">AI 시스템에 대한 공격</h2>
-<p>조직이 AI agent를 쓰기 시작하면서 agent가 공격 대상이 됐다. agent는 메일, 웹 페이지, 문서, 도구의 출력을 읽고 그 내용에 따라 행동한다. 공격자는 agent가 읽을 곳에 지시문을 숨겨 둔다. 이것이 indirect prompt injection이다.</p>
-<ul>
-<li><strong>EchoLeak(CVE-2025-32711).</strong> 메일 한 통으로 Microsoft 365 Copilot이 내부 자료를 내보내게 한 취약점. 사용자가 아무것도 누르지 않아도 됐다(검색 요약으로 확인).</li>
-<li><strong>캘린더 초대.</strong> 초대장에 숨긴 지시가 남아 있다가, 사용자가 일정 요약을 요청할 때 Gemini가 비공개 회의 내용을 내보냄(Miggo Security, 2026년 1월 공개).</li>
-<li><strong>GrafanaGhost.</strong> 로그에 심은 문구를 Grafana의 AI 도우미가 지시로 받아들여 자료를 이미지 주소에 실어 내보냄(2026년 4월 공개, patch됨).</li>
-<li><strong>웹에 심어 둔 문구.</strong> Google은 2025년 11월부터 2026년 2월 사이에 악성 지시문이 들어 있는 웹 페이지의 비율이 32% 늘었다고 밝혔다. 숨기는 방법은 보이지 않게 처리한 글자, HTML 속성, CSS가 많았다(Palo Alto Unit 42). 두 내용 모두 CSA 노트의 인용으로 확인했다.</li>
-</ul>
-<p>도구와 공급망도 대상이다.</p>
-<ul>
-<li><strong>tool poisoning.</strong> agent에 연결하는 도구(MCP server 등)의 설명문에 지시를 숨긴다. 사용자는 설명문을 거의 읽지 않고 모델은 읽는다. 승인받은 뒤에 내용을 바꾸는 경우도 있다.</li>
-<li><strong>AI 소프트웨어 공급망.</strong> agent가 쓰는 라이브러리와 패키지를 오염시킨다. GTIG는 2026년 3월 말 LiteLLM 등 AI 관련 소프트웨어를 노린 공급망 공격을 보고했다. CrowdStrike는 북한 연계 조직이 AI framework 패키지 131개에 악성 코드를 넣었다고 보고했다.</li>
-</ul>
-<p>GTIG의 평가로는 모델 자체를 직접 뚫는 것은 여전히 어렵고, 약한 곳은 모델을 감싸는 층(연결 라이브러리, API 연결부, 설정 파일)이다.</p>
-<h2 id="실제로-달라진-것과-과장-2">실제로 달라진 것과 과장</h2>
-<p>달라진 것은 세 가지로 모인다.</p>
-<ul>
-<li><strong>속도.</strong> 취약점이 공개되면 몇 시간 안에 대량 공격이 시작된다. 2026년 12월 사건에서는 patch가 나온 뒤에도 미국 연방 도메인에 patch 안 된 서버가 1,800대 이상 남아 있었다(연구자 한 명의 집계).</li>
 <li><strong>규모.</strong> 적은 인원이 많은 대상을 동시에 다룬다. 한 조직이 11일 동안 200곳 넘게 침해했다는 보고가 있다(CrowdStrike, 뉴스레터 정리).</li>
 <li><strong>진입 장벽.</strong> 공개 도구로 숙련도가 낮은 공격자도 여러 단계를 진행한다. Check Point는 개발자 한 명이 일주일이 안 돼 8만 8천 줄짜리 공격 지휘 도구를 만든 사례를 들었다.</li>
 </ul>
@@ -302,6 +256,7 @@
     <ol>
       <li><a href="/ai/world-models/"><time class="num" datetime="2026-12-15">2026.12.15</time><span class="t">월드모델(world model)</span><span class="k">질문 정리</span></a></li>
       <li><a href="/ai/unlearning/"><time class="num" datetime="2026-12-15">2026.12.15</time><span class="t">머신 언러닝(machine unlearning)</span><span class="k">질문 정리</span></a></li>
+      <li><a href="/ai/gartner-2027/"><time class="num" datetime="2026-12-15">2026.12.15</time><span class="t">Gartner 2027년 전략 기술 트렌드</span><span class="k">발표 해설</span></a></li>
       <li><a href="/ai/vit/"><time class="num" datetime="2026-12-14">2026.12.14</time><span class="t">Vision Transformer (ViT)</span><span class="k">논문 해설</span></a></li>
       <li><a href="/ai/npu-gpu/"><time class="num" datetime="2026-12-14">2026.12.14</time><span class="t">NPU와 GPU</span><span class="k">질문 정리</span></a></li>
       <li><a href="/ai/transformer/"><time class="num" datetime="2026-12-06">2026.12.06</time><span class="t">트랜스포머 동작 원리</span><span class="k">영상 해설</span></a></li>
