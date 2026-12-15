@@ -25,7 +25,7 @@
 <link rel="stylesheet" href="/static/base.css?v=7fa2761ef2">
 
 <meta property="article:published_time" content="2026-12-14">
-<link rel="stylesheet" href="/static/article.css?v=fe63cff965">
+<link rel="stylesheet" href="/static/article.css?v=da236d61a5">
 </head>
 <body>
 <header class="top">
@@ -46,7 +46,7 @@
         <div class="rail-inner">
           <dl class="meta">
             <dt>날짜</dt><dd><time class="num" datetime="2026-12-14">2026.12.14</time></dd>
-            <dt>고침</dt><dd><time class="num" datetime="2026-12-15">2026.12.15</time> <span class="ver">2판</span></dd>
+            <dt>고침</dt><dd><time class="num" datetime="2026-12-15">2026.12.15</time> <span class="ver">3판</span></dd>
           </dl>
           <nav class="toc" aria-label="이 글의 절">
             <h2>차례</h2>
@@ -103,6 +103,10 @@
 <h2 id="신경망-계산의-모양">신경망 계산의 모양</h2>
 <p>신경망이 하는 계산은 대부분 한 가지다. 숫자 묶음(vector)에 가중치 행렬을 곱하고 더한다. 이것을 층마다 반복한다. Transformer의 attention(token끼리 서로를 참고하는 계산)도 풀어 보면 행렬 곱이다(<a href="/ai/transformer/">트랜스포머 동작 원리</a>).</p>
 <p>곱하고 더하는 연산 하나를 MAC(multiply-accumulate)이라고 한다. LLM은 글을 token(단어나 단어 조각) 단위로 하나씩 만들어 내고, token 하나를 만드는 데 드는 연산은 대략 parameter(가중치) 수의 2배로 어림한다. 가중치 하나마다 곱셈 한 번과 덧셈 한 번이 일어나기 때문이다. parameter가 700억 개(70B)인 모델이면 token 하나에 MAC이 약 700억 번이고, 곱셈과 덧셈을 따로 세면 약 1,400억 번이다. 이 어림에는 대화가 길어질수록 느는 attention 계산이 빠져 있다. 칩이 할 일은 둘이다. MAC을 최대한 많이 동시에 하는 것, 그리고 곱할 숫자를 memory에서 제때 가져오는 것이다.</p>
+<figure class="wide motion">
+<div class="motion-frame"><iframe src="/ai/npu-gpu/motion/npu-how-it-works.html?only=2" title="MAC 하나의 계산과 70B 모델에서 token 하나에 드는 횟수. MAC의 입력값은 예시" loading="lazy"></iframe><button class="motion-close" type="button">닫기</button></div>
+<figcaption><b>움직이는 그림</b><span>MAC 하나의 계산과 70B 모델에서 token 하나에 드는 횟수. MAC의 입력값은 예시</span><span class="hint">그림을 누르면 다음 단계로 넘어갑니다 <button class="motion-open" type="button">크게 보기</button></span></figcaption>
+</figure>
 <h2 id="gpu의-계산-방식">GPU의 계산 방식</h2>
 <p>GPU는 원래 게임 화면을 그리는 칩이다. 화면의 픽셀 수백만 개에 같은 계산을 동시에 하도록 작은 연산 코어를 수천 개 넣었다. 이 구조가 행렬 곱에도 맞아서 AI에 쓰이게 됐다.</p>
 <p>GPU는 프로그램을 받아 실행한다. 명령을 읽고 해석해 코어 묶음에 나눠 주는 회로, 어떤 프로그램이 와도 대응하는 캐시, 화면을 그리는 전용 회로가 들어 있다. 그래서 행렬 곱뿐 아니라 물리 시뮬레이션, 새로 나온 연산까지 코드만 짜면 돌린다. NVIDIA의 CUDA(2007년 공개)는 GPU에 이런 범용 계산을 시키는 도구 중 하나이고, PyTorch 같은 프레임워크가 CUDA 위에서 돈다. 게임은 주로 CUDA가 아니라 DirectX, Vulkan 같은 그래픽 API로 GPU를 쓴다. 영상 인코딩처럼 코드로 돌리지 않고 전용 회로가 맡는 일도 있다. GPU 한 칩에 범용 부분과 전용 부분이 섞여 있다.</p>
@@ -115,6 +119,18 @@
 <li><strong>실행 전에 정해 둠.</strong> 모델을 실행하기 전에 compiler가 세 가지를 정한다. 이어진 연산을 하나로 합친다(행렬 곱과 그 뒤의 덧셈을 한 번에). 각 층의 계산을 MAC 배열의 어느 구역에 맡길지 정한다. 가중치의 어느 조각을 언제 HBM에서 가져와 SRAM 어디에 둘지 정한다. 지금 조각을 계산하는 동안 다음에 쓸 조각을 미리 가져와 회로가 기다리지 않게 한다. 실행 중에는 칩이 이 계획을 그대로 따른다. GPU도 TensorRT, <code>torch.compile</code> 같은 도구로 이 결정의 일부(연산 합치기, 연산마다 빠른 구현 고르기)를 실행 전에 한다. 그래도 GPU 칩에는 실행 중에 일을 나누고 캐시를 관리하는 회로가 그대로 들어 있다. 둘의 차이는 미리 정할 수 있는지가 아니라, 미리 정한다는 전제로 칩을 설계했는지에 있다.</li>
 <li><strong>범용 회로를 줄임.</strong> 명령 해석과 분배, 그래픽 회로를 줄이고 그 면적을 MAC 회로 배열과 칩 안 memory에 쓴다. MAC 회로를 배열로 배치하고 한 회로의 결과가 옆 회로로 바로 전달되게 하는 설계가 흔하다. 이것만으로 효율이 크게 오른다는 근거는 찾지 못했다. 데이터센터 GPU가 이미 면적의 큰 몫을 Tensor Core에 쓰고 있어서 NPU가 덜어 낼 범용 부분이 크지 않을 수 있다(비율은 확인하지 못했다). 효율 차이가 있다면 위의 세 항목에서 나오는 몫이 더 클 것으로 본다(추론이다).</li>
 </ul>
+<figure class="wide motion">
+<div class="motion-frame"><iframe src="/ai/npu-gpu/motion/npu-how-it-works.html?only=3" title="가중치 조각을 HBM에서 SRAM으로 옮기고 SRAM에서 여러 번 읽는 과정. 읽는 횟수는 예시" loading="lazy"></iframe><button class="motion-close" type="button">닫기</button></div>
+<figcaption><b>움직이는 그림</b><span>가중치 조각을 HBM에서 SRAM으로 옮기고 SRAM에서 여러 번 읽는 과정. 읽는 횟수는 예시</span><span class="hint">그림을 누르면 다음 단계로 넘어갑니다 <button class="motion-open" type="button">크게 보기</button></span></figcaption>
+</figure>
+<figure class="wide motion">
+<div class="motion-frame"><iframe src="/ai/npu-gpu/motion/npu-how-it-works.html?only=4" title="계산하는 동안 다음 조각을 미리 가져올 때와 그러지 않을 때의 시간. 막대 길이와 자리 구성은 예시" loading="lazy"></iframe><button class="motion-close" type="button">닫기</button></div>
+<figcaption><b>움직이는 그림</b><span>계산하는 동안 다음 조각을 미리 가져올 때와 그러지 않을 때의 시간. 막대 길이와 자리 구성은 예시</span><span class="hint">그림을 누르면 다음 단계로 넘어갑니다 <button class="motion-open" type="button">크게 보기</button></span></figcaption>
+</figure>
+<figure class="wide motion">
+<div class="motion-frame"><iframe src="/ai/npu-gpu/motion/npu-how-it-works.html?only=5" title="compiler가 실행 전에 정하는 것과 그 계획대로의 실행. 층, 조각, 구역, 자리 배치는 예시" loading="lazy"></iframe><button class="motion-close" type="button">닫기</button></div>
+<figcaption><b>움직이는 그림</b><span>compiler가 실행 전에 정하는 것과 그 계획대로의 실행. 층, 조각, 구역, 자리 배치는 예시</span><span class="hint">그림을 누르면 다음 단계로 넘어갑니다 <button class="motion-open" type="button">크게 보기</button></span></figcaption>
+</figure>
 <p>대가도 있다.</p>
 <ul>
 <li>그래픽과 범용 프로그래밍이 안 된다.</li>
@@ -129,6 +145,10 @@
 <li><div>입력이 들어오면 가중치를 memory에서 읽어 MAC 배열에 넣고, 층을 차례로 지나 출력을 낸다. 이 forward 계산을 요청마다 반복한다. LLM은 token 하나를 만들 때마다 한 번씩 반복한다.</div></li>
 </ol>
 <p>2번이 NPU를 쓰기 어려운 지점이다. compiler는 GPU에도 있지만 역할의 무게가 다르다. GPU는 행렬 곱, 덧셈 같은 연산마다 미리 만들어 둔 실행 코드가 NVIDIA 라이브러리와 PyTorch에 있어서, 모델 전체를 compile하지 않아도 PyTorch 코드가 거의 그대로 돈다. 모델 compiler는 더 빠르게 하려고 추가로 쓰는 선택 사항이다. NPU는 compiler를 거치지 않으면 모델이 돌지 않는다. 제조사 compiler가 그 모델을 지원해야 하고, 새 구조의 모델이 나오면 compiler가 따라올 때까지 기다려야 한다.</p>
+<figure class="wide motion">
+<div class="motion-frame"><iframe src="/ai/npu-gpu/motion/npu-how-it-works.html?only=6" title="GPU와 NPU가 모델을 실행하는 방식, compiler가 지원하지 않는 연산이 있을 때" loading="lazy"></iframe><button class="motion-close" type="button">닫기</button></div>
+<figcaption><b>움직이는 그림</b><span>GPU와 NPU가 모델을 실행하는 방식, compiler가 지원하지 않는 연산이 있을 때</span><span class="hint">그림을 누르면 다음 단계로 넘어갑니다 <button class="motion-open" type="button">크게 보기</button></span></figcaption>
+</figure>
 <h2 id="추론에-특화된-이유">추론에 특화된 이유</h2>
 <p>학습과 추론은 같은 모델을 쓰지만 계산이 다르다.</p>
 <div class="table" tabindex="0" role="region" aria-label="추론에 특화된 이유 표">
@@ -198,6 +218,10 @@
 <li>칩의 규모가 다르다. 512와 2,048을 4배 차이로 읽으면 안 된다. 제조사 자료의 전력이 RNGD 180 W, REBEL-Quad 600 W 미만이라 전력당으로 나누면 차이가 훨씬 작다.</li>
 </ul>
 <p>70B 모델로 이론값과 실제 상한을 어림하면 이렇다(제조사 수치로 직접 계산한 값이다). token 하나에 약 1,400억 번, 곧 0.14 TFLOP이 든다. 512 TFLOPS를 이것으로 나누면 1초에 token 약 3,700개가 이론값이다. 그런데 FP8로 바꾼 70B 모델의 가중치는 약 70 GB이고, 요청을 하나씩 처리하면 token마다 이것을 다 읽어야 한다. RNGD 한 장의 memory bandwidth 1.5 TB/s로 나누면 1초에 약 21개가 상한이다. 70 GB는 한 장의 48 GB에 들어가지 않아 실제로는 여러 장이 필요하고, 그러면 bandwidth도 장수만큼 늘어 상한이 달라진다. 이론값과 상한이 이만큼 벌어지는 원인은 memory이고 &quot;LLM 추론과 memory&quot; 절에 있다.</p>
+<figure class="wide motion">
+<div class="motion-frame"><iframe src="/ai/npu-gpu/motion/npu-how-it-works.html?only=7" title="RNGD와 70B 모델로 어림한 1초당 token 수. 위는 연산 회로 기준 이론값, 아래는 memory 기준 상한" loading="lazy"></iframe><button class="motion-close" type="button">닫기</button></div>
+<figcaption><b>움직이는 그림</b><span>RNGD와 70B 모델로 어림한 1초당 token 수. 위는 연산 회로 기준 이론값, 아래는 memory 기준 상한</span><span class="hint">그림을 누르면 다음 단계로 넘어갑니다 <button class="motion-open" type="button">크게 보기</button></span></figcaption>
+</figure>
 <h2 id="llm-추론과-memory">LLM 추론과 memory</h2>
 <p>LLM 추론은 연산 속도보다 memory 속도에 묶이는 경우가 많다. 요청을 하나씩 처리하면 token 하나를 만들 때마다 가중치 거의 전체를 memory에서 읽어야 한다. 가중치가 수십 GB면 연산 회로가 아무리 빨라도 memory가 1초에 보낼 수 있는 양(bandwidth)이 속도를 정한다. 여러 요청을 묶어 한 번에 처리(batch)하면 가중치를 한 번 읽어 여러 요청에 쓰므로 이 부담이 나뉜다.</p>
 <p>LLM은 앞서 처리한 token의 중간값도 보관해 두고 다음 token을 만들 때 다시 읽는다. 이것이 KV cache다. 대화가 길수록 커진다. 그래서 LLM 추론은 위 표의 &quot;다음 계산에 쓸 값만 보관&quot;보다 memory를 더 쓴다.</p>
@@ -241,10 +265,12 @@
 <li>다루는 질문: GPU와의 차이, 주요 특징, 가격, 추론에 특화된 이유, 동작 방식</li>
 <li>근거: 제품 수치와 제조사 주장은 2026-12-14 검색으로 확인. 목록은 &quot;출처&quot; 절</li>
 <li>한계: 수치 대부분이 제조사 발표값. 독립 기관이 같은 조건에서 잰 비교는 찾지 못함</li>
+<li>그림: 칩 내부는 제품마다 다름. 움직이는 그림은 일반적인 구조를 단순하게 그린 것이고, 숫자는 제조사 발표값과 그 값으로 계산한 어림</li>
 <li>미확인: 칩 구조와 학습, 추론에 관한 일반 설명은 확인 없이 기억으로 작성. 특히 불확실한 곳은 문장에 표시</li>
 </ul>
 <h3 id="고친-기록">고친 기록</h3>
 <ul>
+<li>3판, 2026-12-15: 움직이는 그림 6개 추가(MAC과 계산량, 데이터 이동, 미리 가져오기, compiler, GPU와 NPU의 실행, 1초당 token 수)</li>
 <li>2판, 2026-12-15: 읽으며 나온 질문 11개를 반영. 구조 차이 네 항목의 순서와 설명(낮은 정밀도의 이득, SRAM에 올리는 것, compiler가 정하는 것, GPU와의 차이), 동작 순서의 compiler 설명, CUDA와 전용 회로 구분, backpropagation 용어, token당 연산 수 어림, TOPS와 TFLOPS 절 정리와 이론값 계산</li>
 <li>1판, 2026-12-14: 처음 씀</li>
 </ul>
@@ -266,6 +292,7 @@
     <span class="r">발표 자료는 <a href="https://decks.zoona.com/">decks.zoona.com<span class="arr" aria-hidden="true">&#8599;</span></a></span>
   </footer>
 </div>
+<script defer src="/static/motion.js?v=d867a2c9a6"></script>
 <script async src="https://vosne-romanee.tail2a32bf.ts.net:8766/embed.js?doc=npu-basics"></script>
 </body>
 </html>
