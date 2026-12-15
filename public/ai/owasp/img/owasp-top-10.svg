@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 796" font-family="'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', system-ui, sans-serif">
+<text x="224.0" y="20" font-size="13" font-weight="700" fill="#1a2229" fill-opacity=".75" text-anchor="middle">웹 애플리케이션 2025</text>
+<text x="438.0" y="20" font-size="13" font-weight="700" fill="#1a2229" fill-opacity=".75" text-anchor="middle">LLM Applications 2026</text>
+<text x="652.0" y="20" font-size="13" font-weight="700" fill="#1a2229" fill-opacity=".75" text-anchor="middle">Agentic Applications 2026</text>
+<text x="0" y="20" font-size="13" font-weight="700" fill="#1a2229" fill-opacity=".55">위험의 종류</text>
+<line x1="0" y1="34" x2="760" y2="34" stroke="#1a2229" stroke-opacity=".3"/>
+<text x="0" y="63.0" font-size="12" font-weight="700" fill="#1a2229" fill-opacity=".8">입력이 명령으로</text>
+<rect x="122" y="44" width="204" height="30" rx="5" fill="none" stroke="#1a2229" stroke-opacity=".35"/>
+<text x="132" y="62" font-size="12" font-weight="600" fill="#1a2229" fill-opacity=".9">A05 Injection</text>
+<rect x="336" y="44" width="204" height="30" rx="5" fill="none" stroke="#1a2229" stroke-opacity=".35"/>
+<text x="346" y="62" font-size="12" font-weight="600" fill="#1a2229" fill-opacity=".9">LLM01 Prompt Injection</text>
+<rect x="550" y="44" width="204" height="30" rx="5" fill="none" stroke="#1a2229" stroke-opacity=".35"/>
+<text x="560" y="62" font-size="12" font-weight="600" fill="#1a2229" fill-opacity=".9">ASI01 Agent Goal Hijack</text>
+<line x1="0" y1="78.0" x2="760" y2="78.0" stroke="#1a2229" stroke-opacity=".12"/>
+<text x="0" y="135.0" font-size="12" font-weight="700" fill="#1a2229" fill-opacity=".8">권한과 신원</text>
+<rect x="122" y="82" width="204" height="30" rx="5" fill="none" stroke="#1a2229" stroke-opacity=".35"/>
+<text x="132" y="100" font-size="12" font-weight="600" fill="#1a2229" fill-opacity=".9">A01 Broken Access Control</text>
+<rect x="122" y="118" width="204" height="30" rx="5" fill="none" stroke="#1a2229" stroke-opacity=".35"/>
+<text x="132" y="136" font-size="12" font-weight="600" fill="#1a2229" fill-opacity=".9">A07 Authentication Failures</text>
+<rect x="336" y="82" width="204" height="30" rx="5" fill="none" stroke="#1a2229" stroke-opacity=".35"/>
+<text x="346" y="100" font-size="12" font-weight="600" fill="#1a2229" fill-opacity=".9">LLM03 Excessive Agency</text>
+<rect x="550" y="82" width="204" height="46" rx="5" fill="none" stroke="#1a2229" stroke-opacity=".35"/>
+<text x="560" y="100" font-size="12" font-weight="600" fill="#1a2229" fill-opacity=".9">ASI02 Tool Misuse and</text>
+<text x="560" y="116" font-size="12" font-weight="400" fill="#1a2229" fill-opacity=".9">Exploitation</text>
+<rect x="550" y="134" width="204" height="46" rx="5" fill="none" stroke="#1a2229" stroke-opacity=".35"/>
+<text x="560" y="152" font-size="12" font-weight="600" fill="#1a2229" fill-opacity=".9">ASI03 Identity and</text>
+<text x="560" y="168" font-size="12" font-weight="400" fill="#1a2229" fill-opacity=".9">Privilege Abuse</text>
+<line x1="0" y1="184.0" x2="760" y2="184.0" stroke="#1a2229" stroke-opacity=".12"/>
+<text x="0" y="215.0" font-size="12" font-weight="700" fill="#1a2229" fill-opacity=".8">공급망</text>
+<rect x="122" y="188" width="204" height="46" rx="5" fill="none" stroke="#1a2229" stroke-opacity=".35"/>
+<text x="132" y="206" font-size="12" font-weight="600" fill="#1a2229" fill-opacity=".9">A03 Software Supply Chain</text>
+<text x="132" y="222" font-size="12" font-weight="400" fill="#1a2229" fill-opacity=".9">Failures</text>
+<rect x="336" y="188" width="204" height="30" rx="5" fill="none" stroke="#1a2229" stroke-opacity=".35"/>
+<text x="346" y="206" font-size="12" font-weight="600" fill="#1a2229" fill-opacity=".9">LLM04 Supply Chain</text>
+<rect x="550" y="188" width="204" height="46" rx="5" fill="none" stroke="#1a2229" stroke-opacity=".35"/>
+<text x="560" y="206" font-size="12" font-weight="600" fill="#1a2229" fill-opacity=".9">ASI04 Agentic Supply Chain</text>
+<text x="560" y="222" font-size="12" font-weight="400" fill="#1a2229" fill-opacity=".9">Vulnerabilities</text>
+<line x1="0" y1="238.0" x2="760" y2="238.0" stroke="#1a2229" stroke-opacity=".12"/>
+<text x="0" y="295.0" font-size="12" font-weight="700" fill="#1a2229" fill-opacity=".8">데이터 오염</text>
+<rect x="122" y="242" width="204" height="46" rx="5" fill="none" stroke="#1a2229" stroke-opacity=".35"/>
+<text x="132" y="260" font-size="12" font-weight="600" fill="#1a2229" fill-opacity=".9">A08 Software or Data</text>
+<text x="132" y="276" font-size="12" font-weight="400" fill="#1a2229" fill-opacity=".9">Integrity Failures</text>
+<rect x="336" y="242" width="204" height="46" rx="5" fill="none" stroke="#1a2229" stroke-opacity=".35"/>
+<text x="346" y="260" font-size="12" font-weight="600" fill="#1a2229" fill-opacity=".9">LLM05 Data and Model</text>
+<text x="346" y="276" font-size="12" font-weight="400" fill="#1a2229" fill-opacity=".9">Poisoning</text>
+<rect x="336" y="294" width="204" height="46" rx="5" fill="none" stroke="#1a2229" stroke-opacity=".35"/>
+<text x="346" y="312" font-size="12" font-weight="600" fill="#1a2229" fill-opacity=".9">LLM09 Vector and Embedding</text>
+<text x="346" y="328" font-size="12" font-weight="400" fill="#1a2229" fill-opacity=".9">Weaknesses</text>
+<rect x="550" y="242" width="204" height="46" rx="5" fill="none" stroke="#1a2229" stroke-opacity=".35"/>
+<text x="560" y="260" font-size="12" font-weight="600" fill="#1a2229" fill-opacity=".9">ASI06 Memory &amp; Context</text>
+<text x="560" y="276" font-size="12" font-weight="400" fill="#1a2229" fill-opacity=".9">Poisoning</text>
+<line x1="0" y1="344.0" x2="760" y2="344.0" stroke="#1a2229" stroke-opacity=".12"/>
+<text x="0" y="375.0" font-size="12" font-weight="700" fill="#1a2229" fill-opacity=".8">출력의 실행</text>
+<rect x="122" y="348" width="204" height="30" rx="5" fill="none" stroke="#1a2229" stroke-opacity=".35"/>
+<text x="132" y="366" font-size="12" font-weight="600" fill="#1a2229" fill-opacity=".9">A05 Injection 중 XSS</text>
+<rect x="336" y="348" width="204" height="46" rx="5" fill="none" stroke="#1a2229" stroke-opacity=".35"/>
+<text x="346" y="366" font-size="12" font-weight="600" fill="#1a2229" fill-opacity=".9">LLM10 Improper Output</text>
+<text x="346" y="382" font-size="12" font-weight="400" fill="#1a2229" fill-opacity=".9">Handling</text>
+<rect x="550" y="348" width="204" height="46" rx="5" fill="none" stroke="#1a2229" stroke-opacity=".35"/>
+<text x="560" y="366" font-size="12" font-weight="600" fill="#1a2229" fill-opacity=".9">ASI05 Unexpected Code</text>
+<text x="560" y="382" font-size="12" font-weight="400" fill="#1a2229" fill-opacity=".9">Execution (RCE)</text>
+<line x1="0" y1="398.0" x2="760" y2="398.0" stroke="#1a2229" stroke-opacity=".12"/>
+<text x="0" y="455.0" font-size="12" font-weight="700" fill="#1a2229" fill-opacity=".8">정보 노출</text>
+<rect x="122" y="402" width="204" height="30" rx="5" fill="none" stroke="#1a2229" stroke-opacity=".35"/>
+<text x="132" y="420" font-size="12" font-weight="600" fill="#1a2229" fill-opacity=".9">A04 Cryptographic Failures</text>
+<rect x="336" y="402" width="204" height="46" rx="5" fill="none" stroke="#1a2229" stroke-opacity=".35"/>
+<text x="346" y="420" font-size="12" font-weight="600" fill="#1a2229" fill-opacity=".9">LLM02 Sensitive Information</text>
+<text x="346" y="436" font-size="12" font-weight="400" fill="#1a2229" fill-opacity=".9">Disclosure</text>
+<rect x="336" y="454" width="204" height="46" rx="5" fill="none" stroke="#1a2229" stroke-opacity=".35"/>
+<text x="346" y="472" font-size="12" font-weight="600" fill="#1a2229" fill-opacity=".9">LLM08 Hidden Context</text>
+<text x="346" y="488" font-size="12" font-weight="400" fill="#1a2229" fill-opacity=".9">Exposure</text>
+<text x="652.0" y="455.0" font-size="12" font-weight="400" fill="#1a2229" fill-opacity=".4" text-anchor="middle">대응 약함(부록: ASI06, ASI07)</text>
+<line x1="0" y1="504.0" x2="760" y2="504.0" stroke="#1a2229" stroke-opacity=".12"/>
+<text x="0" y="535.0" font-size="12" font-weight="700" fill="#1a2229" fill-opacity=".8">자원과 장애 전파</text>
+<rect x="122" y="508" width="204" height="46" rx="5" fill="none" stroke="#1a2229" stroke-opacity=".35"/>
+<text x="132" y="526" font-size="12" font-weight="600" fill="#1a2229" fill-opacity=".9">A10 Mishandling of</text>
+<text x="132" y="542" font-size="12" font-weight="400" fill="#1a2229" fill-opacity=".9">Exceptional Conditions</text>
+<rect x="336" y="508" width="204" height="46" rx="5" fill="none" stroke="#1a2229" stroke-opacity=".35"/>
+<text x="346" y="526" font-size="12" font-weight="600" fill="#1a2229" fill-opacity=".9">LLM06 Unbounded</text>
+<text x="346" y="542" font-size="12" font-weight="400" fill="#1a2229" fill-opacity=".9">Consumption</text>
+<rect x="550" y="508" width="204" height="30" rx="5" fill="none" stroke="#1a2229" stroke-opacity=".35"/>
+<text x="560" y="526" font-size="12" font-weight="600" fill="#1a2229" fill-opacity=".9">ASI08 Cascading Failures</text>
+<line x1="0" y1="558.0" x2="760" y2="558.0" stroke="#1a2229" stroke-opacity=".12"/>
+<text x="0" y="607.0" font-size="12" font-weight="700" fill="#1a2229" fill-opacity=".8">사람의 신뢰와 이탈</text>
+<text x="224.0" y="607.0" font-size="12" font-weight="400" fill="#1a2229" fill-opacity=".4" text-anchor="middle">해당 항목 없음</text>
+<rect x="336" y="562" width="204" height="30" rx="5" fill="none" stroke="#d24a1f" stroke-opacity="1"/>
+<text x="346" y="580" font-size="12" font-weight="600" fill="#d24a1f">LLM07 Misinformation</text>
+<rect x="550" y="562" width="204" height="46" rx="5" fill="none" stroke="#d24a1f" stroke-opacity="1"/>
+<text x="560" y="580" font-size="12" font-weight="600" fill="#d24a1f">ASI09 Human-Agent Trust</text>
+<text x="560" y="596" font-size="12" font-weight="400" fill="#d24a1f">Exploitation</text>
+<rect x="550" y="614" width="204" height="30" rx="5" fill="none" stroke="#d24a1f" stroke-opacity="1"/>
+<text x="560" y="632" font-size="12" font-weight="600" fill="#d24a1f">ASI10 Rogue Agents</text>
+<line x1="0" y1="648.0" x2="760" y2="648.0" stroke="#1a2229" stroke-opacity=".12"/>
+<text x="0" y="679.0" font-size="12" font-weight="700" fill="#1a2229" fill-opacity=".8">여러 agent 사이</text>
+<text x="224.0" y="679.0" font-size="12" font-weight="400" fill="#1a2229" fill-opacity=".4" text-anchor="middle">해당 항목 없음</text>
+<text x="438.0" y="679.0" font-size="12" font-weight="400" fill="#1a2229" fill-opacity=".4" text-anchor="middle">해당 항목 없음</text>
+<rect x="550" y="652" width="204" height="46" rx="5" fill="none" stroke="#d24a1f" stroke-opacity="1"/>
+<text x="560" y="670" font-size="12" font-weight="600" fill="#d24a1f">ASI07 Insecure Inter-Agent</text>
+<text x="560" y="686" font-size="12" font-weight="400" fill="#d24a1f">Communication</text>
+<line x1="0" y1="702.0" x2="760" y2="702.0" stroke="#1a2229" stroke-opacity=".12"/>
+<text x="0" y="720" font-size="12" font-weight="400" fill="#1a2229" fill-opacity=".75">목록 전체의 바탕: A02 Security Misconfiguration, A06 Insecure Design, A09 Security Logging &amp; Alerting Failures</text>
+<text x="0" y="739" font-size="12" font-weight="400" fill="#d24a1f">주황 테두리: 웹 목록에 대응 항목이 없는 위험</text>
+<text x="0" y="758" font-size="12" font-weight="400" fill="#1a2229" fill-opacity=".6">같은 줄에 놓은 대응은 이 글의 해석이다. LLM과 Agentic 사이의 일부 대응은 LLM Top 10 2026 부록의 대응표를 따랐다.</text>
+<text x="0" y="777" font-size="12" font-weight="400" fill="#1a2229" fill-opacity=".6">번호 형식은 그림에서 줄였다. 원래 이름은 A01:2025, LLM01:2026, ASI01이다.</text>
+</svg>

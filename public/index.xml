@@ -5,7 +5,14 @@
   <link>https://zoona.com/</link>
   <description>AI로 일하고 드론을 날립니다. 찍은 영상과 사진, 만든 음악, 다녀온 곳, 본 영화를 적어 둡니다.</description>
   <language>ko</language>
-  <lastBuildDate>Tue, 15 Dec 2026 00:00:00 +0900</lastBuildDate>
+  <lastBuildDate>Wed, 16 Dec 2026 00:00:00 +0900</lastBuildDate>
+  <item>
+    <title>OWASP와 Top 10 목록</title>
+    <link>https://zoona.com/ai/owasp/</link>
+    <guid isPermaLink="true">https://zoona.com/ai/owasp/</guid>
+    <pubDate>Wed, 16 Dec 2026 00:00:00 +0900</pubDate>
+    <description>OWASP Top 10 목록들의 최신판과 웹, LLM, agent 위험의 대응</description>
+  </item>
   <item>
     <title>AI를 이용한 사이버 공격</title>
     <link>https://zoona.com/ai/ai-attacks/</link>
