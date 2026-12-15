@@ -25,7 +25,7 @@
 <link rel="stylesheet" href="/static/base.css?v=7fa2761ef2">
 
 <meta property="article:published_time" content="2026-12-14">
-<link rel="stylesheet" href="/static/article.css?v=9e01288183">
+<link rel="stylesheet" href="/static/article.css?v=fe63cff965">
 </head>
 <body>
 <header class="top">
@@ -46,6 +46,7 @@
         <div class="rail-inner">
           <dl class="meta">
             <dt>날짜</dt><dd><time class="num" datetime="2026-12-14">2026.12.14</time></dd>
+            <dt>고침</dt><dd><time class="num" datetime="2026-12-15">2026.12.15</time> <span class="ver">2판</span></dd>
           </dl>
           <nav class="toc" aria-label="이 글의 절">
             <h2>차례</h2>
@@ -76,7 +77,7 @@
 <thead><tr><th scope="col">질문</th><th scope="col">답</th></tr></thead>
 <tbody>
 <tr><td>NPU</td><td>신경망 계산(행렬 곱과 덧셈의 반복)을 하도록 만든 칩. 다른 일은 못 하거나 느림</td></tr>
-<tr><td>GPU와의 차이</td><td>GPU는 프로그램을 짜서 무엇이든 병렬로 돌리는 범용 칩. NPU는 할 수 있는 일을 줄이고 그 면적과 전력을 신경망 계산에 씀</td></tr>
+<tr><td>GPU와의 차이</td><td>GPU는 프로그램을 짜서 무엇이든 병렬로 돌리는 범용 칩. NPU는 낮은 정밀도와 정해진 계산을 전제로 회로와 memory 배치를 맞춘 칩. 요즘 데이터센터 GPU도 같은 방향으로 와 있어 정도의 차이임</td></tr>
 <tr><td>추론 특화 이유</td><td>추론은 배포한 모델의 계산 내용이 정해져 있고 낮은 정밀도로 되는 경우가 많음. 학습은 대체로 그렇지 않음</td></tr>
 <tr><td>가격</td><td>같은 처리량에 전기를 덜 쓴다는 것이 제조사의 주된 주장. 칩 값과 운영까지 합친 비용이 싼지는 조건에 따라 다름</td></tr>
 </tbody>
@@ -101,18 +102,18 @@
 <p>Google이 자체 설계한 TPU(Tensor Processing Unit)처럼 NPU라고 부르지 않지만 같은 부류인 칩도 있다. 이런 칩을 묶어 AI 가속기 또는 AI ASIC(한 가지 용도로 만든 칩)이라고도 한다.</p>
 <h2 id="신경망-계산의-모양">신경망 계산의 모양</h2>
 <p>신경망이 하는 계산은 대부분 한 가지다. 숫자 묶음(vector)에 가중치 행렬을 곱하고 더한다. 이것을 층마다 반복한다. Transformer의 attention(token끼리 서로를 참고하는 계산)도 풀어 보면 행렬 곱이다(<a href="/ai/transformer/">트랜스포머 동작 원리</a>).</p>
-<p>곱하고 더하는 연산 하나를 MAC(multiply-accumulate)이라고 한다. LLM은 글을 token(단어나 단어 조각) 단위로 하나씩 만들어 내고, token 하나에 MAC이 수십억 번 넘게 일어난다(규모를 보이려는 어림이고 계산한 값이 아니다). 칩이 할 일은 둘이다. MAC을 최대한 많이 동시에 하는 것, 그리고 곱할 숫자를 memory에서 제때 가져오는 것이다.</p>
+<p>곱하고 더하는 연산 하나를 MAC(multiply-accumulate)이라고 한다. LLM은 글을 token(단어나 단어 조각) 단위로 하나씩 만들어 내고, token 하나를 만드는 데 드는 연산은 대략 parameter(가중치) 수의 2배로 어림한다. 가중치 하나마다 곱셈 한 번과 덧셈 한 번이 일어나기 때문이다. parameter가 700억 개(70B)인 모델이면 token 하나에 MAC이 약 700억 번이고, 곱셈과 덧셈을 따로 세면 약 1,400억 번이다. 이 어림에는 대화가 길어질수록 느는 attention 계산이 빠져 있다. 칩이 할 일은 둘이다. MAC을 최대한 많이 동시에 하는 것, 그리고 곱할 숫자를 memory에서 제때 가져오는 것이다.</p>
 <h2 id="gpu의-계산-방식">GPU의 계산 방식</h2>
 <p>GPU는 원래 게임 화면을 그리는 칩이다. 화면의 픽셀 수백만 개에 같은 계산을 동시에 하도록 작은 연산 코어를 수천 개 넣었다. 이 구조가 행렬 곱에도 맞아서 AI에 쓰이게 됐다.</p>
-<p>GPU는 프로그램을 받아 실행한다. 명령을 읽고 해석해 코어 묶음에 나눠 주는 회로, 어떤 프로그램이 와도 대응하는 캐시, 화면을 그리는 전용 회로가 들어 있다. 그래서 행렬 곱뿐 아니라 물리 시뮬레이션, 영상 인코딩, 새로 나온 연산까지 코드만 짜면 돌린다. NVIDIA의 CUDA가 이 코드를 짜는 도구이고 PyTorch 같은 프레임워크가 CUDA 위에서 돈다.</p>
+<p>GPU는 프로그램을 받아 실행한다. 명령을 읽고 해석해 코어 묶음에 나눠 주는 회로, 어떤 프로그램이 와도 대응하는 캐시, 화면을 그리는 전용 회로가 들어 있다. 그래서 행렬 곱뿐 아니라 물리 시뮬레이션, 새로 나온 연산까지 코드만 짜면 돌린다. NVIDIA의 CUDA(2007년 공개)는 GPU에 이런 범용 계산을 시키는 도구 중 하나이고, PyTorch 같은 프레임워크가 CUDA 위에서 돈다. 게임은 주로 CUDA가 아니라 DirectX, Vulkan 같은 그래픽 API로 GPU를 쓴다. 영상 인코딩처럼 코드로 돌리지 않고 전용 회로가 맡는 일도 있다. GPU 한 칩에 범용 부분과 전용 부분이 섞여 있다.</p>
 <p>요즘 데이터센터 GPU는 게임용 그대로가 아니다. 행렬 곱 전용 회로(Tensor Core)가 들어 있고 INT8, FP8 같은 낮은 정밀도 연산도 지원한다. GPU도 이미 AI 쪽으로 특화돼 왔다. &quot;GPU는 범용, NPU는 전용&quot;은 정도의 차이다.</p>
 <h2 id="npu의-구조-차이">NPU의 구조 차이</h2>
 <p>NPU는 &quot;신경망만 돌린다&quot;는 전제로 설계한다. GPU와 종류가 다른 칩이라기보다, 같은 방향으로 더 멀리 간 칩이다.</p>
 <ul>
-<li><strong>범용 회로를 줄임.</strong> 명령 해석과 분배, 그래픽 회로를 줄이고 그 면적을 MAC 회로 배열과 칩 안 memory에 쓴다. MAC 회로를 배열로 배치하고 한 회로의 결과가 옆 회로로 바로 전달되게 하는 설계가 흔하다. 이것으로 효율이 얼마나 오르는지는 제품마다 다르고, 공개된 값은 제조사 발표뿐이다.</li>
-<li><strong>낮은 정밀도를 기본 전제로 둠.</strong> 숫자 하나를 16bit나 32bit 부동소수점(FP16, FP32) 대신 8bit 정수(INT8)나 8bit 부동소수점(FP8)으로 다룬다. bit 수가 줄면 곱셈기 회로가 작아지고 memory에서 옮길 데이터도 준다(FP16에서 8bit로 가면 절반). 정밀도를 낮추는 변환이 quantization이다. GPU도 8bit 연산을 지원한다. 차이는 NPU가 처음부터 이것을 기준으로 회로를 짠다는 점이다.</li>
-<li><strong>데이터 이동을 줄임.</strong> 연산 회로 바로 옆에 작고 빠른 memory(SRAM)를 두고 자주 쓰는 값을 가까이에 둔다. 칩 전력에서 데이터 이동이 차지하는 몫이 크다는 것이 이 설계의 근거로 흔히 나오는 설명이다(확인하지 않은 통설).</li>
-<li><strong>실행 전에 정해 둠.</strong> 모델을 실행하기 전에 compiler가 연산을 어느 회로에서 어떤 순서로 할지, 값을 memory 어디에 둘지 정한다. 실행 중에 판단할 일이 적다.</li>
+<li><strong>낮은 정밀도를 기본 전제로 둠.</strong> 숫자 하나를 16bit나 32bit 부동소수점(FP16, FP32) 대신 8bit 정수(INT8)나 8bit 부동소수점(FP8)으로 다룬다. 정밀도를 낮추는 변환이 quantization이다. 이득은 둘이다. 곱셈기 회로의 면적은 bit 수에 비례하지 않고 그보다 빠르게, 통설로는 대략 제곱으로 커진다고 한다. 그래서 bit 수를 줄이면 같은 면적에 곱셈기가 더 많이 들어간다(확인하지 않은 통설이고, 8bit와 16bit를 직접 비교한 수치는 찾지 못했다). memory에서 옮길 데이터도 준다(FP16에서 8bit로 가면 절반). GPU도 8bit 연산을 지원한다. 다만 GPU는 FP32, FP16, FP8을 모두 처리해야 해서 8bit만 쓸 때는 회로 일부가 쓰이지 않고 남을 수 있다(일반 설명이고 설계마다 다르다. 확인하지 않음). NPU는 처음부터 8bit를 기준으로 회로와 데이터 통로 폭을 잡는다.</li>
+<li><strong>데이터 이동을 줄임.</strong> 가중치는 연산 회로에서 먼 큰 memory(HBM)에 있다. NPU는 연산 회로 바로 옆에 작고 빠른 memory(SRAM)를 두고, 지금 계산에 쓰는 가중치 조각과 중간값을 거기에 올려 둔다. 같은 값을 여러 번 쓰는 동안에는 HBM까지 다시 가지 않고 SRAM에서 읽는다. SRAM은 HBM보다 훨씬 작아서 가중치 전체가 아니라 일부만 올라간다. 칩 전력에서 데이터 이동이 차지하는 몫이 크다는 것이 이 설계의 근거로 흔히 나오는 설명이다(확인하지 않은 통설). GPU에도 칩 안 캐시가 있다. 차이는 NPU가 이 공간을 더 크게 잡고(일반 설명이고 크기를 비교한 수치는 찾지 못했다), 무엇을 언제 올릴지를 아래 항목처럼 실행 전에 정한다는 점이다.</li>
+<li><strong>실행 전에 정해 둠.</strong> 모델을 실행하기 전에 compiler가 세 가지를 정한다. 이어진 연산을 하나로 합친다(행렬 곱과 그 뒤의 덧셈을 한 번에). 각 층의 계산을 MAC 배열의 어느 구역에 맡길지 정한다. 가중치의 어느 조각을 언제 HBM에서 가져와 SRAM 어디에 둘지 정한다. 지금 조각을 계산하는 동안 다음에 쓸 조각을 미리 가져와 회로가 기다리지 않게 한다. 실행 중에는 칩이 이 계획을 그대로 따른다. GPU도 TensorRT, <code>torch.compile</code> 같은 도구로 이 결정의 일부(연산 합치기, 연산마다 빠른 구현 고르기)를 실행 전에 한다. 그래도 GPU 칩에는 실행 중에 일을 나누고 캐시를 관리하는 회로가 그대로 들어 있다. 둘의 차이는 미리 정할 수 있는지가 아니라, 미리 정한다는 전제로 칩을 설계했는지에 있다.</li>
+<li><strong>범용 회로를 줄임.</strong> 명령 해석과 분배, 그래픽 회로를 줄이고 그 면적을 MAC 회로 배열과 칩 안 memory에 쓴다. MAC 회로를 배열로 배치하고 한 회로의 결과가 옆 회로로 바로 전달되게 하는 설계가 흔하다. 이것만으로 효율이 크게 오른다는 근거는 찾지 못했다. 데이터센터 GPU가 이미 면적의 큰 몫을 Tensor Core에 쓰고 있어서 NPU가 덜어 낼 범용 부분이 크지 않을 수 있다(비율은 확인하지 못했다). 효율 차이가 있다면 위의 세 항목에서 나오는 몫이 더 클 것으로 본다(추론이다).</li>
 </ul>
 <p>대가도 있다.</p>
 <ul>
@@ -127,14 +128,14 @@
 <li><div>결과물을 NPU에 올린다. 가중치는 카드의 memory에 놓인다.</div></li>
 <li><div>입력이 들어오면 가중치를 memory에서 읽어 MAC 배열에 넣고, 층을 차례로 지나 출력을 낸다. 이 forward 계산을 요청마다 반복한다. LLM은 token 하나를 만들 때마다 한 번씩 반복한다.</div></li>
 </ol>
-<p>2번이 NPU를 쓰기 어려운 지점이다. GPU는 PyTorch 코드가 거의 그대로 돈다. NPU는 제조사 compiler가 그 모델을 지원해야 하고, 새 구조의 모델이 나오면 compiler가 따라올 때까지 기다려야 한다.</p>
+<p>2번이 NPU를 쓰기 어려운 지점이다. compiler는 GPU에도 있지만 역할의 무게가 다르다. GPU는 행렬 곱, 덧셈 같은 연산마다 미리 만들어 둔 실행 코드가 NVIDIA 라이브러리와 PyTorch에 있어서, 모델 전체를 compile하지 않아도 PyTorch 코드가 거의 그대로 돈다. 모델 compiler는 더 빠르게 하려고 추가로 쓰는 선택 사항이다. NPU는 compiler를 거치지 않으면 모델이 돌지 않는다. 제조사 compiler가 그 모델을 지원해야 하고, 새 구조의 모델이 나오면 compiler가 따라올 때까지 기다려야 한다.</p>
 <h2 id="추론에-특화된-이유">추론에 특화된 이유</h2>
 <p>학습과 추론은 같은 모델을 쓰지만 계산이 다르다.</p>
 <div class="table" tabindex="0" role="region" aria-label="추론에 특화된 이유 표">
 <table class="t-wide">
 <thead><tr><th scope="col">항목</th><th scope="col">추론</th><th scope="col">학습</th></tr></thead>
 <tbody>
-<tr><td>계산 방향</td><td>입력에서 출력으로(forward)</td><td>forward 뒤에 오차를 거꾸로 보내며(backward) 가중치를 고침</td></tr>
+<tr><td>계산 방향</td><td>입력에서 출력으로(forward)</td><td>forward 뒤에 오차를 거꾸로 보내며(backward, backpropagation) 가중치를 고침</td></tr>
 <tr><td>보관할 값</td><td>다음 계산에 쓸 값만</td><td>모든 층의 중간값을 backward가 끝날 때까지</td></tr>
 <tr><td>정밀도</td><td>8bit로 내려도 정확도 손실이 작은 모델이 많음</td><td>주로 16bit 이상</td></tr>
 <tr><td>계산 내용</td><td>배포한 모델 하나에서는 정해져 있음</td><td>연구자가 구조와 방법을 계속 바꿈</td></tr>
@@ -187,10 +188,16 @@
 <h3 id="기기-안-npu">기기 안 NPU</h3>
 <p>사정이 다르다. 따로 파는 부품이 아니라 SoC 안의 한 구역이라 값이 칩 가격에 묻혀 있다. 쓰는 이유도 비용이 아니라 배터리다. 같은 모델을 CPU나 GPU로 돌리면 전력을 더 쓴다.</p>
 <h2 id="tops와-tflops">TOPS와 TFLOPS</h2>
-<p>기기 안 NPU의 성능은 주로 TOPS(Trillion Operations Per Second, 1초에 연산 1조 번)로 광고한다. Microsoft는 Copilot+ PC의 조건으로 NPU 40 TOPS 이상을 정했다. Qualcomm Snapdragon X Elite의 NPU는 45 TOPS다. Apple M4는 38 TOPS라는 값이 돌지만 Apple 공식 자료에서 확인하지 못했다.</p>
-<p>서로 다른 회사의 TOPS는 그대로 비교할 수 없다. 세는 기준이 회사마다 다르기 때문이다. 어느 정밀도(INT8인지 그보다 낮은지)로 재는지, MAC 하나를 연산 한 번으로 세는지 곱셈과 덧셈 두 번으로 세는지가 통일돼 있지 않다고 알고 있다(확인하지 않음).</p>
-<p>TOPS는 회로가 최대로 돌 때의 이론값이기도 하다. memory가 데이터를 제때 못 대면 실제 속도는 그보다 낮다.</p>
-<p>서버용 칩은 TFLOPS(1초에 부동소수점 연산 1조 번)를 많이 쓴다. RNGD가 FP8 기준 512 TFLOPS, REBEL-Quad가 2,048 TFLOPS라고 제조사가 밝혔다. 이것도 이론 최댓값이다.</p>
+<p>기기 안 NPU와 서버용 NPU는 성능을 다른 단위로 표시한다.</p>
+<p>기기 안 NPU는 주로 TOPS(Trillion Operations Per Second, 1초에 연산 1조 번)로 광고한다. 연산의 종류를 정하지 않은 단위이고 보통 INT8 같은 정수 연산으로 잰다. Microsoft는 Copilot+ PC의 조건으로 NPU 40 TOPS 이상을 정했다. Qualcomm Snapdragon X Elite의 NPU는 45 TOPS다. Apple M4는 38 TOPS라는 값이 돌지만 Apple 공식 자료에서 확인하지 못했다.</p>
+<p>서버용 칩은 TFLOPS(Tera Floating-point Operations Per Second, 1초에 부동소수점 연산 1조 번)를 많이 쓴다. RNGD가 FP8 기준 512 TFLOPS, REBEL-Quad가 2,048 TFLOPS라고 제조사가 밝혔다.</p>
+<p>두 단위 모두 읽을 때 조심할 점이 같다.</p>
+<ul>
+<li>서로 다른 회사의 값은 그대로 비교할 수 없다. 어느 정밀도로 재는지, MAC 하나를 연산 한 번으로 세는지 곱셈과 덧셈 두 번으로 세는지가 통일돼 있지 않다고 알고 있다(확인하지 않음).</li>
+<li>회로가 최대로 돌 때의 이론값이다. memory가 데이터를 제때 못 대면 실제 속도는 그보다 낮다.</li>
+<li>칩의 규모가 다르다. 512와 2,048을 4배 차이로 읽으면 안 된다. 제조사 자료의 전력이 RNGD 180 W, REBEL-Quad 600 W 미만이라 전력당으로 나누면 차이가 훨씬 작다.</li>
+</ul>
+<p>70B 모델로 이론값과 실제 상한을 어림하면 이렇다(제조사 수치로 직접 계산한 값이다). token 하나에 약 1,400억 번, 곧 0.14 TFLOP이 든다. 512 TFLOPS를 이것으로 나누면 1초에 token 약 3,700개가 이론값이다. 그런데 FP8로 바꾼 70B 모델의 가중치는 약 70 GB이고, 요청을 하나씩 처리하면 token마다 이것을 다 읽어야 한다. RNGD 한 장의 memory bandwidth 1.5 TB/s로 나누면 1초에 약 21개가 상한이다. 70 GB는 한 장의 48 GB에 들어가지 않아 실제로는 여러 장이 필요하고, 그러면 bandwidth도 장수만큼 늘어 상한이 달라진다. 이론값과 상한이 이만큼 벌어지는 원인은 memory이고 &quot;LLM 추론과 memory&quot; 절에 있다.</p>
 <h2 id="llm-추론과-memory">LLM 추론과 memory</h2>
 <p>LLM 추론은 연산 속도보다 memory 속도에 묶이는 경우가 많다. 요청을 하나씩 처리하면 token 하나를 만들 때마다 가중치 거의 전체를 memory에서 읽어야 한다. 가중치가 수십 GB면 연산 회로가 아무리 빨라도 memory가 1초에 보낼 수 있는 양(bandwidth)이 속도를 정한다. 여러 요청을 묶어 한 번에 처리(batch)하면 가중치를 한 번 읽어 여러 요청에 쓰므로 이 부담이 나뉜다.</p>
 <p>LLM은 앞서 처리한 token의 중간값도 보관해 두고 다음 token을 만들 때 다시 읽는다. 이것이 KV cache다. 대화가 길수록 커진다. 그래서 LLM 추론은 위 표의 &quot;다음 계산에 쓸 값만 보관&quot;보다 memory를 더 쓴다.</p>
@@ -202,12 +209,13 @@
 <li>Google TPU의 학습 사용, FP8 학습.</li>
 <li>데이터센터 총비용에서 전력이 차지하는 비중.</li>
 <li>제조사 효율 주장을 같은 조건에서 다시 잰 독립 자료.</li>
+<li>곱셈기 면적과 bit 수의 관계, 데이터센터 GPU 면적에서 Tensor Core가 차지하는 비율, NPU의 SRAM과 GPU 캐시의 크기 비교.</li>
 <li>&quot;MAC 배열에서 결과가 옆 회로로 전달된다&quot;는 설명은 NPU 일반에 대한 것이다. 제품마다 내부 구조가 다르다. FuriosaAI는 RNGD가 행렬 곱보다 일반적인 연산(tensor contraction, 여러 차원의 숫자 배열끼리 곱해 합치는 연산)을 기본 단위로 쓴다고 발표했는데, 그 내용은 읽지 않았다.</li>
 <li>출처 링크는 검색 요약으로 읽었고 원문 전체를 읽지는 않았다.</li>
 </ul>
 <h2 id="확인-질문">확인 질문</h2>
 <ol>
-<li><div>NPU가 GPU에서 줄인 것은 무엇이고, 그 대가로 못 하게 된 일은 무엇인가요?</div></li>
+<li><div>NPU가 GPU와 다르게 설계한 점 네 가지는 무엇이고, 그 대가로 못 하게 된 일은 무엇인가요?</div></li>
 <li><div>정밀도를 낮추면 칩에서 줄어드는 것 두 가지는 무엇인가요?</div></li>
 <li><div>학습에서 낮은 정밀도가 문제가 되는 이유는 무엇인가요?</div></li>
 <li><div>전력 효율이 총비용을 낮춘다는 논리는 어떤 전제에 서 있나요?</div></li>
@@ -225,6 +233,8 @@
 <li><a href="https://www.fluence.network/blog/npu-vs-gpu/" rel="noopener">Fluence, NPU vs GPU</a></li>
 <li><a href="https://support.microsoft.com/en-us/topic/windows-next-generation-ai-device-hardware-requirements-35782169-6eab-4d63-a5c5-c498c3037364" rel="noopener">Microsoft, Copilot+ PC 최소 사양</a></li>
 <li><a href="https://www.qualcomm.com/snapdragon-x-elite" rel="noopener">Qualcomm, Snapdragon X Elite</a></li>
+<li><a href="https://en.wikipedia.org/wiki/CUDA" rel="noopener">Wikipedia, CUDA</a>: 공개 연도</li>
+<li><a href="https://jax-ml.github.io/scaling-book/transformers" rel="noopener">All the Transformer Math You Need to Know</a>: token당 연산 수 어림</li>
 </ul>
 <h2 id="이-글에-대해">이 글에 대해</h2>
 <ul>
@@ -232,6 +242,11 @@
 <li>근거: 제품 수치와 제조사 주장은 2026-12-14 검색으로 확인. 목록은 &quot;출처&quot; 절</li>
 <li>한계: 수치 대부분이 제조사 발표값. 독립 기관이 같은 조건에서 잰 비교는 찾지 못함</li>
 <li>미확인: 칩 구조와 학습, 추론에 관한 일반 설명은 확인 없이 기억으로 작성. 특히 불확실한 곳은 문장에 표시</li>
+</ul>
+<h3 id="고친-기록">고친 기록</h3>
+<ul>
+<li>2판, 2026-12-15: 읽으며 나온 질문 11개를 반영. 구조 차이 네 항목의 순서와 설명(낮은 정밀도의 이득, SRAM에 올리는 것, compiler가 정하는 것, GPU와의 차이), 동작 순서의 compiler 설명, CUDA와 전용 회로 구분, backpropagation 용어, token당 연산 수 어림, TOPS와 TFLOPS 절 정리와 이론값 계산</li>
+<li>1판, 2026-12-14: 처음 씀</li>
 </ul>
       </div>
     </div>

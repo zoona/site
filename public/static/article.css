@@ -178,3 +178,4 @@ figcaption .hint { display: none; }
   .colophon .l, .colophon .r { grid-column: 1 / -1; text-align: left; }
   .colophon .r { margin-top: 6px; }
 }
+.meta .ver { margin-left: 8px; color: var(--muted); }
