@@ -30,6 +30,8 @@ jobs:
             "/|200|text/html|<title>"
             "/ai/|200|text/html|<title>"
             "/ai/vit/|200|text/html|og:image"
+            "/search/|200|text/html|data-index"
+            "/search.json|200|application/json|\"title\""
             "/og/home.png|200|image/png|-"
             "/api/e|405|-|-"
           )

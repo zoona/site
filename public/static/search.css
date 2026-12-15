@@ -1,0 +1,33 @@
+/* 검색 페이지. 줄 모양은 room.css의 .list를 그대로 쓰고, 전시실 그림 자리만 없앤다. 색과 글꼴은 base.css 변수만 쓴다. */
+.find .page { pointer-events: auto; }
+.find .head { margin-top: 0; padding-top: clamp(120px, 14vw, 180px); }
+.find .head h1 { font-size: clamp(72px, 11vw, 160px); }
+
+.find .box { margin-top: 18px; }
+.find .box[hidden] { display: none; }
+.find input {
+  display: block; width: 100%; margin: 0; padding: 6px 0 10px;
+  font: inherit; font-size: clamp(20px, 1.9vw, 24px); font-weight: 500; letter-spacing: -0.02em; line-height: 1.35;
+  color: var(--ink); background: none; border: 0; border-bottom: 1.5px solid var(--rule-strong); border-radius: 0;
+  -webkit-appearance: none; appearance: none;
+}
+.find input::placeholder { color: var(--faint); }
+.find input:focus-visible { outline: none; border-bottom-color: var(--accent); }
+.find input::-webkit-search-cancel-button, .find input::-webkit-search-decoration { -webkit-appearance: none; appearance: none; }
+.find .status { margin: 12px 0 0; font-size: 13px; font-weight: 400; color: var(--muted); min-height: 1.5em; }
+.find .nojs { margin: clamp(48px, 7vh, 84px) 0 0; font-size: 14px; color: var(--muted); }
+.find .nojs + .list { margin-top: 18px; }
+
+/* 본문에서 찾은 곳 한 줄 */
+.list .hit {
+  display: block; margin-top: 8px; font-size: 14px; line-height: 1.6; color: var(--ink-2); max-width: 40em;
+  overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2;
+}
+.list .hit .sec { color: var(--muted); margin-right: .6em; }
+.list mark { background: var(--sel); color: inherit; border-radius: 2px; padding: 0 .08em; }
+
+@media (max-width: 760px) {
+  .find .head h1 { font-size: clamp(64px, 20vw, 96px); }
+  .find input { font-size: 19px; }
+  .list .hit { font-size: 13.5px; }
+}

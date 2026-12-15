@@ -14,6 +14,18 @@
     if (e && Date.now() - e.at < 8000) { d.classList.add("arriving"); window.__enter = e; }
   }
 
+  // 입력칸 밖에서 / 를 누르면 검색 페이지로 간다. 검색 페이지 안에서는 search.js가 입력칸으로 옮긴다.
+  // 첫 화면의 키보드 조작(home.js: 화살표, Home, End, PageUp/Down, Enter, Esc)과 겹치지 않는다.
+  if (location.pathname !== "/search/") {
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented || e.isComposing) return;
+      var t = e.target, tag = t && t.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (t && t.isContentEditable)) return;
+      e.preventDefault();
+      location.href = "/search/" + (window.__keepQuery || "");
+    });
+  }
+
   var keep = new URLSearchParams();
   ["theme", "gl", "motion"].forEach(function (k) { if (q.has(k)) keep.set(k, q.get(k)); });
   var extra = keep.toString();
