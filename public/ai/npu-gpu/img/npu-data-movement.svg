@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 500" font-family="'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', system-ui, sans-serif">
+  <defs>
+    <marker id="ink" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0L9 4L0 8z" fill="#1a2229"/></marker>
+    <marker id="acc" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0L9 4L0 8z" fill="#d24a1f"/></marker>
+  </defs>
+
+  <!-- HBM: 가중치 전체 -->
+  <text x="20" y="26" font-size="15" font-weight="700" fill="#1a2229">HBM</text>
+  <text x="62" y="26" font-size="13" fill="#1a2229" fill-opacity=".6">가중치 전체. 연산 회로에서 멂</text>
+  <rect x="20" y="40" width="190" height="200" rx="8" fill="none" stroke="#1a2229" stroke-opacity=".9" stroke-width="1.5"/>
+  <g fill="#1a2229" fill-opacity=".16">
+    <rect x="36" y="56" width="34" height="34" rx="4"/><rect x="78" y="56" width="34" height="34" rx="4"/><rect x="120" y="56" width="34" height="34" rx="4"/><rect x="162" y="56" width="34" height="34" rx="4"/>
+    <rect x="36" y="98" width="34" height="34" rx="4"/><rect x="120" y="98" width="34" height="34" rx="4"/><rect x="162" y="98" width="34" height="34" rx="4"/>
+    <rect x="36" y="140" width="34" height="34" rx="4"/><rect x="120" y="140" width="34" height="34" rx="4"/><rect x="162" y="140" width="34" height="34" rx="4"/>
+    <rect x="36" y="182" width="34" height="34" rx="4"/><rect x="78" y="182" width="34" height="34" rx="4"/><rect x="120" y="182" width="34" height="34" rx="4"/><rect x="162" y="182" width="34" height="34" rx="4"/>
+  </g>
+  <rect x="78" y="98" width="34" height="34" rx="4" fill="none" stroke="#d24a1f" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <rect x="78" y="140" width="34" height="34" rx="4" fill="#d24a1f" fill-opacity=".5"/>
+
+  <!-- 칩 안: SRAM과 MAC 배열 -->
+  <text x="390" y="26" font-size="15" font-weight="700" fill="#1a2229">SRAM</text>
+  <text x="440" y="26" font-size="13" fill="#1a2229" fill-opacity=".6">작고 빠름. 회로 바로 옆</text>
+  <rect x="376" y="40" width="364" height="200" rx="8" fill="none" stroke="#1a2229" stroke-opacity=".9" stroke-width="1.5"/>
+  <rect x="392" y="56" width="124" height="168" rx="6" fill="#1a2229" fill-opacity=".06"/>
+  <rect x="410" y="74" width="40" height="40" rx="5" fill="#d24a1f"/>
+  <text x="430" y="99" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">지금</text>
+  <rect x="410" y="124" width="40" height="40" rx="5" fill="none" stroke="#d24a1f" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="430" y="149" font-size="13" fill="#d24a1f" text-anchor="middle">다음</text>
+  <rect x="410" y="176" width="88" height="36" rx="5" fill="#1a2229" fill-opacity=".1"/>
+  <text x="454" y="199" font-size="13" fill="#1a2229" fill-opacity=".78" text-anchor="middle">중간값</text>
+
+  <text x="640" y="72" font-size="13" font-weight="700" fill="#1a2229" text-anchor="middle">MAC 배열</text>
+  <g fill="#1a2229" fill-opacity=".2">
+    <rect x="566" y="84" width="26" height="26" rx="3"/><rect x="598" y="84" width="26" height="26" rx="3"/><rect x="630" y="84" width="26" height="26" rx="3"/><rect x="662" y="84" width="26" height="26" rx="3"/><rect x="694" y="84" width="26" height="26" rx="3"/>
+    <rect x="566" y="116" width="26" height="26" rx="3"/><rect x="598" y="116" width="26" height="26" rx="3"/><rect x="630" y="116" width="26" height="26" rx="3"/><rect x="662" y="116" width="26" height="26" rx="3"/><rect x="694" y="116" width="26" height="26" rx="3"/>
+    <rect x="566" y="148" width="26" height="26" rx="3"/><rect x="598" y="148" width="26" height="26" rx="3"/><rect x="630" y="148" width="26" height="26" rx="3"/><rect x="662" y="148" width="26" height="26" rx="3"/><rect x="694" y="148" width="26" height="26" rx="3"/>
+    <rect x="566" y="180" width="26" height="26" rx="3"/><rect x="598" y="180" width="26" height="26" rx="3"/><rect x="630" y="180" width="26" height="26" rx="3"/><rect x="662" y="180" width="26" height="26" rx="3"/><rect x="694" y="180" width="26" height="26" rx="3"/>
+  </g>
+
+  <!-- 1: HBM에서 SRAM으로 한 번 -->
+  <path d="M112 100 H402" fill="none" stroke="#d24a1f" stroke-width="2" marker-end="url(#acc)"/>
+  <circle cx="256" cy="82" r="11" fill="#d24a1f"/><text x="256" y="87" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+  <text x="274" y="87" font-size="13" fill="#1a2229">한 번 옮김</text>
+
+  <!-- 2: SRAM에서 MAC 배열로 여러 번 -->
+  <g fill="none" stroke="#1a2229" stroke-width="1.5" marker-end="url(#ink)">
+    <path d="M452 84 H558"/><path d="M452 94 H558"/><path d="M452 104 H558"/>
+  </g>
+  <circle cx="505" cy="64" r="11" fill="#1a2229"/><text x="505" y="69" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+
+  <!-- 3: 다음 조각을 미리 -->
+  <path d="M114 160 C 220 240, 350 220, 404 150" fill="none" stroke="#d24a1f" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#acc)"/>
+  <circle cx="262" cy="214" r="11" fill="#fff" stroke="#d24a1f" stroke-width="1.5"/><text x="262" y="219" font-size="13" font-weight="700" fill="#d24a1f" text-anchor="middle">3</text>
+
+  <!-- 설명 -->
+  <g font-size="14" fill="#1a2229">
+    <circle cx="31" cy="283" r="11" fill="#d24a1f"/><text x="31" y="288" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+    <text x="52" y="288">지금 계산에 쓸 가중치 조각만 SRAM에 올림. 전체는 들어가지 않음</text>
+    <circle cx="31" cy="313" r="11" fill="#1a2229"/><text x="31" y="318" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+    <text x="52" y="318">같은 조각을 쓰는 동안에는 HBM까지 가지 않고 SRAM에서 여러 번 읽음</text>
+    <circle cx="31" cy="343" r="11" fill="none" stroke="#d24a1f" stroke-width="1.5"/><text x="31" y="348" font-size="13" font-weight="700" fill="#d24a1f" text-anchor="middle">3</text>
+    <text x="52" y="348">계산하는 동안 다음 조각을 미리 가져와 회로가 기다리지 않게 함</text>
+  </g>
+
+  <!-- 시간 비교 -->
+  <line x1="20" y1="372" x2="740" y2="372" stroke="#1a2229" stroke-opacity=".16"/>
+  <text x="20" y="398" font-size="13" font-weight="700" fill="#1a2229">미리 가져오지 않을 때</text>
+  <g font-size="12" text-anchor="middle">
+    <rect x="190" y="384" width="60" height="20" rx="3" fill="none" stroke="#d24a1f"/><text x="220" y="398" fill="#d24a1f">가져옴</text>
+    <rect x="252" y="384" width="84" height="20" rx="3" fill="#1a2229" fill-opacity=".78"/><text x="294" y="398" fill="#fff">계산 1</text>
+    <rect x="338" y="384" width="60" height="20" rx="3" fill="none" stroke="#d24a1f"/><text x="368" y="398" fill="#d24a1f">가져옴</text>
+    <rect x="400" y="384" width="84" height="20" rx="3" fill="#1a2229" fill-opacity=".78"/><text x="442" y="398" fill="#fff">계산 2</text>
+    <rect x="486" y="384" width="60" height="20" rx="3" fill="none" stroke="#d24a1f"/><text x="516" y="398" fill="#d24a1f">가져옴</text>
+    <rect x="548" y="384" width="84" height="20" rx="3" fill="#1a2229" fill-opacity=".78"/><text x="590" y="398" fill="#fff">계산 3</text>
+  </g>
+  <text x="20" y="446" font-size="13" font-weight="700" fill="#1a2229">미리 가져올 때</text>
+  <g font-size="12" text-anchor="middle">
+    <rect x="190" y="432" width="60" height="20" rx="3" fill="none" stroke="#d24a1f"/><text x="220" y="446" fill="#d24a1f">가져옴</text>
+    <rect x="252" y="410" width="60" height="18" rx="3" fill="none" stroke="#d24a1f"/><text x="282" y="423" fill="#d24a1f">가져옴</text>
+    <rect x="338" y="410" width="60" height="18" rx="3" fill="none" stroke="#d24a1f"/><text x="368" y="423" fill="#d24a1f">가져옴</text>
+    <rect x="252" y="432" width="84" height="20" rx="3" fill="#1a2229" fill-opacity=".78"/><text x="294" y="446" fill="#fff">계산 1</text>
+    <rect x="338" y="432" width="84" height="20" rx="3" fill="#1a2229" fill-opacity=".78"/><text x="380" y="446" fill="#fff">계산 2</text>
+    <rect x="424" y="432" width="84" height="20" rx="3" fill="#1a2229" fill-opacity=".78"/><text x="466" y="446" fill="#fff">계산 3</text>
+  </g>
+  <line x1="632" y1="380" x2="632" y2="404" stroke="#1a2229" stroke-opacity=".42" stroke-dasharray="3 3"/>
+  <line x1="508" y1="428" x2="508" y2="456" stroke="#1a2229" stroke-opacity=".42" stroke-dasharray="3 3"/>
+  <text x="520" y="446" font-size="12" fill="#1a2229" fill-opacity=".6">계산이 끊기지 않아 더 일찍 끝남</text>
+  <text x="20" y="486" font-size="12" fill="#1a2229" fill-opacity=".6">칩 내부는 제품마다 다름. 일반적인 구조를 단순하게 그린 것이고 조각 수와 막대 길이는 예시</text>
+</svg>

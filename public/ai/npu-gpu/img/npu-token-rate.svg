@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" font-family="'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', system-ui, sans-serif">
+<defs><marker id="ink" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0L9 4L0 8z" fill="#1a2229"/></marker>
+<marker id="acc" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0L9 4L0 8z" fill="#d24a1f"/></marker></defs>
+<text x="20" y="24" font-size="15" font-weight="700" fill="#1a2229">70B 모델, RNGD 한 장으로 어림한 1초당 token 수</text>
+<text x="20" y="58" font-size="13" font-weight="700" fill="#1a2229">연산 회로 기준 이론값</text>
+<text x="180" y="58" font-size="12" fill="#1a2229" fill-opacity=".6">512 TFLOPS ÷ token 하나에 0.14 TFLOP</text>
+<rect x="20" y="68" width="700" height="30" rx="4" fill="#1a2229" fill-opacity=".78"/>
+<text x="710" y="89" font-size="15" font-weight="700" fill="#fff" text-anchor="end">약 3,700개</text>
+<text x="20" y="138" font-size="13" font-weight="700" fill="#1a2229">memory 기준 상한</text>
+<text x="150" y="138" font-size="12" fill="#1a2229" fill-opacity=".6">bandwidth 1.5 TB/s ÷ 가중치 70 GB</text>
+<rect x="20" y="148" width="4.1" height="30" rx="1.5" fill="#d24a1f"/>
+<text x="34.1015625" y="169" font-size="15" font-weight="700" fill="#d24a1f">약 21개</text>
+<text x="106.1015625" y="169" font-size="12" fill="#1a2229" fill-opacity=".6">요청 1개씩, 카드 1장 기준. 두 막대는 같은 눈금</text>
+<line x1="20" y1="200" x2="740" y2="200" stroke="#1a2229" stroke-opacity=".16"/>
+<text x="20" y="224" font-size="13" font-weight="700" fill="#1a2229">상한이 달라지는 조건</text>
+<text x="20" y="248" font-size="12" font-weight="700" fill="#1a2229">카드 수</text>
+<text x="84" y="248" font-size="12" fill="#1a2229" fill-opacity=".78">70 GB는 한 장의 48 GB에 들어가지 않아 여러 장이 필요함. bandwidth도 장수만큼 늘어남</text>
+<text x="20" y="270" font-size="12" font-weight="700" fill="#1a2229">batch</text>
+<text x="84" y="270" font-size="12" fill="#1a2229" fill-opacity=".78">여러 요청을 묶으면 한 번 읽은 가중치를 여러 요청에 씀</text>
+<text x="20" y="306" font-size="12" fill="#1a2229" fill-opacity=".6">제조사 발표값(512 TFLOPS, 1.5 TB/s, 48 GB)과 그 값으로 계산한 어림. 실제 속도를 잰 값이 아님</text>
+</svg>
