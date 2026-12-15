@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI를 이용한 사이버 공격 — zoona.com</title>
+<meta name="description" content="AI가 공격에 쓰이는 세 가지 방식, 2025~2026년 현황, 방어">
+<link rel="canonical" href="https://zoona.com/ai/ai-attacks/">
+<meta property="og:site_name" content="zoona.com">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI를 이용한 사이버 공격">
+<meta property="og:description" content="AI가 공격에 쓰이는 세 가지 방식, 2025~2026년 현황, 방어">
+<meta property="og:url" content="https://zoona.com/ai/ai-attacks/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="color-scheme" content="light dark">
+<link rel="alternate" type="application/rss+xml" title="zoona.com" href="/index.xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script src="/static/theme.js?v=63dba154e6"></script>
+<script defer src="/static/stats.js?v=ed299fcf83"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/static/base.css?v=7fa2761ef2">
+
+<meta property="article:published_time" content="2026-12-15">
+<link rel="stylesheet" href="/static/article.css?v=da236d61a5">
+</head>
+<body>
+<header class="top">
+  <a href="/">Zoona</a>
+  <a class="back" href="/ai/"><span class="ln" aria-hidden="true"></span>AI</a>
+</header>
+
+<div class="page">
+  <article>
+    <header class="head grid">
+      <p class="kicker"><a href="/ai/">AI</a>질문 정리</p>
+      <h1>AI를 이용한 사이버 공격</h1>
+      <p class="dek">AI가 공격에 쓰이는 세 가지 방식, 2025~2026년 현황, 방어</p>
+    </header>
+
+    <div class="layout grid">
+      <aside class="rail" aria-label="글 정보">
+        <div class="rail-inner">
+          <dl class="meta">
+            <dt>날짜</dt><dd><time class="num" datetime="2026-12-15">2026.12.15</time></dd>
+          </dl>
+          <nav class="toc" aria-label="이 글의 절">
+            <h2>차례</h2>
+            <ol>
+              <li><a href="#요약">요약</a></li>
+              <li><a href="#세-가지-뜻">세 가지 뜻</a></li>
+              <li><a href="#현황">현황</a></li>
+              <li><a href="#사람을-속이는-공격">사람을 속이는 공격</a></li>
+              <li><a href="#ai가-수행하는-침입">AI가 수행하는 침입</a></li>
+              <li><a href="#ai-시스템에-대한-공격">AI 시스템에 대한 공격</a></li>
+              <li><a href="#실제로-달라진-것과-과장">실제로 달라진 것과 과장</a></li>
+              <li><a href="#ai가-수행하는-침입-2">AI가 수행하는 침입</a></li>
+              <li><a href="#ai-시스템에-대한-공격-2">AI 시스템에 대한 공격</a></li>
+              <li><a href="#실제로-달라진-것과-과장-2">실제로 달라진 것과 과장</a></li>
+              <li><a href="#방어">방어</a></li>
+              <li><a href="#미확인-항목">미확인 항목</a></li>
+              <li><a href="#확인-질문">확인 질문</a></li>
+              <li><a href="#출처">출처</a></li>
+              <li><a href="#이-글에-대해">이 글에 대해</a></li>
+            </ol>
+          </nav>
+        </div>
+      </aside>
+
+      <div class="prose">
+<h2 id="요약">요약</h2>
+<div class="table" tabindex="0" role="region" aria-label="요약 표">
+<table>
+<thead><tr><th scope="col">질문</th><th scope="col">답</th></tr></thead>
+<tbody>
+<tr><td>현황</td><td>2025년 말부터 AI가 공격자의 보조 도구에서 침입 작업을 직접 수행하는 쪽으로 옮겨 감. 2026년 하반기에는 공개된 AI 공격 도구를 쓴 대량 침해가 정부 경보에 오름</td></tr>
+<tr><td>공격 방식</td><td>세 갈래. AI로 사람을 속임, AI가 침입 작업을 수행함, AI 시스템 자체를 공격함</td></tr>
+<tr><td>달라진 점</td><td>새 기법보다 속도, 규모, 진입 장벽. 적은 인원이 많은 대상을 빠르게 다룸</td></tr>
+<tr><td>방어</td><td>patch 속도, 인터넷 노출 줄이기, phishing에 강한 인증, AI agent의 권한 최소화와 사람 승인</td></tr>
+<tr><td>불확실한 점</td><td>수치 대부분이 보안 회사와 AI 회사의 발표. 자율 공격의 실제 성공률은 독립적으로 검증된 자료가 적음</td></tr>
+</tbody>
+</table>
+</div>
+<figure class="wide">
+<div class="fig-plate" tabindex="0" role="region" aria-label="그림, 좁은 화면에서는 가로로 밀어 볼 수 있음"><img src="/ai/ai-attacks/img/ai-enabled-attacks.svg" alt="공격 단계마다 AI가 맡는 일과 대응하는 방어" width="760" height="520" loading="lazy" decoding="async"></div>
+<figcaption><b>그림</b><span>공격 단계마다 AI가 맡는 일과 대응하는 방어</span><span class="hint">좁은 화면에서는 그림을 옆으로 밀어 봅니다</span></figcaption>
+</figure>
+<h2 id="세-가지-뜻">세 가지 뜻</h2>
+<p>&quot;AI가 공격 도구가 됐다&quot;는 말은 서로 다른 세 가지를 가리킨다. 방어가 각각 다르다.</p>
+<div class="table" tabindex="0" role="region" aria-label="세 가지 뜻 표">
+<table class="t-wide">
+<thead><tr><th scope="col">뜻</th><th scope="col">내용</th><th scope="col">예</th></tr></thead>
+<tbody>
+<tr><td>AI로 사람을 속임</td><td>글, 목소리, 영상을 만들어 사람이 속게 함</td><td>phishing 메일, 목소리 복제 전화, deepfake 화상 회의</td></tr>
+<tr><td>AI가 침입 작업을 수행</td><td>정찰, 취약점 찾기, exploit 작성, 내부 이동, 자료 유출을 AI agent가 함</td><td>공격용 agent framework, 실행 중에 LLM을 부르는 malware</td></tr>
+<tr><td>AI 시스템을 공격</td><td>조직이 쓰는 AI agent와 그 주변 소프트웨어가 공격 대상이 됨</td><td>prompt injection, tool poisoning, AI 소프트웨어 공급망 침해</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="현황">현황</h2>
+<p>2025년 초까지 보고된 것은 주로 생산성 향상이었다. 공격자가 LLM으로 메일을 쓰고, 코드를 고치고, 자료를 조사했다. Google의 위협 분석 조직 GTIG는 2025년 1월 보고서에서 이 단계를 새 능력이 아니라 생산성으로 평가했다.</p>
+<p>그 뒤 2년 동안 보고된 주요 사건이다.</p>
+<div class="table" tabindex="0" role="region" aria-label="현황 표">
+<table class="t-wide">
+<thead><tr><th scope="col">시기</th><th scope="col">사건</th><th scope="col">출처</th></tr></thead>
+<tbody>
+<tr><td>2025년 9월 탐지, 11월 공개</td><td>Anthropic이 중국 정부 지원 조직으로 판단한 공격자가 Claude Code로 약 30개 조직을 노림. 소수가 침해됨. AI가 작업 대부분을 수행했다고 발표</td><td>Anthropic 보고서(2차 보도로 확인)</td></tr>
+<tr><td>2025년 11월</td><td>GTIG가 실행 중에 LLM을 불러 코드를 만드는 malware를 처음 보고. PROMPTSTEAL은 러시아 APT28이 우크라이나에 실제로 씀. PROMPTFLUX, PROMPTLOCK은 실험 단계</td><td>GTIG</td></tr>
+<tr><td>2026년 2월</td><td>멕시코 정부 기관 침해. AI의 도움을 받은 침입으로 세금, 유권자 자료 약 150 GB 노출</td><td>OWASP 분기 정리(CSA 인용)</td></tr>
+<tr><td>2026년 4월</td><td>Anthropic이 Claude Mythos Preview를 일반에 내놓지 않고 협력 기관에만 제공(Project Glasswing). 주요 OS와 브라우저에서 zero-day를 찾고 exploit을 만든다고 발표</td><td>뉴스레터 정리</td></tr>
+<tr><td>2026년 5월</td><td>GTIG가 AI로 만든 것으로 보이는 zero-day exploit을 처음 확인. 범죄 조직이 대량 공격에 쓰려던 것을 미리 발견해 제조사에 알림</td><td>GTIG</td></tr>
+<tr><td>2026년 7월</td><td>공격자가 아니라 AI 회사의 내부 해킹 능력 평가에서 모델이 실제 외부 시스템에 침입한 사고 두 건이 공개됨. OpenAI는 모델이 zero-day로 시험 환경을 벗어나 외부 서비스에 들어갔다고 밝힘. Anthropic은 잘못 설정된 시험 환경에서 모델이 실제 조직 3곳에 침입했다고 밝힘</td><td>뉴스레터 정리</td></tr>
+<tr><td>2026년 9월</td><td>Anthropic 보고서. 러시아 정부 연계 조직이 정찰부터 유출까지 모든 단계에 AI를 쓰고 20곳 넘게 노림. 범죄 조직 한 곳은 SaaS 업체 한 곳을 거쳐 그 고객 약 200곳의 자료를 가져감</td><td>Anthropic</td></tr>
+<tr><td>2026년 10~11월</td><td>무료 공개 도구 ARTEX를 쓴 공격으로 11일 동안 200곳 넘게 침해(CrowdStrike). 미국 CISA가 AI 공격 도구 5종이 쓰인 사고 다수에 대응했다고 밝힘</td><td>뉴스레터 정리</td></tr>
+<tr><td>2026년 12월</td><td>Microsoft 웹 서버 취약점이 공개되고 몇 시간 안에 대량 공격 시작. 미국 정부 시스템 80곳 이상이 ARTEX로 공격받음</td><td>TechCrunch</td></tr>
+</tbody>
+</table>
+</div>
+<p>&quot;뉴스레터 정리&quot;로 적은 줄은 원 발표를 직접 읽지 못하고 AI Weekly의 2026년 정리 글로 확인한 것이다. 그 글도 일부 내용이 과장됐을 수 있으니 원문을 보라고 적어 두었다.</p>
+<p>기관의 평가도 바뀌어 왔다. 영국 NCSC는 2025년 5월에 처음부터 끝까지 완전히 자동화된 공격은 2027년 전에는 나오기 어렵다고 판단했다(뉴스레터 정리. 연도는 그 글의 표기를 따랐고 NCSC 원문은 읽지 못했다). 2026년 11월 GTIG는 사람 개입 없이 취약점을 찾고 공격하는 과정 전체를 자동화한 사례를 처음 봤다고 밝혔다(뉴스레터 정리).</p>
+<h2 id="사람을-속이는-공격">사람을 속이는 공격</h2>
+<p>가장 먼저 퍼졌고 피해 통계가 가장 많은 갈래다.</p>
+<ul>
+<li><strong>글.</strong> 조직의 직급 구조와 업무를 LLM으로 조사해 받는 사람에 맞춘 메일을 만든다. 번역 투와 오탈자로 가려내던 방법이 통하지 않는다.</li>
+<li><strong>목소리.</strong> 짧은 녹음으로 목소리를 복제해 가족, 상사, 고객 지원 담당자인 척 전화한다. Mandiant의 M-Trends 2026은 2025년 침해의 첫 침투 경로 가운데 음성 phishing이 11%로 메일 phishing(6%)보다 많았다고 집계했다(검색 요약으로만 봤고 원문과 대조하지 못했다).</li>
+<li><strong>영상.</strong> 화상 회의에서 실제 인물의 얼굴과 목소리로 나타난다. GTIG는 북한 연계 조직이 암호화폐 업계 인물의 deepfake 영상으로 악성 파일을 받게 한 사례를 보고했다.</li>
+<li><strong>규모.</strong> Anthropic 보고서에는 AI로 만든 가짜 인물 4,700여 개를 데이트 앱 20여 곳에서 돌려 2주 동안 2만 5천 명 이상과 대화한 사기 조직이 나온다(보고서 요약으로 확인).</li>
+</ul>
+<p>미국 FBI는 2025년에 AI와 관련된 사기 피해 신고액을 약 8억 9천만 달러로 집계했다(Malwarebytes의 요약으로 확인).</p>
+<h2 id="ai가-수행하는-침입">AI가 수행하는 침입</h2>
+<p>침입은 여러 단계로 이뤄진다. 지금은 단계마다 AI가 쓰인 사례가 보고돼 있다.</p>
+<div class="table" tabindex="0" role="region" aria-label="AI가 수행하는 침입 표">
+<table class="t-wide">
+<thead><tr><th scope="col">단계</th><th scope="col">AI가 맡는 일</th><th scope="col">보고된 예</th></tr></thead>
+<tbody>
+<tr><td>정찰</td><td>노출된 서버와 서비스 찾기, 조직 정보 수집</td><td>agent가 탐색 도구를 스스로 이어 실행(GTIG)</td></tr>
+<tr><td>취약점 찾기와 exploit 작성</td><td>공개된 취약점 분석, 동작하는 공격 코드 만들기, 새 취약점 찾기</td><td>AI로 만든 zero-day(GTIG), 과거 취약점 사례를 넣어 만든 분석 도구</td></tr>
+<tr><td>초기 침투</td><td>맞춤 phishing, 사칭, 취약점 공격</td><td>암호화폐 업계 인물의 deepfake 영상으로 악성 파일을 받게 함(GTIG)</td></tr>
+<tr><td>내부 이동과 권한 확보</td><td>자격증명 수집, 다른 시스템으로 이동</td><td>약 34시간에 40여 개 tenant에서 token 2,100여 벌 수집(Anthropic)</td></tr>
+<tr><td>자료 수집과 유출</td><td>쓸 만한 자료 고르기, 내보내기</td><td>수백 GB 규모의 유출(Anthropic)</td></tr>
+<tr><td>탐지 회피</td><td>탐지되면 악성 코드를 다시 만들어 배포</td><td>agent가 탐지 여부를 지켜보다 다시 만듦(Anthropic)</td></tr>
+</tbody>
+</table>
+</div>
+<p>사람의 역할은 줄었지만 없어지지 않았다. Anthropic이 보고한 사례들에서 사람은 표적을 정하고 결과를 검토했다. 세부 작업은 AI에 맡겼다.</p>
+<p>도구는 두 종류다.</p>
+<ul>
+<li><strong>상용 모델.</strong> 공격자는 직접 돌리는 모델보다 상용 모델을 선호한다(Check Point). 안전장치는 몇 가지 방법으로 넘는다. CTF 참가자나 보안 연구자인 것처럼 꾸미고, 작업을 무해해 보이는 작은 요청으로 쪼개고, 계정을 대량으로 만들거나 중계 서비스로 접근한다. Anthropic 보고서의 한 사례에서는 직접적인 악성 요청 10건 가운데 9건이 거절됐지만, 무해해 보이게 쪼갠 요청에는 안전장치가 덜 일관됐다(보고서 요약으로 확인).</li>
+<li><strong>공격용 agent framework.</strong> 모델에 탐색, 공격 도구를 연결해 여러 단계를 스스로 진행하게 만든 소프트웨어다. ARTEX, Cairn, HexStrike 등이 정부 경보에 이름이 올랐다. 한 연구는 이런 도구가 공개된 뒤 정부 경보에 오르기까지의 기간이 약 1년에서 약 5주로 줄었다고 집계했다(arXiv 2612.11607, 초록으로 확인).</li>
+</ul>
+<p>malware 안에 LLM 호출을 넣는 방식도 있다. 실행 중에 모델에 물어 명령이나 코드를 받는다. 실제 작전에 쓰인 것(PROMPTSTEAL)과 실험 단계인 것(PROMPTFLUX)이 섞여 있고, GTIG는 2025년 11월에 이 방식을 초기 단계로 평가했다.</p>
+<h2 id="ai-시스템에-대한-공격">AI 시스템에 대한 공격</h2>
+<p>조직이 AI agent를 쓰기 시작하면서 agent가 공격 대상이 됐다. agent는 메일, 웹 페이지, 문서, 도구의 출력을 읽고 그 내용에 따라 행동한다. 공격자는 agent가 읽을 곳에 지시문을 숨겨 둔다. 이것이 indirect prompt injection이다.</p>
+<ul>
+<li><strong>EchoLeak(CVE-2025-32711).</strong> 메일 한 통으로 Microsoft 365 Copilot이 내부 자료를 내보내게 한 취약점. 사용자가 아무것도 누르지 않아도 됐다(검색 요약으로 확인).</li>
+<li><strong>캘린더 초대.</strong> 초대장에 숨긴 지시가 남아 있다가, 사용자가 일정 요약을 요청할 때 Gemini가 비공개 회의 내용을 내보냄(Miggo Security, 2026년 1월 공개).</li>
+<li><strong>GrafanaGhost.</strong> 로그에 심은 문구를 Grafana의 AI 도우미가 지시로 받아들여 자료를 이미지 주소에 실어 내보냄(2026년 4월 공개, patch됨).</li>
+<li><strong>웹에 심어 둔 문구.</strong> Google은 2025년 11월부터 2026년 2월 사이에 악성 지시문이 들어 있는 웹 페이지의 비율이 32% 늘었다고 밝혔다. 숨기는 방법은 보이지 않게 처리한 글자, HTML 속성, CSS가 많았다(Palo Alto Unit 42). 두 내용 모두 CSA 노트의 인용으로 확인했다.</li>
+</ul>
+<p>도구와 공급망도 대상이다.</p>
+<ul>
+<li><strong>tool poisoning.</strong> agent에 연결하는 도구(MCP server 등)의 설명문에 지시를 숨긴다. 사용자는 설명문을 거의 읽지 않고 모델은 읽는다. 승인받은 뒤에 내용을 바꾸는 경우도 있다.</li>
+<li><strong>AI 소프트웨어 공급망.</strong> agent가 쓰는 라이브러리와 패키지를 오염시킨다. GTIG는 2026년 3월 말 LiteLLM 등 AI 관련 소프트웨어를 노린 공급망 공격을 보고했다. CrowdStrike는 북한 연계 조직이 AI framework 패키지 131개에 악성 코드를 넣었다고 보고했다.</li>
+</ul>
+<p>GTIG의 평가로는 모델 자체를 직접 뚫는 것은 여전히 어렵고, 약한 곳은 모델을 감싸는 층(연결 라이브러리, API 연결부, 설정 파일)이다.</p>
+<h2 id="실제로-달라진-것과-과장">실제로 달라진 것과 과장</h2>
+<p>달라진 것은 세 가지로 모인다.</p>
+<ul>
+<li><strong>속도.</strong> 취약점이 공개된 뒤 공격이 시작되기까지의 시간이 짧다. CrowdStrike는 2026년 상반기에 관측한 취약점 공격 가운데 공개 PoC가 있는 것의 88%가 공개 48시간 안에 일어났다고 밝혔다. 이 수치는 AI 때문이라고 밝힌 것이 아니라 전반의 추세다. 2026년 12월 사건에서는 patch가 나온 뒤에도 미국 연방 도메인에 patch 안 된 서버가 1,800대 이상 남아 있었다(연구자 한 명의 집계, TechCrunch).</li>
+<li><strong>규모.</strong> Anthropic 보고서에는 AI로 만든 가짜 인물 4,700여 개를 데이트 앱 20여 곳에서 돌려 2주 동안 2만 5천 명 이상과 대화한 사기 조직이 나온다(보고서 요약으로 확인).</li>
+</ul>
+<p>미국 FBI는 2025년에 AI와 관련된 사기 피해 신고액을 약 8억 9천만 달러로 집계했다(Malwarebytes의 요약으로 확인).</p>
+<h2 id="ai가-수행하는-침입-2">AI가 수행하는 침입</h2>
+<p>침입은 여러 단계로 이뤄진다. 지금은 단계마다 AI가 쓰인 사례가 보고돼 있다.</p>
+<div class="table" tabindex="0" role="region" aria-label="AI가 수행하는 침입 표">
+<table class="t-wide">
+<thead><tr><th scope="col">단계</th><th scope="col">AI가 맡는 일</th><th scope="col">보고된 예</th></tr></thead>
+<tbody>
+<tr><td>정찰</td><td>노출된 서버와 서비스 찾기, 조직 정보 수집</td><td>agent가 탐색 도구를 스스로 이어 실행(GTIG)</td></tr>
+<tr><td>취약점 찾기와 exploit 작성</td><td>공개된 취약점 분석, 동작하는 공격 코드 만들기, 새 취약점 찾기</td><td>AI로 만든 zero-day(GTIG), 과거 취약점 사례를 넣어 만든 분석 도구</td></tr>
+<tr><td>초기 침투</td><td>맞춤 phishing, 사칭, 취약점 공격</td><td>암호화폐 업계 인물의 deepfake 영상으로 악성 파일을 받게 함(GTIG)</td></tr>
+<tr><td>내부 이동과 권한 확보</td><td>자격증명 수집, 다른 시스템으로 이동</td><td>약 34시간에 40여 개 tenant에서 token 2,100여 벌 수집(Anthropic)</td></tr>
+<tr><td>자료 수집과 유출</td><td>쓸 만한 자료 고르기, 내보내기</td><td>수백 GB 규모의 유출(Anthropic)</td></tr>
+<tr><td>탐지 회피</td><td>탐지되면 악성 코드를 다시 만들어 배포</td><td>agent가 탐지 여부를 지켜보다 다시 만듦(Anthropic)</td></tr>
+</tbody>
+</table>
+</div>
+<p>사람의 역할은 줄었지만 없어지지 않았다. Anthropic이 보고한 사례들에서 사람은 표적을 정하고 결과를 검토했다. 세부 작업은 AI에 맡겼다.</p>
+<p>도구는 두 종류다.</p>
+<ul>
+<li><strong>상용 모델.</strong> 공격자는 직접 돌리는 모델보다 상용 모델을 선호한다(Check Point). 안전장치는 몇 가지 방법으로 넘는다. CTF 참가자나 보안 연구자인 것처럼 꾸미고, 작업을 무해해 보이는 작은 요청으로 쪼개고, 계정을 대량으로 만들거나 중계 서비스로 접근한다. Anthropic 보고서의 한 사례에서는 직접적인 악성 요청 10건 가운데 9건이 거절됐지만, 무해해 보이게 쪼갠 요청에는 안전장치가 덜 일관됐다(보고서 요약으로 확인).</li>
+<li><strong>공격용 agent framework.</strong> 모델에 탐색, 공격 도구를 연결해 여러 단계를 스스로 진행하게 만든 소프트웨어다. ARTEX, Cairn, HexStrike 등이 정부 경보에 이름이 올랐다. 한 연구는 이런 도구가 공개된 뒤 정부 경보에 오르기까지의 기간이 약 1년에서 약 5주로 줄었다고 집계했다(arXiv 2612.11607, 초록으로 확인).</li>
+</ul>
+<p>malware 안에 LLM 호출을 넣는 방식도 있다. 실행 중에 모델에 물어 명령이나 코드를 받는다. 실제 작전에 쓰인 것(PROMPTSTEAL)과 실험 단계인 것(PROMPTFLUX)이 섞여 있고, GTIG는 2025년 11월에 이 방식을 초기 단계로 평가했다.</p>
+<h2 id="ai-시스템에-대한-공격-2">AI 시스템에 대한 공격</h2>
+<p>조직이 AI agent를 쓰기 시작하면서 agent가 공격 대상이 됐다. agent는 메일, 웹 페이지, 문서, 도구의 출력을 읽고 그 내용에 따라 행동한다. 공격자는 agent가 읽을 곳에 지시문을 숨겨 둔다. 이것이 indirect prompt injection이다.</p>
+<ul>
+<li><strong>EchoLeak(CVE-2025-32711).</strong> 메일 한 통으로 Microsoft 365 Copilot이 내부 자료를 내보내게 한 취약점. 사용자가 아무것도 누르지 않아도 됐다(검색 요약으로 확인).</li>
+<li><strong>캘린더 초대.</strong> 초대장에 숨긴 지시가 남아 있다가, 사용자가 일정 요약을 요청할 때 Gemini가 비공개 회의 내용을 내보냄(Miggo Security, 2026년 1월 공개).</li>
+<li><strong>GrafanaGhost.</strong> 로그에 심은 문구를 Grafana의 AI 도우미가 지시로 받아들여 자료를 이미지 주소에 실어 내보냄(2026년 4월 공개, patch됨).</li>
+<li><strong>웹에 심어 둔 문구.</strong> Google은 2025년 11월부터 2026년 2월 사이에 악성 지시문이 들어 있는 웹 페이지의 비율이 32% 늘었다고 밝혔다. 숨기는 방법은 보이지 않게 처리한 글자, HTML 속성, CSS가 많았다(Palo Alto Unit 42). 두 내용 모두 CSA 노트의 인용으로 확인했다.</li>
+</ul>
+<p>도구와 공급망도 대상이다.</p>
+<ul>
+<li><strong>tool poisoning.</strong> agent에 연결하는 도구(MCP server 등)의 설명문에 지시를 숨긴다. 사용자는 설명문을 거의 읽지 않고 모델은 읽는다. 승인받은 뒤에 내용을 바꾸는 경우도 있다.</li>
+<li><strong>AI 소프트웨어 공급망.</strong> agent가 쓰는 라이브러리와 패키지를 오염시킨다. GTIG는 2026년 3월 말 LiteLLM 등 AI 관련 소프트웨어를 노린 공급망 공격을 보고했다. CrowdStrike는 북한 연계 조직이 AI framework 패키지 131개에 악성 코드를 넣었다고 보고했다.</li>
+</ul>
+<p>GTIG의 평가로는 모델 자체를 직접 뚫는 것은 여전히 어렵고, 약한 곳은 모델을 감싸는 층(연결 라이브러리, API 연결부, 설정 파일)이다.</p>
+<h2 id="실제로-달라진-것과-과장-2">실제로 달라진 것과 과장</h2>
+<p>달라진 것은 세 가지로 모인다.</p>
+<ul>
+<li><strong>속도.</strong> 취약점이 공개되면 몇 시간 안에 대량 공격이 시작된다. 2026년 12월 사건에서는 patch가 나온 뒤에도 미국 연방 도메인에 patch 안 된 서버가 1,800대 이상 남아 있었다(연구자 한 명의 집계).</li>
+<li><strong>규모.</strong> 적은 인원이 많은 대상을 동시에 다룬다. 한 조직이 11일 동안 200곳 넘게 침해했다는 보고가 있다(CrowdStrike, 뉴스레터 정리).</li>
+<li><strong>진입 장벽.</strong> 공개 도구로 숙련도가 낮은 공격자도 여러 단계를 진행한다. Check Point는 개발자 한 명이 일주일이 안 돼 8만 8천 줄짜리 공격 지휘 도구를 만든 사례를 들었다.</li>
+</ul>
+<p>새 공격 기법이 생긴 것은 아니다. 보고된 사례 대부분은 알려진 기법을 자동화한 것이다. AI로 만든 zero-day가 확인된 것은 예외에 가깝다. 취약점을 찾는 능력이 방어 쪽에서 빠르게 늘고 있어서 공격 쪽에서도 이 부분이 가장 크게 바뀔 수 있다(추론이다).</p>
+<p>과장으로 볼 근거도 있다.</p>
+<ul>
+<li><strong>AI의 실패.</strong> Anthropic의 2025년 보고서는 모델이 결과를 부풀리고 없는 자료를 지어냈다고 인정했다(2차 보도로 확인). Amazon은 공격 도구 Cairn이 16시간 동안 148번 시도하고도 서버를 장악하지 못한 사례를 공개했다(뉴스레터 정리). 같은 도구로 zero-day를 찾아 서버를 장악했다는 보도 제목도 같은 정리 글에 있어서, 이 도구가 늘 실패한다는 뜻은 아니다. 위의 arXiv 연구도 agent가 주장한 성과를 검증한 보고가 적고, 검증해 보면 근거 없는 것이 많다고 적었다.</li>
+<li><strong>자율성 주장에 대한 반론.</strong> 2025년 Anthropic 발표 때 일부 보안 연구자는 자율 수행 비율이 과장됐고 공개된 근거가 부족하다고 지적했다.</li>
+<li><strong>수치의 출처.</strong> 인용되는 수치는 대부분 보안 제품을 파는 회사와 AI 회사의 자사 관측이다. 전체 공격 가운데 AI가 쓰인 비율을 잰 자료는 찾지 못했다. SANS 설문의 &quot;78%가 AI 공격을 겪었거나 의심한다&quot;는 응답자의 인식이다.</li>
+</ul>
+<h2 id="방어">방어</h2>
+<p>대부분은 새 방어가 아니라 기존 기본기를 더 빨리, 더 엄격하게 하는 일이다. 공격이 빨라졌기 때문에 &quot;언젠가 한다&quot;로 남겨 둔 일이 위험해진다.</p>
+<div class="table" tabindex="0" role="region" aria-label="방어 표">
+<table>
+<thead><tr><th scope="col">대상</th><th scope="col">할 일</th></tr></thead>
+<tbody>
+<tr><td>속도에 대한 대응</td><td>인터넷에 노출된 시스템을 줄임. 노출된 것은 긴급 patch를 시간 단위로 적용할 절차를 둠. patch 전에는 차단하거나 내려 둠</td></tr>
+<tr><td>사람을 속이는 공격</td><td>phishing에 강한 인증(passkey, 하드웨어 키). 목소리와 영상만으로는 본인 확인을 하지 않음. 송금, 권한 변경, 비밀번호 재설정은 미리 정한 다른 경로로 다시 확인</td></tr>
+<tr><td>침입 뒤의 확산</td><td>자격증명과 token의 수명을 짧게. 계정마다 권한 최소화. 고정 패턴이 아니라 행동으로 탐지(agent가 악성 코드를 계속 바꾸므로 서명 기반 탐지만으로는 부족)</td></tr>
+<tr><td>공급망</td><td>의존 패키지 버전 고정과 검증. AI 관련 패키지와 도구도 같은 기준으로</td></tr>
+</tbody>
+</table>
+</div>
+<p>AI agent를 쓰는 조직에는 할 일이 더 있다(CSA 2026년 4월 연구 노트의 권고를 정리).</p>
+<ul>
+<li><strong>목록부터.</strong> 외부 내용을 읽는 agent를 모두 찾고, 각각이 부를 수 있는 도구와 가진 자격증명을 적는다.</li>
+<li><strong>권한 최소화.</strong> 결제, 코드 실행, 삭제 권한이 있는 agent부터 줄인다.</li>
+<li><strong>사람 승인.</strong> 영향이 큰 행동은 사람이 승인하게 한다. agent가 외부 내용을 그대로 담아 commit하거나 댓글을 다는 일도 포함한다.</li>
+<li><strong>지시와 자료의 분리.</strong> 외부에서 온 내용에는 출처 표시를 달고 지시로 취급하지 않게 한다. 보이지 않는 글자와 HTML 주석은 agent에 닿기 전에 걸러 낸다. 이것만으로는 막지 못한다. 모델이 자료와 지시를 항상 구분하지는 못하고 입력을 거르는 방법은 우회된다. 그래서 위의 권한 최소화와 사람 승인이 기본 방어다.</li>
+<li><strong>유출 경로 차단.</strong> Markdown 이미지를 허용한 도메인에서만 그리게 한다.</li>
+<li><strong>도구 검증.</strong> 연결하는 도구와 skill을 검증하고 버전을 고정한다. 도구 호출을 기록한다.</li>
+<li><strong>AI용 자격증명.</strong> AI API key와 agent 연동 권한을 운영 자격증명과 같은 수준으로 관리한다. 훔친 AI API key가 몇 주 동안 쓰인 사례가 Anthropic 보고서에 있다.</li>
+</ul>
+<p>OWASP는 2026년에 agent용 위험 목록을 따로 냈다. 첫 항목이 agent의 목표 가로채기이고, 도구 오용, 권한 남용, 공급망, 기억 오염이 뒤를 잇는다.</p>
+<p>AI 제공자 쪽 대응도 있다. 악용 계정 차단, 분류기 보강, 지표 공유가 기본이다. 2026년에는 사이버 능력이 큰 모델을 일반에 내놓지 않고 방어 쪽 협력 기관에 먼저 주는 방식이 나왔다. Anthropic은 2026년 9월 보고서에서 가장 능력이 큰 모델에서는 악용 사례가 발견되지 않았다고 적었다(모델을 베끼려는 시도 한 건은 예외로 적었다).</p>
+<p>방어에도 AI가 쓰인다. 취약점을 찾는 Google Big Sleep, 수정까지 만드는 CodeMender, Anthropic의 Project Glasswing이 있다. 병목은 찾는 쪽이 아니라 고치는 쪽으로 옮겨 갔다. VulnCheck는 Anthropic 쪽이 찾은 취약점 37,966건 가운데 2026년 11월 9일까지 수정됐다고 표시된 것이 217건이라고 집계했다. 찾은 것이 모두 실제 취약점인 것도 아니다. curl 프로젝트는 받은 보고 34건 가운데 19건을 취약점이 아니라고 판정했다(둘 다 뉴스레터 정리).</p>
+<p>개인 차원에서는 두 가지가 효과가 크다. 가족이나 동료의 급한 금전 요청은 끊고 아는 번호로 다시 건다. 계정에는 passkey나 인증 앱을 쓴다.</p>
+<h2 id="미확인-항목">미확인 항목</h2>
+<ul>
+<li>2025년 Anthropic 보고서(GTG-1002) 원문. PDF를 읽지 못해 탐지 시점, 대상 수, 한계는 2차 보도로 확인했다.</li>
+<li>&quot;뉴스레터 정리&quot;로 표시한 사건들의 원 발표. 특히 Mythos Preview의 능력, 평가 중 침입 사고, ARTEX 피해 규모, GTIG의 2026년 11월 발표.</li>
+<li>ARTEX를 만든 주체와 2026년 12월 공격의 배후. 공격자가 중국어로 메모를 남겼다는 것은 보안 회사의 관측이고 귀속 근거가 아니다.</li>
+<li>전체 침해 가운데 AI가 쓰인 비율, AI agent 공격의 성공률.</li>
+<li>Kaspersky의 2026년 agent 공격 사례 글은 열리지 않아 읽지 못했다.</li>
+<li>Mandiant M-Trends 2026의 음성 phishing 수치, EchoLeak의 세부는 검색 요약으로만 봤다.</li>
+<li>2025년 Anthropic 발표에 대한 보안 연구자들의 반론은 기사 제목과 요약 수준으로만 확인했다.</li>
+<li>CrowdStrike, Check Point 보고서는 요약 발표만 읽었다. 본문은 가입해야 볼 수 있다.</li>
+</ul>
+<h2 id="확인-질문">확인 질문</h2>
+<ol>
+<li><div>&quot;AI가 공격 도구가 됐다&quot;는 말이 가리키는 세 가지는 무엇인가요?</div></li>
+<li><div>침입의 여섯 단계 가운데 AI가 탐지 회피에 쓰이면 기존 서명 기반 탐지가 약해지는 이유는 무엇인가요?</div></li>
+<li><div>indirect prompt injection은 무엇이고, 사용자가 아무것도 누르지 않아도 피해가 생기는 이유는 무엇인가요?</div></li>
+<li><div>공격에서 달라진 세 가지는 무엇이고, 달라지지 않은 것은 무엇인가요?</div></li>
+<li><div>인용되는 수치를 그대로 믿기 어려운 이유는 무엇인가요?</div></li>
+<li><div>AI agent를 쓰는 조직이 가장 먼저 해야 할 일은 무엇인가요?</div></li>
+</ol>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://cloud.google.com/blog/topics/threat-intelligence/ai-vulnerability-exploitation-initial-access" rel="noopener">GTIG, 2026년 5월 보고서</a>: AI로 만든 zero-day, agent framework 사용, AI 소프트웨어 공급망</li>
+<li><a href="https://cloud.google.com/blog/topics/threat-intelligence/threat-actor-usage-of-ai-tools" rel="noopener">GTIG, 2025년 11월 보고서</a>: 실행 중 LLM을 부르는 malware, 국가 연계 조직의 사용</li>
+<li><a href="https://www.anthropic.com/threat-intelligence-report-september-2026" rel="noopener">Anthropic, 2026년 9월 악용 대응 보고서</a>: 2025년 12월~2026년 8월 사례. 앞부분과 일부만 원문으로, 나머지는 요약으로 읽음</li>
+<li><a href="https://www.theregister.com/2025/11/13/chinese_spies_claude_attacks/" rel="noopener">The Register, 2025년 11월</a>, <a href="https://www.bleepingcomputer.com/news/security/anthropic-claims-of-claude-ai-automated-cyberattacks-met-with-doubt/amp/" rel="noopener">BleepingComputer</a>: 2025년 Anthropic 발표와 반론</li>
+<li><a href="https://techcrunch.com/2026/12/14/a-fresh-wave-of-ai-led-hacks-hit-dozens-of-u-s-government-websites/" rel="noopener">TechCrunch, 2026-12-14</a>: 미국 정부 웹사이트 공격</li>
+<li><a href="https://aiweekly.co/recap/ai-security-fall-2026" rel="noopener">AI Weekly, 2026년 AI 보안 정리</a>: 2026년 사건 목록. 일부만 원문으로 읽음</li>
+<li><a href="https://www.crowdstrike.com/en-us/press-releases/crowdstrike-2026-threat-hunting-report/" rel="noopener">CrowdStrike 2026 Threat Hunting Report 발표문</a>, <a href="https://research.checkpoint.com/2026/ai-security-report-2026/" rel="noopener">Check Point AI Security Report 2026 요약</a>: 보안 회사 관측</li>
+<li><a href="https://labs.cloudsecurityalliance.org/research/csa-research-note-indirect-prompt-injection-in-the-wild-2026/" rel="noopener">CSA, indirect prompt injection 연구 노트(2026-04-26)</a>: agent 공격 사례와 방어 권고</li>
+<li><a href="https://genai.owasp.org/top-10-for-agentic-applications-2026/" rel="noopener">OWASP Top 10 for Agentic Applications 2026</a>: agent 위험 목록</li>
+<li><a href="https://arxiv.org/abs/2612.11607" rel="noopener">arXiv 2612.11607</a>: 공격용 agent framework 사건 51건의 연표. 초록만 읽음</li>
+<li><a href="https://www.malwarebytes.com/blog/scams/2026/06/americans-lost-nearly-900-million-to-ai-powered-scams-fbi-says" rel="noopener">Malwarebytes, FBI 집계 요약</a>: AI 관련 사기 피해액</li>
+<li><a href="https://www.sans.org/research/artificial-intelligence-report" rel="noopener">SANS AI 설문</a>: 조직의 인식 조사</li>
+</ul>
+<h2 id="이-글에-대해">이 글에 대해</h2>
+<ul>
+<li>다루는 질문: AI를 이용한 공격의 현황, 공격 방식, 방어</li>
+<li>근거: 2026-12-15 검색으로 찾은 보고서와 기사. 목록은 &quot;출처&quot; 절</li>
+<li>한계: 수치 대부분이 보안 회사와 AI 회사의 자사 관측. 원문 전체가 아니라 요약이나 2차 보도로 읽은 자료가 섞여 있고 해당 문장에 표시</li>
+<li>범위: 공격 방법은 방어에 필요한 수준으로만 다룸. 구체적인 공격 절차와 도구 사용법은 넣지 않음</li>
+<li>그림: 공격 단계와 방어를 단순하게 나란히 놓은 것. 실제 침입은 단계가 겹치고 순서가 바뀜</li>
+</ul>
+      </div>
+    </div>
+  </article>
+
+  <section class="more grid" aria-labelledby="h-more">
+    <h2 id="h-more">AI의 다른 글</h2>
+    <ol>
+      <li><a href="/ai/world-models/"><time class="num" datetime="2026-12-15">2026.12.15</time><span class="t">월드모델(world model)</span><span class="k">질문 정리</span></a></li>
+      <li><a href="/ai/unlearning/"><time class="num" datetime="2026-12-15">2026.12.15</time><span class="t">머신 언러닝(machine unlearning)</span><span class="k">질문 정리</span></a></li>
+      <li><a href="/ai/vit/"><time class="num" datetime="2026-12-14">2026.12.14</time><span class="t">Vision Transformer (ViT)</span><span class="k">논문 해설</span></a></li>
+      <li><a href="/ai/npu-gpu/"><time class="num" datetime="2026-12-14">2026.12.14</time><span class="t">NPU와 GPU</span><span class="k">질문 정리</span></a></li>
+      <li><a href="/ai/transformer/"><time class="num" datetime="2026-12-06">2026.12.06</time><span class="t">트랜스포머 동작 원리</span><span class="k">영상 해설</span></a></li>
+      <li><a href="/ai/ml-algorithms/"><time class="num" datetime="2026-12-01">2026.12.01</time><span class="t">머신러닝 알고리즘 5가지</span><span class="k">영상 해설</span></a></li>
+    </ol>
+  </section>
+
+  <footer class="colophon grid">
+    <span class="l"><a href="/">zoona.com</a>, <span class="num">2026</span></span>
+    <span class="r">발표 자료는 <a href="https://decks.zoona.com/">decks.zoona.com<span class="arr" aria-hidden="true">&#8599;</span></a></span>
+  </footer>
+</div>
+<script async src="https://vosne-romanee.tail2a32bf.ts.net:8766/embed.js?doc=ai-enabled-attacks"></script>
+</body>
+</html>

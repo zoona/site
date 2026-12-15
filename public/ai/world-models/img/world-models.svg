@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 460" font-family="'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', system-ui, sans-serif">
+<defs><marker id="ink" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0L9 4L0 8z" fill="#1a2229"/></marker>
+<marker id="acc" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0L9 4L0 8z" fill="#d24a1f"/></marker></defs>
+<text x="20" y="24" font-size="13" font-weight="700" fill="#1a2229" fill-opacity=".6">현실</text>
+<path d="M670 56 L670 42 L95 42 L95 52" fill="none" stroke="#1a2229" stroke-opacity=".5" stroke-width="1.5" marker-end="url(#ink)"/>
+<text x="382" y="34" font-size="12" fill="#1a2229" fill-opacity=".7" text-anchor="middle">실행한 결과로 다음 관측이 들어옴</text>
+<rect x="20" y="56" width="150" height="50" rx="5" fill="none" stroke="#1a2229" stroke-opacity=".9" stroke-width="1.2"/>
+<text x="95" y="77" font-size="14" font-weight="700" fill="#1a2229" text-anchor="middle">관측</text>
+<text x="95" y="96" font-size="12" fill="#1a2229" fill-opacity=".7" text-anchor="middle">카메라 영상, 센서 값</text>
+<rect x="600" y="56" width="140" height="50" rx="5" fill="#1a2229" fill-opacity=".78"/>
+<text x="670" y="77" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">현실에서 실행</text>
+<text x="670" y="96" font-size="12" fill="#fff" fill-opacity=".85" text-anchor="middle">고른 행동 하나만</text>
+<rect x="10" y="144" width="740" height="166" rx="8" fill="#1a2229" fill-opacity=".04"/>
+<text x="24" y="166" font-size="13" font-weight="700" fill="#1a2229" fill-opacity=".6">모델 안</text>
+<path d="M95 106 L95 186" fill="none" stroke="#1a2229" stroke-width="1.5" marker-end="url(#ink)"/>
+<circle cx="113" cy="123" r="9" fill="#d24a1f"/><text x="113" y="127.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<text x="128" y="128" font-size="12" fill="#1a2229">encoder로 줄임</text>
+<rect x="50" y="190" width="90" height="44" rx="5" fill="#1a2229" fill-opacity=".08"/>
+<text x="95" y="210" font-size="14" font-weight="700" fill="#1a2229" text-anchor="middle">z(t)</text>
+<text x="95" y="226" font-size="12" fill="#1a2229" fill-opacity=".7" text-anchor="middle">latent</text>
+<path d="M140 212 L166 212" fill="none" stroke="#1a2229" stroke-width="1.5" marker-end="url(#ink)"/>
+<circle cx="182" cy="176" r="9" fill="#d24a1f"/><text x="182" y="180.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<text x="197" y="181" font-size="12" fill="#1a2229">다음을 예측</text>
+<rect x="170" y="190" width="100" height="44" rx="5" fill="#d24a1f"/>
+<text x="220" y="217" font-size="14" fill="#fff" text-anchor="middle">dynamics</text>
+<rect x="190" y="248" width="60" height="26" rx="5" fill="none" stroke="#1a2229" stroke-opacity=".9" stroke-width="1.2"/>
+<text x="220" y="266" font-size="12" fill="#1a2229" text-anchor="middle">행동 a1</text>
+<path d="M220 248 L220 238" fill="none" stroke="#1a2229" stroke-width="1.5" marker-end="url(#ink)"/>
+<text x="383" y="180" font-size="12" fill="#1a2229" text-anchor="middle">a2</text>
+<path d="M383 184 L383 206" fill="none" stroke="#1a2229" stroke-width="1.2" marker-end="url(#ink)"/>
+<text x="483" y="180" font-size="12" fill="#1a2229" text-anchor="middle">a3</text>
+<path d="M483 184 L483 206" fill="none" stroke="#1a2229" stroke-width="1.2" marker-end="url(#ink)"/>
+<path d="M270 212 L296 212" fill="none" stroke="#d24a1f" stroke-width="1.5" marker-end="url(#acc)"/>
+<rect x="300" y="190" width="70" height="44" rx="5" fill="none" stroke="#d24a1f" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="335" y="217" font-size="13" fill="#d24a1f" text-anchor="middle">z(t+1)</text>
+<path d="M370 212 L396 212" fill="none" stroke="#d24a1f" stroke-width="1.5" marker-end="url(#acc)"/>
+<rect x="400" y="190" width="70" height="44" rx="5" fill="none" stroke="#d24a1f" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="435" y="217" font-size="13" fill="#d24a1f" text-anchor="middle">z(t+2)</text>
+<path d="M470 212 L496 212" fill="none" stroke="#d24a1f" stroke-width="1.5" marker-end="url(#acc)"/>
+<rect x="500" y="190" width="70" height="44" rx="5" fill="none" stroke="#d24a1f" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="535" y="217" font-size="13" fill="#d24a1f" text-anchor="middle">z(t+3)</text>
+<path d="M300 244 L300 250 L570 250 L570 244" fill="none" stroke="#1a2229" stroke-opacity=".6" stroke-width="1.2"/>
+<circle cx="312" cy="272" r="9" fill="#d24a1f"/><text x="312" y="276.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<text x="327" y="277" font-size="12" fill="#1a2229">rollout: 매 단계 dynamics를 반복, 행동도 매번 넣음</text>
+<path d="M570 212 L596 212" fill="none" stroke="#1a2229" stroke-width="1.5" marker-end="url(#ink)"/>
+<circle cx="612" cy="176" r="9" fill="#d24a1f"/><text x="612" y="180.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+<text x="627" y="181" font-size="12" fill="#1a2229">행동을 고름</text>
+<rect x="600" y="190" width="140" height="44" rx="5" fill="#1a2229" fill-opacity=".78"/>
+<text x="670" y="217" font-size="13" fill="#fff" text-anchor="middle">결과를 비교</text>
+<path d="M725 190 L725 110" fill="none" stroke="#1a2229" stroke-width="1.5" marker-end="url(#ink)"/>
+<text x="20" y="342" font-size="12" fill="#1a2229" fill-opacity=".78">1  encoder가 관측을 작은 숫자 묶음(latent, z)으로 줄임. 결과에 영향 없는 세부는 버림</text>
+<text x="20" y="364" font-size="12" fill="#1a2229" fill-opacity=".78">2  dynamics가 지금 z와 행동을 받아 다음 z를 예측. 보상도 함께 예측하는 경우가 많음</text>
+<text x="20" y="386" font-size="12" fill="#1a2229" fill-opacity=".78">3  예측한 z와 다음 행동을 다시 dynamics에 넣어 미래를 펼침. 길수록 오차가 쌓임</text>
+<text x="20" y="408" font-size="12" fill="#1a2229" fill-opacity=".78">4  행동 후보마다 rollout의 결과(보상 또는 목표와의 거리)를 비교해 고르거나, rollout으로 policy를 학습</text>
+<line x1="20" y1="424" x2="740" y2="424" stroke="#1a2229" stroke-opacity=".16"/>
+<text x="20" y="446" font-size="12" fill="#1a2229" fill-opacity=".6">점선 칸은 모델이 예측한 값. 계열마다 다름. MuZero는 보상과 가치만, JEPA는 latent만, 영상 생성형은 화면까지 예측</text>
+</svg>

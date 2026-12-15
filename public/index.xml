@@ -5,7 +5,28 @@
   <link>https://zoona.com/</link>
   <description>AI로 일하고 드론을 날립니다. 찍은 영상과 사진, 만든 음악, 다녀온 곳, 본 영화를 적어 둡니다.</description>
   <language>ko</language>
-  <lastBuildDate>Mon, 14 Dec 2026 00:00:00 +0900</lastBuildDate>
+  <lastBuildDate>Tue, 15 Dec 2026 00:00:00 +0900</lastBuildDate>
+  <item>
+    <title>AI를 이용한 사이버 공격</title>
+    <link>https://zoona.com/ai/ai-attacks/</link>
+    <guid isPermaLink="true">https://zoona.com/ai/ai-attacks/</guid>
+    <pubDate>Tue, 15 Dec 2026 00:00:00 +0900</pubDate>
+    <description>AI가 공격에 쓰이는 세 가지 방식, 2025~2026년 현황, 방어</description>
+  </item>
+  <item>
+    <title>월드모델(world model)</title>
+    <link>https://zoona.com/ai/world-models/</link>
+    <guid isPermaLink="true">https://zoona.com/ai/world-models/</guid>
+    <pubDate>Tue, 15 Dec 2026 00:00:00 +0900</pubDate>
+    <description>관측과 행동으로 다음 상태를 예측하는 모델의 동작 방식, 계보, 현황</description>
+  </item>
+  <item>
+    <title>머신 언러닝(machine unlearning)</title>
+    <link>https://zoona.com/ai/unlearning/</link>
+    <guid isPermaLink="true">https://zoona.com/ai/unlearning/</guid>
+    <pubDate>Tue, 15 Dec 2026 00:00:00 +0900</pubDate>
+    <description>학습된 모델에서 데이터의 영향을 지우는 방법과 지워졌는지 확인하기 어려운 이유</description>
+  </item>
   <item>
     <title>Vision Transformer (ViT)</title>
     <link>https://zoona.com/ai/vit/</link>

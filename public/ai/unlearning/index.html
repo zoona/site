@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>머신 언러닝(machine unlearning) — zoona.com</title>
+<meta name="description" content="학습된 모델에서 데이터의 영향을 지우는 방법과 지워졌는지 확인하기 어려운 이유">
+<link rel="canonical" href="https://zoona.com/ai/unlearning/">
+<meta property="og:site_name" content="zoona.com">
+<meta property="og:type" content="article">
+<meta property="og:title" content="머신 언러닝(machine unlearning)">
+<meta property="og:description" content="학습된 모델에서 데이터의 영향을 지우는 방법과 지워졌는지 확인하기 어려운 이유">
+<meta property="og:url" content="https://zoona.com/ai/unlearning/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="color-scheme" content="light dark">
+<link rel="alternate" type="application/rss+xml" title="zoona.com" href="/index.xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script src="/static/theme.js?v=63dba154e6"></script>
+<script defer src="/static/stats.js?v=ed299fcf83"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/static/base.css?v=7fa2761ef2">
+
+<meta property="article:published_time" content="2026-12-15">
+<link rel="stylesheet" href="/static/article.css?v=da236d61a5">
+</head>
+<body>
+<header class="top">
+  <a href="/">Zoona</a>
+  <a class="back" href="/ai/"><span class="ln" aria-hidden="true"></span>AI</a>
+</header>
+
+<div class="page">
+  <article>
+    <header class="head grid">
+      <p class="kicker"><a href="/ai/">AI</a>질문 정리</p>
+      <h1>머신 언러닝(machine unlearning)</h1>
+      <p class="dek">학습된 모델에서 데이터의 영향을 지우는 방법과 지워졌는지 확인하기 어려운 이유</p>
+    </header>
+
+    <div class="layout grid">
+      <aside class="rail" aria-label="글 정보">
+        <div class="rail-inner">
+          <dl class="meta">
+            <dt>날짜</dt><dd><time class="num" datetime="2026-12-15">2026.12.15</time></dd>
+          </dl>
+          <nav class="toc" aria-label="이 글의 절">
+            <h2>차례</h2>
+            <ol>
+              <li><a href="#요약">요약</a></li>
+              <li><a href="#정의와-데이터-삭제와의-차이">정의와 데이터 삭제와의 차이</a></li>
+              <li><a href="#필요한-이유">필요한 이유</a></li>
+              <li><a href="#방법">방법</a></li>
+              <li><a href="#삭제-확인과-평가">삭제 확인과 평가</a></li>
+              <li><a href="#현황2026년-말">현황(2026년 말)</a></li>
+              <li><a href="#한계와-열린-문제">한계와 열린 문제</a></li>
+              <li><a href="#미확인-항목">미확인 항목</a></li>
+              <li><a href="#확인-질문">확인 질문</a></li>
+              <li><a href="#출처">출처</a></li>
+              <li><a href="#이-글에-대해">이 글에 대해</a></li>
+            </ol>
+          </nav>
+        </div>
+      </aside>
+
+      <div class="prose">
+<h2 id="요약">요약</h2>
+<div class="table" tabindex="0" role="region" aria-label="요약 표">
+<table>
+<thead><tr><th scope="col">질문</th><th scope="col">답</th></tr></thead>
+<tbody>
+<tr><td>언러닝</td><td>이미 학습된 모델에서 특정 학습 데이터나 지식의 영향을 없애, 그 데이터 없이 학습한 모델에 가깝게 만드는 기술</td></tr>
+<tr><td>DB 삭제와의 차이</td><td>학습 데이터는 모델 안에 행으로 남지 않음. 가중치 전체에 조금씩 섞여 들어가 있어 &quot;그 행만 지우기&quot;가 안 됨</td></tr>
+<tr><td>필요한 이유</td><td>개인정보 삭제 요구, 저작권 자료, 생물이나 사이버 공격처럼 위험한 지식, 잘못되거나 오염된 데이터</td></tr>
+<tr><td>방법</td><td>처음부터 다시 학습(확실하지만 비쌈), 나눠서 학습해 일부만 다시 학습(확실하지만 구조 제약), 지금 모델을 조금 더 학습해 지우기(싸지만 보장 없음)</td></tr>
+<tr><td>가장 큰 논쟁</td><td>근사 언러닝으로 지운 지식이 적은 양의 파인튜닝으로 되살아났다는 연구가 여럿 있음(주로 7B급 모델과 RMU, NPO, gradient ascent 계열). 이 연구들은 &quot;출력에서 안 나온다&quot;와 &quot;가중치에서 없어졌다&quot;를 구분해서 봐야 한다고 봄</td></tr>
+</tbody>
+</table>
+</div>
+<figure class="wide">
+<div class="fig-plate" tabindex="0" role="region" aria-label="그림, 좁은 화면에서는 가로로 밀어 볼 수 있음"><img src="/ai/unlearning/img/machine-unlearning.svg" alt="학습 데이터의 forget set과 retain set, 세 가지 언러닝 방법의 비용과 삭제 보장 비교" width="760" height="556" loading="lazy" decoding="async"></div>
+<figcaption><b>그림</b><span>학습 데이터의 forget set과 retain set, 세 가지 언러닝 방법의 비용과 삭제 보장 비교</span><span class="hint">좁은 화면에서는 그림을 옆으로 밀어 봅니다</span></figcaption>
+</figure>
+<h2 id="정의와-데이터-삭제와의-차이">정의와 데이터 삭제와의 차이</h2>
+<p>머신 언러닝은 학습이 끝난 모델에서 특정 데이터나 지식의 영향을 지우는 기술이다. 목표는 &quot;그 데이터를 처음부터 보지 않고 학습한 모델&quot;과 구별되지 않는 모델을 얻는 것이다.</p>
+<p>용어 세 가지가 계속 나온다.</p>
+<ul>
+<li><strong>forget set:</strong> 지워야 하는 데이터나 지식의 묶음. 특정인의 개인정보, 어떤 책, 생물무기 관련 문서 같은 것.</li>
+<li><strong>retain set:</strong> 지우지 않고 남겨야 하는 나머지. 언러닝 뒤에도 이 데이터에 대한 성능은 유지돼야 한다.</li>
+<li><strong>retrained model(재학습 모델):</strong> retain set만으로 처음부터 다시 학습한 모델. 언러닝 결과를 비교하는 기준이다.</li>
+</ul>
+<p>데이터베이스에서는 행 하나를 지우면 그 정보가 사라진다. 모델은 다르다. 학습은 데이터를 볼 때마다 수십억 개 가중치를 조금씩 고치는 과정이라, 어떤 문서의 영향은 가중치 전체에 흩어져 다른 문서의 영향과 섞인다. 원본을 지워도 이미 고쳐진 가중치는 그대로이고, 어느 가중치를 얼마나 되돌려야 하는지 직접 계산할 방법은 일반적으로 없다.</p>
+<h2 id="필요한-이유">필요한 이유</h2>
+<div class="table" tabindex="0" role="region" aria-label="필요한 이유 표">
+<table class="t-wide">
+<thead><tr><th scope="col">대상</th><th scope="col">지우려는 것</th><th scope="col">예</th><th scope="col">기대하는 결과</th></tr></thead>
+<tbody>
+<tr><td>개인정보</td><td>특정인에 관한 학습 데이터의 영향</td><td>이름, 주소, 병력이 모델 출력에 나오는 경우</td><td>그 사람에 대해 물어도 학습 데이터에서 온 정보가 나오지 않음</td></tr>
+<tr><td>저작권 자료</td><td>특정 저작물의 문장과 내용</td><td>소설, 뉴스 기사를 그대로 외워 출력하는 경우</td><td>원문을 재현하지 않음. 경우에 따라 내용 지식도 없앰</td></tr>
+<tr><td>위험한 지식</td><td>특정 분야의 능력</td><td>병원체 강화, 공격 코드 작성</td><td>그 분야 질문에 전문가 수준 답을 못 함. 일반 생물학, 보안 지식은 유지</td></tr>
+<tr><td>잘못되거나 오염된 데이터</td><td>틀린 정보, 공격자가 심은 데이터의 영향</td><td>라벨 오류, 특정 문구에 반응하게 심은 backdoor</td><td>해당 오류나 숨은 동작이 사라짐</td></tr>
+</tbody>
+</table>
+</div>
+<p>개인정보 쪽 근거는 법이다. EU GDPR 제17조는 &quot;삭제권(잊힐 권리)&quot;으로, 정보 주체가 자기 개인정보의 삭제를 요구할 수 있는 경우(목적 소멸, 동의 철회, 불법 처리 등)를 정한다. 다만 이 조문은 모델 가중치를 직접 언급하지 않는다. 모델이 개인정보를 &quot;담고 있는지&quot;가 먼저 해석의 문제다(현황 절의 규제 부분).</p>
+<h2 id="방법">방법</h2>
+<h3 id="처음부터-다시-학습">처음부터 다시 학습</h3>
+<p>forget set을 빼고 retain set만으로 다시 학습한다. 정의상 완벽하게 지워지므로 다른 모든 방법의 비교 기준이 된다. 문제는 비용이다. 대형 LLM은 한 번 학습에 대규모 GPU를 수 주에서 수개월 쓴다고 알려져 있어(확인하지 않음), 삭제 요청이 올 때마다 다시 학습하는 것은 현실성이 없다.</p>
+<h3 id="정확한-언러닝exact-unlearning">정확한 언러닝(exact unlearning)</h3>
+<p>재학습과 같은 보장을 유지하면서 재학습 범위를 줄인다. 대표가 SISA(Sharded, Isolated, Sliced, Aggregated training, Bourtoule 외, IEEE S&amp;P 2021)다.</p>
+<ol>
+<li><div>학습 데이터를 서로 겹치지 않는 조각(shard)으로 나눈다.</div></li>
+<li><div>조각마다 별도 모델을 학습한다. 각 조각은 다시 작은 덩어리(slice)로 나눠 차례로 학습하고, 덩어리마다 중간 상태를 저장해 둔다.</div></li>
+<li><div>추론할 때는 조각 모델들의 답을 투표 등으로 합친다.</div></li>
+<li><div>삭제 요청이 오면 그 데이터가 든 조각의 모델만, 그 데이터가 든 덩어리부터 다시 학습한다.</div></li>
+</ol>
+<p>남은 조각 모델은 지운 데이터를 본 적이 없으므로 보장은 재학습과 같다. 대가는 처음부터 이 구조로 학습해야 한다는 점, 그리고 모델 하나가 전체 데이터를 보지 못해 성능이 떨어진다는 점이다. 수십억 parameter LLM의 사전학습에 이 구조를 쓴 사례는 찾지 못했다.</p>
+<h3 id="근사-언러닝approximate-unlearning">근사 언러닝(approximate unlearning)</h3>
+<p>지금 모델을 조금 더 학습해서 forget set의 영향을 줄인다. 비용은 파인튜닝 수준이고, 재학습 모델과 같다는 보장은 없다. LLM 언러닝 연구의 대부분이 여기에 속한다.</p>
+<ul>
+<li><strong>gradient ascent:</strong> 보통 학습은 loss(정답과의 차이)를 줄이는 쪽으로 가중치를 고친다. forget set에 대해서는 반대로 loss를 키우는 쪽으로 고친다. 혼자 쓰면 모델 전체가 망가지기 쉬워 retain set에 대한 일반 학습을 같이 돌린다.</li>
+<li><strong>다른 답으로 파인튜닝:</strong> forget set의 질문에 &quot;모른다&quot;나 일반적인 답을 내도록 학습한다. Microsoft 연구진의 &quot;Who&#x27;s Harry Potter?&quot;(Eldan, Russinovich, 2023)는 Llama2-7b에서 해리 포터 고유명사를 일반 단어로 바꾼 텍스트로 파인튜닝해 소설 내용을 생성하지 않게 했다.</li>
+<li><strong>표현을 흐트러뜨리는 방법:</strong> 출력이 아니라 모델 내부의 중간값(activation)을 건드린다. WMDP 논문(Li 외, ICML 2024)의 RMU(Representation Misdirection for Unlearning)는 위험한 데이터를 넣었을 때의 중간 층 activation을 무작위 방향으로 밀어내고, 일반 데이터의 activation은 원래대로 유지하도록 학습한다.</li>
+<li><strong>model editing과의 관계:</strong> ROME, MEMIT 같은 model editing은 &quot;A의 수도는 B&quot; 같은 사실 몇 개를 담당하는 가중치를 찾아 고치는 기술이다(확인하지 않음). 언러닝과 도구가 겹치지만, editing은 사실을 바꾸는 것이 목표이고 언러닝은 영향을 없애는 것이 목표다. 넓은 분야를 지우는 데는 editing이 맞지 않는다(추론이다).</li>
+</ul>
+<h3 id="모델-밖-차단필터-거부">모델 밖 차단(필터, 거부)</h3>
+<p>모델은 그대로 두고 입력이나 출력을 검사해 막는다. 질문이 위험 분야면 거부하거나, 출력에 개인정보가 있으면 가린다. 거부하도록 파인튜닝하는 safety training(안전 학습)은 지식을 남기고 말하지 않게 하는 것으로 보통 언러닝과 구분한다.</p>
+<p>다만 이 경계는 분명하지 않다. 위의 &quot;다른 답으로 파인튜닝&quot;도 겉으로는 거부 학습과 비슷하다. Łucki 외(2024)는 RMU, NPO(gradient ascent 계열)와 거부 학습(DPO)에 같은 공격을 걸어 비교했고, 현재 언러닝 방법이 safety training과 근본적으로 다르지 않다고 결론 내렸다. 반면 activation에서 정보를 읽어 내는 probe에는 RMU가 거부 학습보다 잘 견뎠다.</p>
+<p>이 방법은 API로만 모델을 제공할 때 쓸 수 있다. 가중치를 공개한 모델은 받은 사람이 필터를 빼고 실행하거나 거부 학습을 파인튜닝으로 되돌릴 수 있다.</p>
+<h3 id="학습-전-데이터-필터">학습 전 데이터 필터</h3>
+<p>위험한 문서를 분류기로 걸러 사전학습 데이터에서 빼는 방법이다. 언러닝은 아니지만 목적이 같아 2025년 이후 자주 비교된다. 처음부터 다시 학습하는 방법을 미리 해 두는 것과 같은 효과다(추론이다). 이미 학습한 모델에는 쓸 수 없다.</p>
+<h3 id="방법-비교">방법 비교</h3>
+<div class="table" tabindex="0" role="region" aria-label="방법 비교 표">
+<table class="t-wide">
+<thead><tr><th scope="col">방법</th><th scope="col">비용</th><th scope="col">삭제 보장</th><th scope="col">약점</th></tr></thead>
+<tbody>
+<tr><td>처음부터 다시 학습</td><td>전체 학습 한 번</td><td>완전</td><td>요청마다 하기 불가능</td></tr>
+<tr><td>정확한 언러닝(SISA)</td><td>해당 조각만 재학습</td><td>완전</td><td>학습 구조 제약, 성능 손해, 대형 LLM 적용 사례 찾지 못함</td></tr>
+<tr><td>gradient ascent 계열</td><td>파인튜닝 수준</td><td>없음</td><td>모델이 쉽게 망가짐, 되살아남</td></tr>
+<tr><td>표현 흐트러뜨리기(RMU 등)</td><td>파인튜닝 수준</td><td>없음</td><td>되살아남, 지울 범위 밖 능력 손상</td></tr>
+<tr><td>출력 단 필터, 거부</td><td>추론마다 검사 비용</td><td>없음(지식은 그대로)</td><td>가중치 공개 시 무력, 우회 질문</td></tr>
+<tr><td>학습 전 데이터 필터</td><td>분류기 실행 비용</td><td>없음. 견고성은 적대적 파인튜닝 실험으로 확인</td><td>이미 학습한 모델에는 못 씀, 분류기가 놓친 문서</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="삭제-확인과-평가">삭제 확인과 평가</h2>
+<p>평가가 이 분야에서 가장 어렵다. 기준인 재학습 모델은 대형 LLM의 사전학습 데이터에 대해서는 만들 수 없으니, &quot;재학습 모델과 같아졌는지&quot;를 직접 비교할 수 없다. 그래서 간접 지표를 쓰거나, 아래 TOFU처럼 지울 데이터를 파인튜닝으로 새로 가르쳐 기준 모델을 만들 수 있는 실험 설정을 쓴다.</p>
+<ul>
+<li><strong>membership inference:</strong> 어떤 데이터가 모델의 학습 데이터에 들어 있었는지를 모델의 반응(그 문장에 대한 loss가 유난히 낮은지 등)으로 추정하는 공격이다. 언러닝 뒤에 forget set이 &quot;학습에 안 쓰인 데이터&quot;처럼 보이면 지워진 것으로 본다. 이 지표 자체도 약하다. Duan 외(COLM 2024)는 Pile로 학습한 Pythia 모델(160M~12B)에서 이 공격이 무작위 추측과 거의 같은 성능이라고 보고했다.</li>
+<li><strong>질문 정확도:</strong> forget set 관련 질문의 정답률이 떨어지고 retain set 질문의 정답률은 유지되는지 본다.</li>
+</ul>
+<div class="table" tabindex="0" role="region" aria-label="삭제 확인과 평가 표">
+<table class="t-wide">
+<thead><tr><th scope="col">벤치마크</th><th scope="col">지우는 대상</th><th scope="col">재는 것</th></tr></thead>
+<tbody>
+<tr><td>TOFU(Maini 외, 2024)</td><td>가상 작가 200명의 프로필(작가마다 문답 20개)</td><td>지어낸 정보라 원래 모델은 몰랐던 것이 확실함. 파인튜닝으로 가르친 뒤 일부 작가만 지움. retain set만으로 파인튜닝한 모델을 기준으로 삼을 수 있음(확인하지 않음)</td></tr>
+<tr><td>WMDP(Li 외, 2024)</td><td>생물, 사이버, 화학 보안의 위험 지식</td><td>객관식 3,668문항 정답률이 무작위 수준으로 내려가는지, 일반 능력(MMLU 등)은 유지되는지</td></tr>
+<tr><td>MUSE(Shi 외, 2024)</td><td>해리 포터 책, BBC 뉴스 기사</td><td>문장 그대로 외운 것, 내용 지식, 개인정보 노출, 성능 유지, 대량 삭제와 연속 삭제에 견디는지의 여섯 항목</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="지운-지식의-회복에-관한-연구">지운 지식의 회복에 관한 연구</h3>
+<p>근사 언러닝으로 지운 지식이 쉽게 돌아온다는 결과가 2024년부터 연달아 나왔다.</p>
+<ul>
+<li>Łucki 외(2024): Zephyr-7B에서 RMU와 NPO로 위험 지식을 지운 모델을 관련 없는 예시 10개로 파인튜닝하자 WMDP 생물 정답률이 상당 부분 돌아왔다. activation의 특정 방향을 제거하는 공격에는 RMU가 특히 약했다. 저자들은 현재 언러닝이 지식을 지우기보다 가린다고 결론 내렸다. 7B 모델 하나와 두 방법에 대한 결과다.</li>
+<li>Deeb, Roger(2024): 지울 사실 일부를 공격자에게 주고 그것으로 파인튜닝하게 했더니, 같은 분포의 다른 사실(주어진 것에서 추측할 수 없는 것)까지 언러닝 전 정확도의 88%가 돌아왔다. 사전학습에서 배운 정보를 지운 경우의 결과이고, gradient ascent, RMU, 틀린 사실로 학습하기 모두 해당했다.</li>
+<li>Hu 외(ICLR 2025): 공개 의학 기사, 해리 포터 일반 소개처럼 지운 내용이 직접 들어 있지 않은 자료로 조금 학습해도 지운 지식이 되살아났다. WMDP, TOFU, &quot;Who&#x27;s Harry Potter&quot; 설정 모두에서 나타났다.</li>
+<li>Lynch 외(2024)는 &quot;Who&#x27;s Harry Potter&quot; 모델을 여러 방법으로 시험해 해리 포터 문답 성능이 원래 모델과 비슷하고, 원래 모델에 견줄 만큼의 지식이 내부 activation에 남아 있다고 보고했다.</li>
+</ul>
+<h3 id="반대쪽-근거와-해석">반대쪽 근거와 해석</h3>
+<p>위 결과가 &quot;언러닝은 안 된다&quot;로 바로 이어지지는 않는다.</p>
+<ul>
+<li>WMDP 저자들은 RMU를 적용한 모델에서 지운 지식이 linear probe(중간 activation에서 정보를 읽어 내는 작은 분류기)와 일부 적대적 공격으로는 회복되지 않았다고 보고했다. 다만 forget set 전체로 파인튜닝하면 돌아온다는 점은 원 논문도 인정했다.</li>
+<li>&quot;LLM Unlearning Under the Microscope&quot;(2025)는 WMDP에서 공격 종류별로 견디는 방법이 다르다고 보고했다. 방법 하나의 실패를 언러닝 전체로 일반화하기는 이르다.</li>
+<li>위협 모델이 다르다. 되살아남 공격은 대부분 공격자가 가중치를 받아 파인튜닝할 수 있다고 가정한다. API로만 제공하는 모델에서는 이 공격이 성립하기 어렵고, 언러닝을 출력 필터와 겹쳐 쓰는 한 층으로 볼 수 있다. 가중치를 공개하는 모델에는 이 가정이 그대로 맞는다.</li>
+<li>견디게 만드는 방법도 나오고 있다. &quot;Distillation Robustifies Unlearning&quot;(Lee 외, NeurIPS 2025)은 언러닝한 모델의 출력만 보고 새 모델(일부를 무작위로 초기화한 복사본)을 학습시키면, 원하는 동작은 넘어가고 지운 능력은 재학습 공격에도 덜 돌아온다고 보고했다. 대신 비용이 파인튜닝보다 훨씬 크다.</li>
+</ul>
+<p>&quot;출력에서 안 나오게 하는 것&quot;은 현재 방법으로 되고, 일부 방법은 probe나 특정 공격에도 견딘다. &quot;가중치에서 정보가 없어져 어떤 수정으로도 돌아오지 않는 것&quot;은 근사 언러닝으로 확인된 적이 없다. 어느 쪽을 언러닝이라 부르는지에 따라 같은 결과가 성공도 실패도 된다.</p>
+<h2 id="현황2026년-말">현황(2026년 말)</h2>
+<h3 id="연구">연구</h3>
+<p>2025년 10월에 나온 서베이는 2021년 이후 LLM 언러닝 논문 180편 이상을 다뤘다. 2026년 1월 서베이도 가중치 재학습 공격에 대한 견고성을 열린 문제로 꼽았다.</p>
+<p>2025년부터는 학습 전에 빼는 쪽 연구가 늘었다. 학습 후 지우기의 한계가 그 이유로 보인다(추론이다).</p>
+<ul>
+<li><strong>Deep Ignorance</strong>(2025년 8월 arXiv, ICLR 2026, 영국 AI Security Institute 참여): 6.9B 모델들을 생물 위협 문서를 걸러 낸 데이터로 처음부터 학습했다. 생물 위협 텍스트 3억 token, 10,000 step의 적대적 파인튜닝에도 상당히 견뎠고 다른 능력 손실은 보이지 않았다고 보고했다. 필터 비용은 전체 학습 연산의 1% 미만이었다. 다만 질문과 함께 위험 정보를 입력에 넣어 주면(검색 도구 등) 모델이 그 정보를 활용하는 것은 막지 못했다.</li>
+<li><strong>Anthropic 연구 글</strong>(2025년 8월): CBRN(화학, 생물, 방사능, 핵) 관련 문서를 분류기로 걸러 사전학습 데이터에서 빼고 처음부터 학습한 실험이다. 위험 객관식 평가 정답률이 33.7%에서 30.8%로 내려갔고(무작위 기준 25% 대비 상대 33% 감소), 일반 평가에서는 유의한 하락이 없었다고 썼다. 실제 Claude 모델에 적용했다는 말은 글에 없다.</li>
+<li><strong>Token 단위 필터링</strong>(Rathi, Radford, 2026년 1월): 의학 능력 제거를 위험 지식의 대용 과제로 삼은 실험이다. 문서가 아니라 token 단위로 걸러 내면 일반 능력 손실이 더 적다고 보고했다. 의학 텍스트로 적대적 파인튜닝했을 때 필터링한 모델이 RMU로 언러닝한 모델보다 최대 10배(1.8B 모델 기준) 견고했다.</li>
+</ul>
+<h3 id="제품">제품</h3>
+<p>공개된 frontier 모델 가운데 학습 후 언러닝을 위험 능력 제한 수단으로 적용했다고 밝힌 사례는 찾지 못했다. 확인된 것은 학습 전 데이터 필터다. OpenAI의 gpt-oss(2025년 8월, 가중치 공개) 모델 카드는 GPT-4o용으로 만든 CBRN 사전학습 필터를 재사용해 유해 데이터를 걸렀다고 적었다. 필터 기준과 걸러 낸 양은 밝히지 않았다. 같은 카드는 결심한 공격자가 공개 가중치를 파인튜닝해 거부를 우회할 수 있다고 적었고, 생물화학과 사이버 분야로 적대적 파인튜닝한 gpt-oss-120b를 만들어 평가했다. 그 결과 자체 기준의 High 능력에는 이르지 않았다고 보고했다.</p>
+<h3 id="규제">규제</h3>
+<ul>
+<li><strong>EU GDPR와 EDPB:</strong> 유럽 개인정보보호위원회(EDPB)의 의견서 28/2024(2024년 12월)는 개인정보로 학습한 모델이 언제나 익명이라고 볼 수는 없다고 했다. 익명으로 보려면 학습 데이터 속 개인정보를 뽑아낼 가능성이 무시할 만큼 낮아야 한다. 개발 단계에 불법 처리가 확인되면 감독기관이 데이터셋 일부나 전부의 삭제, 재학습 같은 조치를 명할 수 있다고 했다.</li>
+<li><strong>미국 캘리포니아 AB 1008:</strong> 2024년 9월 서명, 2025년 1월 1일 시행(Willkie 정리 기준). 개인정보를 출력할 수 있는 AI 시스템 같은 &quot;추상적 디지털 형식&quot;도 CCPA의 개인정보 정의에 들어간다고 고쳤다. 이것이 모델에 삭제 요구 대응 의무를 지우는지는 법률가들 사이에서 해석이 엇갈린다.</li>
+<li><strong>EU AI Act 범용 AI 행동강령:</strong> 2025년 7월 10일 나온 최종본의 저작권 장은 초안에 있던 memorization(학습 내용 암기) 항목을 뺐다. 대신 모델이 저작권 있는 학습 콘텐츠를 침해 방식으로 재현하는 출력을 내지 않도록 &quot;적절하고 비례적인 기술적 안전장치&quot;를 두라고 정했다. 언러닝을 직접 요구하지는 않는다. 최종본 문구는 공식 PDF가 아니라 COMMUNIA의 인용으로 확인했다.</li>
+</ul>
+<p>규제기관이 특정 회사에 모델 언러닝을 명령한 사례는 이번 검색에서 찾지 못했다.</p>
+<h2 id="한계와-열린-문제">한계와 열린 문제</h2>
+<ul>
+<li><strong>지울 범위 정하기:</strong> 개인정보는 비교적 분명하지만 &quot;생물무기 지식&quot;은 일반 생물학과 이어져 있다. 범위를 좁히면 남고, 넓히면 유용한 능력까지 지운다.</li>
+<li><strong>다른 능력의 손상:</strong> 지울 분야 근처의 능력이 같이 떨어진다. RMU 논문 저자들도 언러닝이 일부 능력을 줄일 수밖에 없다고 적었다.</li>
+<li><strong>검증할 수 없음:</strong> 기준 모델이 없고, 평가는 알려진 공격에 견디는지만 확인할 수 있다. 새 공격에도 견딘다는 증명은 할 수 없다.</li>
+<li><strong>비용:</strong> 확실한 방법은 비싸거나 구조 제약이 크고, 싼 방법은 보장이 없다.</li>
+<li><strong>입력으로 주어진 지식:</strong> 모델이 모르더라도 검색 결과나 사용자 입력으로 정보를 주면 쓸 수 있다. 언러닝과 데이터 필터는 이 경로를 막지 못한다.</li>
+</ul>
+<h2 id="미확인-항목">미확인 항목</h2>
+<ul>
+<li>대형 LLM 한 번 학습의 기간과 비용.</li>
+<li>ROME, MEMIT의 동작 방식. 기억으로 썼다.</li>
+<li>2026년에 공개된 frontier 모델 system card 가운데 언러닝이나 데이터 필터를 적용했다고 밝힌 것이 더 있는지. Claude, Gemini 계열 문서는 직접 확인하지 못했다.</li>
+<li>Anthropic의 사전학습 필터가 실제 배포 모델에 쓰였는지.</li>
+<li>TOFU가 retain set만으로 학습한 기준 모델을 제공하는지. 논문 초록에는 이유가 적혀 있지 않았다.</li>
+<li>규제기관의 언러닝 관련 집행 사례와 2026년 법 개정. 이번 검색에서 나오지 않았다.</li>
+<li>EU AI Act 행동강령 저작권 장의 공식 PDF 원문.</li>
+<li>논문 수치는 대부분 초록과 검색 요약으로 읽었다.</li>
+</ul>
+<h2 id="확인-질문">확인 질문</h2>
+<ol>
+<li><div>학습 데이터 원본을 지워도 모델에서 그 데이터의 영향이 남는 이유는 무엇인가요?</div></li>
+<li><div>SISA가 처음부터 다시 학습하는 것과 같은 삭제 보장을 가지면서 비용을 줄이는 방식은 무엇인가요?</div></li>
+<li><div>gradient ascent는 보통 학습과 무엇이 반대인가요? 혼자 쓰면 어떤 문제가 생기나요?</div></li>
+<li><div>관련 없는 예시 10개로 파인튜닝했더니 지운 능력이 돌아왔다는 결과는 언러닝에 대해 무엇을 시사하나요?</div></li>
+<li><div>되살아남 공격이 API로만 제공되는 모델과 가중치를 공개한 모델에서 다르게 받아들여지는 이유는 무엇인가요?</div></li>
+<li><div>학습 전 데이터 필터가 막지 못하는 경로는 무엇인가요?</div></li>
+</ol>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://gdpr-info.eu/art-17-gdpr/" rel="noopener">GDPR 제17조 원문</a>: 삭제권의 근거와 예외</li>
+<li><a href="https://arxiv.org/abs/1912.03817" rel="noopener">Bourtoule 외, Machine Unlearning</a>: SISA 구조</li>
+<li><a href="https://arxiv.org/abs/2310.02238" rel="noopener">Eldan, Russinovich, Who&#x27;s Harry Potter?</a>: 다른 답으로 파인튜닝하는 근사 언러닝</li>
+<li><a href="https://arxiv.org/abs/2403.03218" rel="noopener">Li 외, The WMDP Benchmark</a>: WMDP 문항 수, RMU 방법과 결과</li>
+<li><a href="https://arxiv.org/abs/2407.06460" rel="noopener">MUSE 논문</a>: 여섯 가지 평가 항목과 forget set</li>
+<li><a href="https://arxiv.org/abs/2401.06121" rel="noopener">Maini 외, TOFU</a>: TOFU 구성(가상 작가 200명, 문답 4,000개)</li>
+<li><a href="https://arxiv.org/abs/2506.12618" rel="noopener">OpenUnlearning</a>: TOFU, MUSE, WMDP 통합 평가</li>
+<li><a href="https://arxiv.org/abs/2402.07841" rel="noopener">Duan 외, Do Membership Inference Attacks Work on Large Language Models?</a>: LLM에서 membership inference가 무작위 수준</li>
+<li><a href="https://arxiv.org/abs/2409.18025" rel="noopener">Łucki 외, An Adversarial Perspective on Machine Unlearning for AI Safety</a>: 예시 10개 파인튜닝으로 회복, 언러닝과 safety training 비교</li>
+<li><a href="https://arxiv.org/abs/2410.08827" rel="noopener">Deeb, Roger, Do Unlearning Methods Remove Information from Language Model Weights?</a>: 사전학습 정보에 대한 88% 회복</li>
+<li><a href="https://blog.ml.cmu.edu/2025/05/22/unlearning-or-obfuscating-jogging-the-memory-of-unlearned-llms-via-benign-relearning" rel="noopener">CMU ML 블로그, Unlearning or Obfuscating?</a>: 관련 자료로 되살아남, ICLR 2025</li>
+<li><a href="https://arxiv.org/abs/2510.07626" rel="noopener">LLM Unlearning Under the Microscope</a>: 공격 종류별 견고성 차이</li>
+<li><a href="https://arxiv.org/abs/2402.16835" rel="noopener">Lynch 외, Eight Methods to Evaluate Robust Unlearning in LLMs</a>: Who&#x27;s Harry Potter 모델에 남은 지식</li>
+<li><a href="https://arxiv.org/abs/2506.06278" rel="noopener">Lee 외, Distillation Robustifies Unlearning</a>: UNDO</li>
+<li><a href="https://arxiv.org/abs/2508.06601" rel="noopener">Deep Ignorance</a>: 사전학습 데이터 필터의 견고성과 한계, ICLR 2026 게재</li>
+<li><a href="https://aisi.gov.uk/research/deep-ignorance-filtering-pretraining-data-builds-tamper-resistant-safeguards-into-open-weight-llms" rel="noopener">UK AISI, Deep Ignorance 소개</a></li>
+<li><a href="https://alignment.anthropic.com/2025/pretraining-data-filtering" rel="noopener">Anthropic Alignment Science Blog, 사전학습 데이터 필터링</a>: CBRN 필터 실험 수치</li>
+<li><a href="https://arxiv.org/abs/2601.21571" rel="noopener">Rathi, Radford, Shaping capabilities with token-level data filtering</a>: token 단위 필터링, RMU 대비 견고성(초록과 4.3절)</li>
+<li><a href="https://arxiv.org/abs/2508.10925" rel="noopener">OpenAI, gpt-oss 모델 카드</a>: CBRN 사전학습 필터 재사용(2.4절, 5.1절), 적대적 파인튜닝 평가</li>
+<li><a href="https://arxiv.org/abs/2510.25117" rel="noopener">A Survey on Unlearning in Large Language Models</a>: 논문 180편 이상 정리</li>
+<li><a href="https://arxiv.org/abs/2601.13264" rel="noopener">Unlearning in LLMs: Methods, Evaluation, and Open Challenges</a>: 열린 문제 목록</li>
+<li><a href="https://edpb.europa.eu/system/files/2024-12/edpb_opinion_202428_ai-models_en.pdf" rel="noopener">EDPB 의견서 28/2024</a>와 <a href="https://cms.law/en/int/legal-updates/edpb-opinion-28-2024-key-takeaways-on-processing-personal-data-in-the-context-of-ai-models" rel="noopener">CMS 요약</a>: 모델의 익명성, 삭제와 재학습 조치</li>
+<li><a href="https://willkie.com/publications/2024/10/california-enacts-17-ai-bills-in-2024" rel="noopener">Willkie, California Enacts 17 AI Bills in 2024</a>: AB 1008 시행일</li>
+<li><a href="https://fpf.org/blog/do-llms-contain-personal-information-california-ab-1008-highlights-evolving-complex-techno-legal-debate/" rel="noopener">FPF, AB 1008 해설</a>: 해석 논쟁</li>
+<li><a href="https://communia-association.org/2025/07/21/our-thoughts-on-the-final-version-of-the-gpai-code-of-practice/" rel="noopener">COMMUNIA, 행동강령 최종본 검토</a>: 최종본 공개일, 저작권 장 Measure I.4 문구, memorization 항목 삭제</li>
+</ul>
+<h2 id="이-글에-대해">이 글에 대해</h2>
+<ul>
+<li>다루는 질문: 언러닝의 정의, 필요한 이유, 방법, 평가와 논쟁, 2026년 말 현황, 한계</li>
+<li>근거: 논문, 모델 카드, 규제 문서는 2026-12-15 검색으로 확인. 목록은 &quot;출처&quot; 절</li>
+<li>한계: 논문 대부분을 초록과 검색 요약으로 읽음. 수치는 저자 보고값이고 재현 여부는 확인하지 않음</li>
+<li>미확인: 학습 비용 같은 일반 설명과 model editing 설명은 기억으로 작성. 불확실한 곳은 문장에 표시</li>
+<li>그림: 세 방법의 비용과 삭제 보장을 크고 작음으로만 나타냄. 막대 길이는 측정값이 아님</li>
+</ul>
+      </div>
+    </div>
+  </article>
+
+  <section class="more grid" aria-labelledby="h-more">
+    <h2 id="h-more">AI의 다른 글</h2>
+    <ol>
+      <li><a href="/ai/ai-attacks/"><time class="num" datetime="2026-12-15">2026.12.15</time><span class="t">AI를 이용한 사이버 공격</span><span class="k">질문 정리</span></a></li>
+      <li><a href="/ai/world-models/"><time class="num" datetime="2026-12-15">2026.12.15</time><span class="t">월드모델(world model)</span><span class="k">질문 정리</span></a></li>
+      <li><a href="/ai/vit/"><time class="num" datetime="2026-12-14">2026.12.14</time><span class="t">Vision Transformer (ViT)</span><span class="k">논문 해설</span></a></li>
+      <li><a href="/ai/npu-gpu/"><time class="num" datetime="2026-12-14">2026.12.14</time><span class="t">NPU와 GPU</span><span class="k">질문 정리</span></a></li>
+      <li><a href="/ai/transformer/"><time class="num" datetime="2026-12-06">2026.12.06</time><span class="t">트랜스포머 동작 원리</span><span class="k">영상 해설</span></a></li>
+      <li><a href="/ai/ml-algorithms/"><time class="num" datetime="2026-12-01">2026.12.01</time><span class="t">머신러닝 알고리즘 5가지</span><span class="k">영상 해설</span></a></li>
+    </ol>
+  </section>
+
+  <footer class="colophon grid">
+    <span class="l"><a href="/">zoona.com</a>, <span class="num">2026</span></span>
+    <span class="r">발표 자료는 <a href="https://decks.zoona.com/">decks.zoona.com<span class="arr" aria-hidden="true">&#8599;</span></a></span>
+  </footer>
+</div>
+<script async src="https://vosne-romanee.tail2a32bf.ts.net:8766/embed.js?doc=machine-unlearning"></script>
+</body>
+</html>

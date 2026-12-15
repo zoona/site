@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 520" font-family="'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', system-ui, sans-serif">
+<defs><marker id="ink" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0L9 4L0 8z" fill="#1a2229"/></marker></defs>
+<text x="20" y="22" font-size="13" font-weight="700" fill="#1a2229" fill-opacity=".6">침입 단계</text>
+<text x="20" y="96" font-size="13" font-weight="700" fill="#d24a1f">AI가 맡는 일</text>
+<text x="20" y="196" font-size="13" font-weight="700" fill="#1a2229">방어</text>
+<rect x="20.0" y="34" width="112" height="36" rx="5" fill="#1a2229" fill-opacity=".78"/>
+<text x="76.0" y="57" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">정찰</text>
+<path d="M133.0 52 L140.6 52" stroke="#1a2229" stroke-width="1.5" marker-end="url(#ink)"/>
+<rect x="20.0" y="106" width="112" height="62" rx="5" fill="none" stroke="#d24a1f" stroke-width="1.5"/>
+<text x="76.0" y="130" font-size="12" fill="#1a2229" text-anchor="middle">노출된 서버 찾기</text>
+<text x="76.0" y="148" font-size="12" fill="#1a2229" text-anchor="middle">조직 정보 수집</text>
+<rect x="20.0" y="206" width="112" height="62" rx="5" fill="#1a2229" fill-opacity=".07"/>
+<text x="76.0" y="240" font-size="12" fill="#1a2229" text-anchor="middle">인터넷 노출 줄이기</text>
+<rect x="141.6" y="34" width="112" height="36" rx="5" fill="#1a2229" fill-opacity=".78"/>
+<text x="197.6" y="57" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">취약점과 exploit</text>
+<path d="M254.6 52 L262.2 52" stroke="#1a2229" stroke-width="1.5" marker-end="url(#ink)"/>
+<rect x="141.6" y="106" width="112" height="62" rx="5" fill="none" stroke="#d24a1f" stroke-width="1.5"/>
+<text x="197.6" y="130" font-size="12" fill="#1a2229" text-anchor="middle">공개 취약점 분석</text>
+<text x="197.6" y="148" font-size="12" fill="#1a2229" text-anchor="middle">공격 코드 작성</text>
+<rect x="141.6" y="206" width="112" height="62" rx="5" fill="#1a2229" fill-opacity=".07"/>
+<text x="197.6" y="231" font-size="12" fill="#1a2229" text-anchor="middle">긴급 patch를</text>
+<text x="197.6" y="249" font-size="12" fill="#1a2229" text-anchor="middle">시간 단위로</text>
+<rect x="263.2" y="34" width="112" height="36" rx="5" fill="#1a2229" fill-opacity=".78"/>
+<text x="319.2" y="57" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">초기 침투</text>
+<path d="M376.2 52 L383.8 52" stroke="#1a2229" stroke-width="1.5" marker-end="url(#ink)"/>
+<rect x="263.2" y="106" width="112" height="62" rx="5" fill="none" stroke="#d24a1f" stroke-width="1.5"/>
+<text x="319.2" y="130" font-size="12" fill="#1a2229" text-anchor="middle">맞춤 phishing</text>
+<text x="319.2" y="148" font-size="12" fill="#1a2229" text-anchor="middle">목소리, 영상 사칭</text>
+<rect x="263.2" y="206" width="112" height="62" rx="5" fill="#1a2229" fill-opacity=".07"/>
+<text x="319.2" y="231" font-size="12" fill="#1a2229" text-anchor="middle">passkey, 하드웨어 키</text>
+<text x="319.2" y="249" font-size="12" fill="#1a2229" text-anchor="middle">다른 경로로 재확인</text>
+<rect x="384.8" y="34" width="112" height="36" rx="5" fill="#1a2229" fill-opacity=".78"/>
+<text x="440.79999999999995" y="57" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">내부 이동</text>
+<path d="M497.8 52 L505.4 52" stroke="#1a2229" stroke-width="1.5" marker-end="url(#ink)"/>
+<rect x="384.8" y="106" width="112" height="62" rx="5" fill="none" stroke="#d24a1f" stroke-width="1.5"/>
+<text x="440.79999999999995" y="130" font-size="12" fill="#1a2229" text-anchor="middle">자격증명 수집</text>
+<text x="440.79999999999995" y="148" font-size="12" fill="#1a2229" text-anchor="middle">다른 시스템으로</text>
+<rect x="384.8" y="206" width="112" height="62" rx="5" fill="#1a2229" fill-opacity=".07"/>
+<text x="440.79999999999995" y="231" font-size="12" fill="#1a2229" text-anchor="middle">권한 최소화</text>
+<text x="440.79999999999995" y="249" font-size="12" fill="#1a2229" text-anchor="middle">token 수명 짧게</text>
+<rect x="506.4" y="34" width="112" height="36" rx="5" fill="#1a2229" fill-opacity=".78"/>
+<text x="562.4" y="57" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">수집과 유출</text>
+<path d="M619.4 52 L627.0 52" stroke="#1a2229" stroke-width="1.5" marker-end="url(#ink)"/>
+<rect x="506.4" y="106" width="112" height="62" rx="5" fill="none" stroke="#d24a1f" stroke-width="1.5"/>
+<text x="562.4" y="130" font-size="12" fill="#1a2229" text-anchor="middle">쓸 자료 고르기</text>
+<text x="562.4" y="148" font-size="12" fill="#1a2229" text-anchor="middle">내보내기</text>
+<rect x="506.4" y="206" width="112" height="62" rx="5" fill="#1a2229" fill-opacity=".07"/>
+<text x="562.4" y="231" font-size="12" fill="#1a2229" text-anchor="middle">행동 기반 탐지</text>
+<text x="562.4" y="249" font-size="12" fill="#1a2229" text-anchor="middle">유출 경로 차단</text>
+<rect x="628.0" y="34" width="112" height="36" rx="5" fill="#1a2229" fill-opacity=".78"/>
+<text x="684.0" y="57" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">탐지 회피</text>
+<rect x="628.0" y="106" width="112" height="62" rx="5" fill="none" stroke="#d24a1f" stroke-width="1.5"/>
+<text x="684.0" y="130" font-size="12" fill="#1a2229" text-anchor="middle">탐지되면 악성 코드를</text>
+<text x="684.0" y="148" font-size="12" fill="#1a2229" text-anchor="middle">다시 만들어 배포</text>
+<rect x="628.0" y="206" width="112" height="62" rx="5" fill="#1a2229" fill-opacity=".07"/>
+<text x="684.0" y="240" font-size="12" fill="#1a2229" text-anchor="middle">서명만으로 막지 않기</text>
+<text x="20" y="290" font-size="12" fill="#1a2229" fill-opacity=".6">사람은 표적을 정하고 결과를 검토함. 세부 작업은 AI agent가 진행</text>
+<line x1="20" y1="308" x2="740" y2="308" stroke="#1a2229" stroke-opacity=".16"/>
+<text x="20" y="334" font-size="13" font-weight="700" fill="#1a2229" fill-opacity=".6">조직이 쓰는 AI agent에 대한 공격</text>
+<rect x="20" y="346" width="220" height="74" rx="6" fill="none" stroke="#1a2229" stroke-opacity=".9" stroke-width="1.2"/>
+<text x="34" y="368" font-size="13" font-weight="700" fill="#1a2229">agent가 읽는 내용</text>
+<text x="34" y="388" font-size="12" fill="#1a2229" fill-opacity=".78">메일, 웹 페이지, 문서,</text>
+<text x="34" y="405" font-size="12" fill="#1a2229" fill-opacity=".78">도구의 출력</text>
+<rect x="270" y="346" width="220" height="74" rx="6" fill="none" stroke="#1a2229" stroke-opacity=".9" stroke-width="1.2"/>
+<text x="284" y="368" font-size="13" font-weight="700" fill="#1a2229">AI agent</text>
+<text x="284" y="388" font-size="12" fill="#1a2229" fill-opacity=".78">읽은 내용에 따라</text>
+<text x="284" y="405" font-size="12" fill="#1a2229" fill-opacity=".78">도구를 부르고 행동함</text>
+<rect x="520" y="346" width="220" height="74" rx="6" fill="none" stroke="#1a2229" stroke-opacity=".9" stroke-width="1.2"/>
+<text x="534" y="368" font-size="13" font-weight="700" fill="#1a2229">agent의 권한</text>
+<text x="534" y="388" font-size="12" fill="#1a2229" fill-opacity=".78">자료 접근, 코드 실행,</text>
+<text x="534" y="405" font-size="12" fill="#1a2229" fill-opacity=".78">결제, 메시지 발송</text>
+<path d="M241 383 L267 383" stroke="#1a2229" stroke-width="1.5" marker-end="url(#ink)"/>
+<path d="M491 383 L517 383" stroke="#1a2229" stroke-width="1.5" marker-end="url(#ink)"/>
+<rect x="128" y="404" width="104" height="24" rx="4" fill="#d24a1f"/>
+<text x="180" y="421" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">숨긴 지시문</text>
+<rect x="20" y="440" width="220" height="50" rx="5" fill="#1a2229" fill-opacity=".07"/>
+<text x="34" y="461" font-size="12" fill="#1a2229">외부 내용을 지시로 취급하지 않기</text>
+<text x="34" y="479" font-size="12" fill="#1a2229">보이지 않는 글자, 주석 걸러 내기</text>
+<rect x="270" y="440" width="220" height="50" rx="5" fill="#1a2229" fill-opacity=".07"/>
+<text x="284" y="461" font-size="12" fill="#1a2229">영향이 큰 행동은 사람이 승인</text>
+<text x="284" y="479" font-size="12" fill="#1a2229">도구와 skill 검증, 버전 고정</text>
+<rect x="520" y="440" width="220" height="50" rx="5" fill="#1a2229" fill-opacity=".07"/>
+<text x="534" y="461" font-size="12" fill="#1a2229">필요한 권한만 주기</text>
+<text x="534" y="479" font-size="12" fill="#1a2229">도구 호출 기록, 유출 경로 차단</text>
+<text x="20" y="510" font-size="12" fill="#1a2229" fill-opacity=".6">실제 침입은 단계가 겹치고 순서가 바뀜. 단순하게 나란히 놓은 그림</text>
+</svg>
