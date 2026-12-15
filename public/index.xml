@@ -14,6 +14,13 @@
     <description>OWASP Top 10 목록들의 최신판과 웹, LLM, agent 위험의 대응</description>
   </item>
   <item>
+    <title>CISA 경보 - 공격용 agent framework의 악용과 방어</title>
+    <link>https://zoona.com/ai/cisa-aof/</link>
+    <guid isPermaLink="true">https://zoona.com/ai/cisa-aof/</guid>
+    <pubDate>Wed, 16 Dec 2026 00:00:00 +0900</pubDate>
+    <description>AI 공격 framework에 대한 미국 CISA 경보와 팀 단위 방어 점검</description>
+  </item>
+  <item>
     <title>AI를 이용한 사이버 공격</title>
     <link>https://zoona.com/ai/ai-attacks/</link>
     <guid isPermaLink="true">https://zoona.com/ai/ai-attacks/</guid>

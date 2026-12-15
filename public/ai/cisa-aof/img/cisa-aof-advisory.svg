@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 500" font-family="'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', system-ui, sans-serif">
+<defs><marker id="ink" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0L9 4L0 8z" fill="#1a2229"/></marker></defs>
+<text x="20" y="24" font-size="14" font-weight="700" fill="#1a2229">침입 단계</text>
+<text x="740" y="24" font-size="12" fill="#1a2229" fill-opacity=".6" text-anchor="end">대상 선정에서 권한 확보까지 3시간 미만 사례 있음 (FBI, 캐나다)</text>
+<rect x="20" y="38" width="128" height="40" rx="5" fill="#1a2229" fill-opacity=".85"/><text x="84" y="63" font-size="14" fill="#fff" text-anchor="middle">정찰</text>
+<rect x="168" y="38" width="128" height="40" rx="5" fill="#1a2229" fill-opacity=".85"/><text x="232" y="63" font-size="14" fill="#fff" text-anchor="middle">초기 침투</text>
+<rect x="316" y="38" width="128" height="40" rx="5" fill="#1a2229" fill-opacity=".85"/><text x="380" y="63" font-size="14" fill="#fff" text-anchor="middle">권한 확보</text>
+<rect x="464" y="38" width="128" height="40" rx="5" fill="#1a2229" fill-opacity=".85"/><text x="528" y="63" font-size="14" fill="#fff" text-anchor="middle">내부 이동</text>
+<rect x="612" y="38" width="128" height="40" rx="5" fill="#1a2229" fill-opacity=".85"/><text x="676" y="63" font-size="14" fill="#fff" text-anchor="middle">수집과 유출</text>
+<path d="M149 58 L166 58" fill="none" stroke="#1a2229" stroke-width="1.5" marker-end="url(#ink)"/>
+<path d="M297 58 L314 58" fill="none" stroke="#1a2229" stroke-width="1.5" marker-end="url(#ink)"/>
+<path d="M445 58 L462 58" fill="none" stroke="#1a2229" stroke-width="1.5" marker-end="url(#ink)"/>
+<path d="M593 58 L610 58" fill="none" stroke="#1a2229" stroke-width="1.5" marker-end="url(#ink)"/>
+
+<line x1="20" y1="98" x2="740" y2="98" stroke="#1a2229" stroke-opacity=".16"/>
+<text x="20" y="120" font-size="13" font-weight="700" fill="#1a2229">노출 줄이기</text>
+<text x="104" y="120" font-size="12" fill="#d24a1f">다음 단계로 못 가게 끊음</text>
+<rect x="20" y="132" width="128" height="46" rx="5" fill="#d24a1f"/><text x="84" y="151" font-size="12" fill="#fff" text-anchor="middle">인터넷 노출 자산</text><text x="84" y="168" font-size="12" fill="#fff" text-anchor="middle">줄이기</text>
+<rect x="168" y="132" width="128" height="46" rx="5" fill="#d24a1f"/><text x="232" y="151" font-size="12" fill="#fff" text-anchor="middle">위험순 patch</text><text x="232" y="168" font-size="12" fill="#fff" text-anchor="middle">phishing에 강한 MFA</text>
+<rect x="316" y="132" width="128" height="46" rx="5" fill="#d24a1f"/><text x="380" y="151" font-size="12" fill="#fff" text-anchor="middle">최소 권한</text><text x="380" y="168" font-size="12" fill="#fff" text-anchor="middle">공개 장비 포함</text>
+<rect x="464" y="132" width="128" height="46" rx="5" fill="#d24a1f"/><text x="528" y="160" font-size="12" fill="#fff" text-anchor="middle">네트워크 분리</text>
+<rect x="612" y="132" width="128" height="46" rx="5" fill="#1a2229" fill-opacity=".05"/><text x="676" y="160" font-size="12" fill="#1a2229" fill-opacity=".5" text-anchor="middle">해당 권고 없음</text>
+
+<line x1="20" y1="198" x2="740" y2="198" stroke="#1a2229" stroke-opacity=".16"/>
+<text x="20" y="220" font-size="13" font-weight="700" fill="#1a2229">탐지 강화</text>
+<text x="92" y="220" font-size="12" fill="#1a2229" fill-opacity=".7">진행 중인 공격을 드러냄</text>
+<rect x="20" y="232" width="276" height="40" rx="5" fill="none" stroke="#1a2229" stroke-opacity=".9" stroke-width="1.2" stroke-dasharray="5 3"/><text x="158" y="257" font-size="12" fill="#1a2229" text-anchor="middle">짧은 시간의 대량 활동</text>
+<rect x="316" y="232" width="128" height="40" rx="5" fill="none" stroke="#1a2229" stroke-opacity=".9" stroke-width="1.2" stroke-dasharray="5 3"/><text x="380" y="257" font-size="12" fill="#1a2229" text-anchor="middle">보안 도구 비활성화</text>
+<rect x="612" y="232" width="128" height="40" rx="5" fill="none" stroke="#1a2229" stroke-opacity=".9" stroke-width="1.2" stroke-dasharray="5 3"/><text x="676" y="257" font-size="12" fill="#1a2229" text-anchor="middle">평소와 다른 외부 통신</text>
+<rect x="20" y="280" width="720" height="32" rx="5" fill="#1a2229" fill-opacity=".08"/><text x="380" y="301" font-size="12" fill="#1a2229" text-anchor="middle">모든 단계의 로그를 별도 SIEM에 모으고 변조로부터 보호</text>
+
+<line x1="20" y1="332" x2="740" y2="332" stroke="#1a2229" stroke-opacity=".16"/>
+<text x="20" y="354" font-size="13" font-weight="700" fill="#1a2229">사고 대응 계획과 연습</text>
+<text x="168" y="354" font-size="12" fill="#1a2229" fill-opacity=".7">들어온 뒤의 피해를 줄임</text>
+<rect x="168" y="366" width="572" height="58" rx="5" fill="#1a2229" fill-opacity=".78"/>
+<text x="184" y="390" font-size="12" fill="#fff">playbook 네 가지: 공개 서비스 공격, identity 탈취, API 권한 악용, 비밀값 노출</text>
+<text x="184" y="410" font-size="12" fill="#fff">미리 승인된 격리를 실행할 담당자, forensic 수집(disk image, memory 등) 연습</text>
+
+<line x1="20" y1="444" x2="740" y2="444" stroke="#1a2229" stroke-opacity=".16"/>
+<text x="20" y="466" font-size="12" fill="#1a2229" fill-opacity=".6">권고 묶음은 CISA 경보 원문. 단계 구분과 각 조치를 놓은 자리는 해석이고, 경보는 조치를 단계별로 나누지 않음</text>
+<text x="20" y="486" font-size="12" fill="#1a2229" fill-opacity=".6">실제 침입은 단계가 겹치고 되돌아감</text>
+</svg>

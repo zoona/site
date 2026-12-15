@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CISA 경보 - 공격용 agent framework의 악용과 방어 — zoona.com</title>
+<meta name="description" content="AI 공격 framework에 대한 미국 CISA 경보와 팀 단위 방어 점검">
+<link rel="canonical" href="https://zoona.com/ai/cisa-aof/">
+<meta property="og:site_name" content="zoona.com">
+<meta property="og:type" content="article">
+<meta property="og:title" content="CISA 경보 - 공격용 agent framework의 악용과 방어">
+<meta property="og:description" content="AI 공격 framework에 대한 미국 CISA 경보와 팀 단위 방어 점검">
+<meta property="og:url" content="https://zoona.com/ai/cisa-aof/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://zoona.com/og/cisa-aof.png?v=359fedc1e6">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CISA 경보 - 공격용 agent framework의 악용과 방어. AI 전시실 그림 아래에 제목과 한 줄 설명">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://zoona.com/og/cisa-aof.png?v=359fedc1e6">
+<meta name="color-scheme" content="light dark">
+<link rel="alternate" type="application/rss+xml" title="zoona.com" href="/index.xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script src="/static/theme.js?v=63dba154e6"></script>
+<script defer src="/static/stats.js?v=ed299fcf83"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/static/base.css?v=7fa2761ef2">
+
+<meta property="article:published_time" content="2026-12-16">
+<link rel="stylesheet" href="/static/article.css?v=da236d61a5">
+</head>
+<body>
+<header class="top">
+  <a href="/">Zoona</a>
+  <a class="back" href="/ai/"><span class="ln" aria-hidden="true"></span>AI</a>
+</header>
+
+<div class="page">
+  <article>
+    <header class="head grid">
+      <p class="kicker"><a href="/ai/">AI</a>발표 해설</p>
+      <h1>CISA 경보 - 공격용 agent framework의 악용과 방어</h1>
+      <p class="dek">AI 공격 framework에 대한 미국 CISA 경보와 팀 단위 방어 점검</p>
+    </header>
+
+    <div class="layout grid">
+      <aside class="rail" aria-label="글 정보">
+        <div class="rail-inner">
+          <dl class="meta">
+            <dt>날짜</dt><dd><time class="num" datetime="2026-12-16">2026.12.16</time></dd>
+          </dl>
+          <nav class="toc" aria-label="이 글의 절">
+            <h2>차례</h2>
+            <ol>
+              <li><a href="#요약">요약</a></li>
+              <li><a href="#경보의-성격">경보의 성격</a></li>
+              <li><a href="#aof의-정의">AOF의 정의</a></li>
+              <li><a href="#이름이-나온-도구">이름이 나온 도구</a></li>
+              <li><a href="#침투-테스트-도구와의-경계">침투 테스트 도구와의 경계</a></li>
+              <li><a href="#노출-줄이기">노출 줄이기</a></li>
+              <li><a href="#탐지-강화">탐지 강화</a></li>
+              <li><a href="#사고-대응-계획과-연습">사고 대응 계획과 연습</a></li>
+              <li><a href="#속도와-규모가-바꾸는-방어-기준">속도와 규모가 바꾸는 방어 기준</a></li>
+              <li><a href="#다른-기관과-회사의-같은-시기-자료">다른 기관과 회사의 같은 시기 자료</a></li>
+              <li><a href="#팀-점검-목록">팀 점검 목록</a></li>
+              <li><a href="#미확인-항목">미확인 항목</a></li>
+              <li><a href="#확인-질문">확인 질문</a></li>
+              <li><a href="#출처">출처</a></li>
+              <li><a href="#이-글에-대해">이 글에 대해</a></li>
+            </ol>
+          </nav>
+        </div>
+      </aside>
+
+      <div class="prose">
+<h2 id="요약">요약</h2>
+<div class="table" tabindex="0" role="region" aria-label="요약 표">
+<table>
+<thead><tr><th scope="col">질문</th><th scope="col">답</th></tr></thead>
+<tbody>
+<tr><td>무엇</td><td>미국 CISA의 alert. 웹 경로 날짜 11-30, 메일 게시 12-01, 웹판 12-08 개정. 캐나다 Cyber Centre 참여. 구속력 없는 권고</td></tr>
+<tr><td>주장</td><td>공격용 agent framework(AOF)가 공격 기법이나 노리는 취약점을 바꾸지는 않음. 속도와 규모를 키워 더 많은 조직과 더 많은 공격 경로를 시도하게 함</td></tr>
+<tr><td>이름이 나온 도구</td><td>ARTEX, Cairn, PentAGI, HexStrike, Cyber Strike AI. 모두 침투 테스트용으로 공개됐던 도구</td></tr>
+<tr><td>권고</td><td>노출 줄이기, 탐지 강화, 사고 대응 계획과 연습. 모두 기존 기본기</td></tr>
+<tr><td>팀에 주는 뜻</td><td>노출 목록, patch 기한, 비밀값, workload 권한, 로그, 격리 권한을 시간 단위 공격에 맞춰 점검</td></tr>
+</tbody>
+</table>
+</div>
+<figure class="wide">
+<div class="fig-plate" tabindex="0" role="region" aria-label="그림, 좁은 화면에서는 가로로 밀어 볼 수 있음"><img src="/ai/cisa-aof/img/cisa-aof-advisory.svg" alt="침입 단계마다 경보의 권고 조치가 끊거나 드러내는 지점" width="760" height="500" loading="lazy" decoding="async"></div>
+<figcaption><b>그림</b><span>침입 단계마다 경보의 권고 조치가 끊거나 드러내는 지점</span><span class="hint">좁은 화면에서는 그림을 옆으로 밀어 봅니다</span></figcaption>
+</figure>
+<h2 id="경보의-성격">경보의 성격</h2>
+<p>CISA(미국 사이버보안 및 기반시설 보안청)가 낸 이번 문서는 alert다. 관측된 위협과 권고를 짧게 알리는 형식이고, 따라야 하는 지시가 아니다. 문서 끝의 면책 문구도 정보 제공 목적이라고 적었다.</p>
+<p>법적 구속력이 있는 것은 경보가 참조하는 BOD 26-04 쪽이다. BOD(Binding Operational Directive)는 CISA가 연방 민간 기관(FCEB, Federal Civilian Executive Branch)에 내리는 구속력 있는 운영 지시다. 2026-06-10에 나온 BOD 26-04는 위험도에 따라 보안 업데이트 순서를 정하게 하고, 민간 회사는 대상이 아니다. 민간 회사에게 이번 경보는 참고 자료다.</p>
+<p>메일 게시본과 cisa.gov 본문은 권고가 같다. cisa.gov 쪽은 12-08 개정 때 FBI PSA(Public Service Announcement, 대중용 공지, 12-05)와 Sophos 분석 글이 참고 자료에 더해졌다.</p>
+<p>관측은 한 줄이다. 2026년 11월 기준으로 연방 민간 기관, 주와 지방 정부(SLTT, State, Local, Tribal, and Territorial), 핵심 기반시설 조직에서 AOF가 관련된 사고를 여러 건 대응했다. 건수와 공격 주체는 적지 않았다.</p>
+<p>AOF는 공격자의 TTP(Tactics, Techniques, and Procedures, 공격자가 쓰는 전술과 기법과 절차)도, 노리는 취약점도 바꾸지 않는다. 바뀌는 것은 속도와 규모다. 같은 기법을 더 빨리 이어 붙이고 더 많은 조직과 경로에 동시에 시도한다. 그래서 경보는 여러 겹의 방어(defense-in-depth)를 강조한다.</p>
+<h2 id="aof의-정의">AOF의 정의</h2>
+<p>경보는 AOF를 LLM 기반 공격 framework로 정의하고, 이 framework가 공격 단계를 자동화하는 &quot;super intelligence (SI) agents&quot;를 쓴다고 적었다. SI라는 표현은 FBI 문서에도 나온다. FBI Flash는 ARTEX의 SI agent가 자연어 목표를 명령으로 바꾼다고 설명했고, FBI PSA는 정식 정의 없이 SI를 사람 개입이 적은 AI 공격 도구의 이름으로 썼다.</p>
+<p>이 표현은 기술 용어로 받아들이지 않는 편이 맞다. FBI Flash에 따르면 ARTEX는 자체 모델 없이 외부 LLM(상용 frontier 모델과 공개 모델)을 연결해 쓰고, 공격자 쪽 설치본에서는 비용이 낮은 중국 모델이 가장 많이 쓰였다. Google 글은 SI라는 말을 쓰지 않고 지금 단계를 정교하지 않고 시끄러운 공격으로 평가했다. SI는 능력을 가리키는 말이라기보다 이름 붙이기로 보인다. 이 이름이 ARTEX 문서에서 왔는지는 확인하지 못했다.</p>
+<p>FBI Flash와 Google 설명에 따르면 AOF는 계획을 세우는 LLM, 단계별 하위 agent, agent가 부르는 기존 보안 도구로 이뤄진다. 사람은 대상과 목표를 정하고, 중간의 시도와 재시도는 agent가 한다. 이 구조는 <a href="/ai/ai-attacks/">AI를 이용한 사이버 공격</a>의 &quot;AI가 수행하는 침입&quot; 절에서 다뤘다.</p>
+<h2 id="이름이-나온-도구">이름이 나온 도구</h2>
+<div class="table" tabindex="0" role="region" aria-label="이름이 나온 도구 표">
+<table class="t-wide">
+<thead><tr><th scope="col">도구</th><th scope="col">확인한 내용</th><th scope="col">근거</th></tr></thead>
+<tbody>
+<tr><td>ARTEX</td><td>Go로 만든 multi-agent 침투 테스트 플랫폼. 2026년 7월 GitHub 사용자 Autumn-27이 승인된 보안 테스트용으로 공개. 악용 보고 뒤 10-08 저장소를 내렸지만 fork와 상용판(ARTEX PRO)으로 계속 돎. 11월 초 노출된 관리 화면 1,600개 이상</td><td>FBI Flash, Google, 캐나다 Cyber Centre</td></tr>
+<tr><td>Cairn</td><td>공개된 agentic 침투 테스트 도구. Amazon이 중국 연계로 본 공격자가 9월 이 도구로 의료 영상 소프트웨어의 zero-day를 찾았다고 보도됨</td><td>Google(이름과 성격), 보도 요약(Amazon 건)</td></tr>
+<tr><td>PentAGI</td><td>VXControl의 침투 테스트 자동화 도구. 공개판과 상용판. 관측된 활동은 대부분 정찰과 스캔</td><td>Google</td></tr>
+<tr><td>HexStrike</td><td>공개된 MCP server. AI agent가 여러 보안 도구를 부르게 함</td><td>Google(이름과 성격), 공개 저장소 설명(검색 결과)</td></tr>
+<tr><td>Cyber Strike AI</td><td>캐나다 자료 표기는 CyberStrikeAI. Go로 만든 침투 테스트 플랫폼. 인수한 ThreatBook이 악용 뒤 공개판을 중단했다고 보도됨</td><td>캐나다 Cyber Centre(이름과 비중), 보도 검색 결과</td></tr>
+</tbody>
+</table>
+</div>
+<p>다섯 개 모두 처음에는 침투 테스트 도구로 공개됐다. 캐나다 Cyber Centre가 분석한 AI 공격 도구 인프라의 약 46%가 ARTEX, 28%가 CyberStrikeAI, 14%가 PentAGI와 연결됐다. 영국 NCSC는 RedAmon, Xalgorix, Darkmoon도 같은 부류로 들었다.</p>
+<h2 id="침투-테스트-도구와의-경계">침투 테스트 도구와의 경계</h2>
+<p>이 도구들은 malware가 아니다. Sophos도 ARTEX를 malware 계열이 아니라 기존 정찰 도구와 공격 도구를 LLM agent가 부르게 하는 framework라고 설명했다. 같은 도구를 계약된 범위 안에서 쓰면 침투 테스트이고, 허락 없이 남의 시스템에 쓰면 공격이다. 도구만 보고 구분할 수 없다.</p>
+<p>방어 쪽 결과는 두 가지다. 저장소를 내려도 도구는 사라지지 않는다. ARTEX는 내려지기 전에 1만 2천 번 넘게 복제됐다(캐나다 Cyber Centre). 그리고 도구 이름이나 서명을 막는 방식은 오래가지 않는다. 비슷한 도구가 계속 나오고, 공격자는 프록시로 출발 주소를 바꾼다. 그래서 경보는 도구 차단이 아니라 노출, 권한, 탐지, 대응의 기본기를 권한다.</p>
+<p>공격 쪽 품질에도 한계가 있다. Sophos가 본 ARTEX 작전에서는 버전 비교를 잘못해 없는 고위험 취약점을 보고했고, Google은 하위 agent끼리 결과를 덮어쓴 오류를 들었다. 지금 단계는 빠르지만 정확하지 않고 시끄럽다.</p>
+<h2 id="노출-줄이기">노출 줄이기</h2>
+<div class="table" tabindex="0" role="region" aria-label="노출 줄이기 표">
+<table class="t-wide">
+<thead><tr><th scope="col">조치</th><th scope="col">내용</th><th scope="col">AOF에 효과가 있는 이유</th></tr></thead>
+<tbody>
+<tr><td>인터넷 노출 자산 줄이기</td><td>필요 없는 노출은 없앰. 못 없애면 보완 통제</td><td>AOF는 공개된 표면 전체를 훑음. 잊힌 시스템도 대상</td></tr>
+<tr><td>patch 관리</td><td>위험 높은 것부터. 바로 못 하면 자산을 내리거나 보완 통제</td><td>공개된 취약점을 공격에 쓰기까지의 시간이 줄어듦</td></tr>
+<tr><td>phishing에 강한 MFA(다중 인증)</td><td>legacy 인증 방식 제거</td><td>유출된 자격증명 재사용과 대량 대입을 막음</td></tr>
+<tr><td>최소 권한</td><td>계정, 역할, 프로세스를 필요한 최소로. 공개 장비와 service principal은 필요한 내부 자원만</td><td>침투한 뒤 쓸 수 있는 권한이 넓을수록 agent의 다음 단계가 쉬워짐</td></tr>
+<tr><td>네트워크 분리</td><td>물리 또는 논리 경계로 피해 범위를 가둠</td><td>평평한 네트워크에서는 한 곳의 침투가 전체로 번짐</td></tr>
+</tbody>
+</table>
+</div>
+<p>service principal은 사람이 아니라 애플리케이션이 쓰는 계정이다. AWS의 IAM(Identity and Access Management) role, Kubernetes의 service account가 비슷한 자리다.</p>
+<p>BOD 26-04가 위험도를 정하는 기준은 네 가지다. 자산이 인터넷에 노출됐는지, 실제 악용이 알려진 취약점 목록(KEV, Known Exploited Vulnerabilities)에 있는지, 공격 단계 전체를 자동화할 수 있는지, 악용하면 자산을 장악할 수 있는지다. 셋째 기준인 자동화 가능성이 AOF와 바로 맞닿는다. agent가 혼자 끝까지 갈 수 있는 취약점이 가장 급하다는 뜻이다. 가장 급한 범주는 사흘 안에 조치하고 forensic 확인까지 하게 돼 있다.</p>
+<p>FBI Flash가 정리한 ARTEX의 침투 지점은 새것이 없다. 노출된 자격증명, 인증이 빠진 Web API, 관리자 비밀번호가 들어간 SPA(Single Page Application) JavaScript bundle, 객체 권한 확인 누락(IDOR), SSRF(서버가 공격자가 고른 주소로 요청하게 하는 취약점), 넓은 cloud 권한 같은 것들이다. React bundle에 섞인 비밀값과 FastAPI endpoint의 권한 확인 누락이 그대로 목록에 있다.</p>
+<p>FastAPI, React, EKS 환경의 예는 아래와 같다. 경보 원문이 아니라 해석이다.</p>
+<ul>
+<li><strong>공개 endpoint 목록.</strong> Ingress, LoadBalancer Service, API Gateway, 공개 bucket을 한 목록으로 관리한다. 잊힌 staging, preview 환경과 오래된 subdomain이 빠지기 쉽다. ArgoCD, Grafana, Kubernetes API endpoint 같은 관리 화면은 VPN이나 identity-aware proxy 뒤로 둔다.</li>
+<li><strong>workload 권한.</strong> EKS에서는 IRSA나 EKS Pod Identity로 Pod마다 필요한 IAM role만 준다. node role에 넓은 권한을 몰아 두지 않는다. GitHub Actions는 장기 access key 대신 OIDC로 짧게 사는 자격증명을 받는다.</li>
+<li><strong>비밀값.</strong> Helm values, 이미지 layer, git 이력, 프런트엔드 bundle을 검사하는 단계를 CI에 넣는다. 찾으면 지우는 데서 끝내지 않고 교체한다.</li>
+<li><strong>오류 응답.</strong> 운영에서 FastAPI의 debug 모드와 stack trace를 끈다. 캐나다 Cyber Centre는 자동화 도구가 오류 메시지를 보고 실패한 시도를 고친다고 지적했다.</li>
+</ul>
+<h2 id="탐지-강화">탐지 강화</h2>
+<p>경보의 탐지 권고는 두 가지다. 로그를 별도 SIEM(Security Information and Event Management, 여러 시스템의 보안 로그를 모아 분석하는 시스템)으로 옮겨 변조로부터 보호할 것, 그리고 자동화된 침입을 탐지할 것이다. 경보가 든 신호는 짧은 시간의 대량 활동, 보안 도구 비활성화, 평소와 다른 외부 통신이다. AOF는 공격하거나 자료를 빼낼 때 외부 서비스에 연결한다. 로그를 별도로 두는 이유는 침입자가 권한을 얻으면 같은 계정의 로그를 지울 수 있어서다.</p>
+<p>다른 기관 자료에 나온 신호는 수 초 단위의 활동 몰림(Google은 23초에 27건 사례를 보고), 조금씩 바뀌는 재시도와 많은 실패 뒤의 성공, 여러 자원 종류에 걸친 읽기 API 호출, webhook 수신 서비스나 외부 LLM API로 가는 예상 밖의 연결이다.</p>
+<p>팀 단위 예는 이렇다(해석이다). CloudTrail과 EKS audit log를 별도 로그 계정의 bucket으로 보내고 Object Lock을 건다. API Gateway와 Ingress 로그에서 인증 token별 요청 수와 4xx 비율 급증에 경보를 건다. GuardDuty 같은 탐지 서비스가 꺼지는 것에도 경보를 건다.</p>
+<p>egress(서버에서 바깥으로 나가는 통신) 제한은 탐지와 차단을 함께 한다. NetworkPolicy나 egress proxy로 Pod가 나갈 목적지를 정해 두면, 다른 곳으로 가는 시도 자체가 신호가 된다. 일반 API 서버가 외부 LLM API를 부를 이유가 없다면 그 호출은 조사 대상이다. 서비스가 LLM API를 쓴다면 어느 workload가 부르는지 목록이 있어야 이 신호를 쓸 수 있다.</p>
+<h2 id="사고-대응-계획과-연습">사고 대응 계획과 연습</h2>
+<div class="table" tabindex="0" role="region" aria-label="사고 대응 계획과 연습 표">
+<table>
+<thead><tr><th scope="col">조치</th><th scope="col">내용</th></tr></thead>
+<tbody>
+<tr><td>AOF 사고 playbook</td><td>공개 서비스 공격, identity 탈취, API 권한 악용, 노출된 비밀값과 자격증명. 이 네 상황의 대응 절차를 만들고 정기적으로 연습</td></tr>
+<tr><td>격리 담당자 지정</td><td>미리 승인되고 시험해 둔 격리 조치를 실행할 권한을 가진 시스템 담당자를 정함</td></tr>
+<tr><td>forensic 수집 연습</td><td>주요 플랫폼에서 support bundle, disk image, 파일, memory를 빠르게 보존할 수 있는지 확인</td></tr>
+</tbody>
+</table>
+</div>
+<p>격리 담당자를 미리 정하라는 권고는 속도 때문이다. 누가 계정을 막을지 회의로 정하는 동안 agent는 다음 단계로 간다. FBI PSA도 자격증명 폐기와 시스템 격리는 자동으로 돌리고 사람이 결과를 검토하게 하라고 권했다. 동시에 되돌릴 수 없는 변경 전에 증거를 보존하라고 했다. 격리와 보존은 함께 준비해야 한다.</p>
+<p>팀 단위의 예다(해석이다).</p>
+<ul>
+<li>비밀값 노출: 어떤 key를 누가 교체하고 교체하면 어느 서비스가 멈추는지 적고, 한 번 실제로 교체해 본다.</li>
+<li>identity 탈취: IAM role 세션, GitHub token, deploy key를 폐기할 사람과 명령을 정한다.</li>
+<li>격리: Pod를 지우지 않고 label을 바꿔 Service에서 빼고 NetworkPolicy로 통신을 막는다. 지우면 memory와 파일 증거가 사라진다. EC2 node는 EBS snapshot을 먼저 뜬다. snapshot은 디스크만 남기므로 memory가 필요하면 그 전에 수집한다.</li>
+<li>연습: 분기마다 비밀값 유출 같은 상황으로 tabletop 연습을 하고 시간을 잰다.</li>
+</ul>
+<h2 id="속도와-규모가-바꾸는-방어-기준">속도와 규모가 바꾸는 방어 기준</h2>
+<p>경보는 속도와 규모가 커졌다고만 적었고 수치는 다른 자료에 있다. FBI Flash와 캐나다 Cyber Centre는 대상을 고른 뒤 권한 있는 접근까지 세 시간이 안 걸린 사례를 들었다. Google은 한 공격자가 첫 계정 탈취 뒤 깊은 접근까지 보통 약 네 시간, 한 번은 15분 만에 간 사례를 보고했다. Sophos가 본 ARTEX 작전은 최대 16개 침투 작업을 동시에 돌렸고 약 100개 조직을 대상으로 삼았다.</p>
+<p>여기서 방어 기준 세 가지가 바뀐다(추론이다).</p>
+<ul>
+<li><strong>patch 기한.</strong> 월간 patch 주기는 인터넷 노출 자산에 맞지 않는다. 노출됐고, KEV에 있고, 자동화로 끝까지 갈 수 있는 취약점은 시간 단위로 조치하거나 patch 전까지 노출을 끊는 절차가 있어야 한다.</li>
+<li><strong>탐지 기준.</strong> 하루 단위 집계 경보는 늦고 분 단위의 몰림을 잡아야 한다. AOF가 시끄럽다는 점은 방어에 유리하다. 몇 초 안에 수십 건의 서로 다른 요청이 오는 패턴은 사람 사용자와 구분된다.</li>
+<li><strong>대응 연습.</strong> 대응 시간을 일이 아니라 시간 단위로 잡는다. 캐나다 Cyber Centre도 몇 시간 안에 전개되는 사고에 대응할 계획을 세우라고 적었다.</li>
+</ul>
+<p>규모가 커지면 대상 선정도 바뀐다. FBI Flash는 ARTEX가 협력사 포털, 모바일 backend, 오래된 서비스처럼 관심을 덜 받는 주변 시스템을 잘 찾는다고 적었다. agent는 전부 훑기 때문에 &quot;작은 서비스라서 괜찮다&quot;는 판단이 통하지 않는다(추론이다). 협력사 계정이나 CI/CD 경로로 더 큰 조직에 들어가는 사례도 FBI Flash에 있다.</p>
+<h2 id="다른-기관과-회사의-같은-시기-자료">다른 기관과 회사의 같은 시기 자료</h2>
+<div class="table" tabindex="0" role="region" aria-label="다른 기관과 회사의 같은 시기 자료 표">
+<table class="t-wide">
+<thead><tr><th scope="col">날짜</th><th scope="col">발행</th><th scope="col">내용</th></tr></thead>
+<tbody>
+<tr><td>10-31</td><td>Google GTIG와 Mandiant</td><td>도구 네 개 분석. &quot;넓고 시끄럽지만 성공적&quot;이라는 평가. 짧게 사는 workload 자격증명, 행동 변화 탐지 권고</td></tr>
+<tr><td>10-21, 10-22</td><td>Microsoft, Wiz</td><td>중국 연계로 본 Storm-0940이 ARTEX로 수백 개 조직을 노림. 공급망 침해 포함(캐나다와 Google이 인용)</td></tr>
+<tr><td>11-06</td><td>Microsoft</td><td>캄보디아 기반 금전 목적 조직 Storm-3358이 10월부터 동남아 금융 기관에 ARTEX를 씀. honeypot, decoy, tarpit 같은 기만 수단을 권고하고, 자체 시험에서 실제 자산에 닿는 공격 트래픽이 줄었다고 밝힘(시험 조건은 공개하지 않음)</td></tr>
+<tr><td>11-13</td><td>FBI Flash</td><td>ARTEX의 기원, MITRE ATT&amp;CK 대응 표, 권고. 한국 금융 기관의 약 6만 7천 명 개인정보 유출 사례 포함</td></tr>
+<tr><td>11-21(수정일)</td><td>캐나다 Cyber Centre</td><td>도구별 인프라 비중. 오류 메시지 숨기기, 외부 연결 감시 권고</td></tr>
+<tr><td>11-24</td><td>영국 NCSC</td><td>9월부터 AI 공격이 크게 늘었다고 봄. 약점은 유출된 자격증명, IaC 설정 오류, 인증 누락 같은 익숙한 것. pre-commit 비밀값 검사, 기만 수단 권고</td></tr>
+<tr><td>11월(날짜 표기 없음)</td><td>Sophos</td><td>노출된 공격자 서버의 ARTEX 작전 기록 분석. 대상의 약 80%가 금융 서비스. 노출된 기록 안에서는 대량 유출 증거 없음</td></tr>
+<tr><td>12-05</td><td>FBI PSA</td><td>대중용 공지. 외부 내용을 읽는 AI 도구가 사람 승인 없이 결제나 설정 변경을 못 하게 하라고 권고</td></tr>
+</tbody>
+</table>
+</div>
+<p>공통 판단은 약점은 새것이 아니고, 공격은 빠르고 시끄럽고, IP 차단만으로는 안 된다는 것이다. Microsoft와 NCSC는 기만 수단을, FBI PSA는 AI agent 권한을 덧붙였다. 후자는 <a href="/ai/owasp/">OWASP와 Top 10 목록</a>의 Agentic 목록 ASI01, ASI03과 같은 문제다.</p>
+<h2 id="팀-점검-목록">팀 점검 목록</h2>
+<p>FastAPI, React, EKS, GitHub Actions를 쓰는 팀 기준이다. 항목 구성과 담당 배정은 경보가 아니라 해석이다.</p>
+<div class="table" tabindex="0" role="region" aria-label="팀 점검 목록 표">
+<table class="t-wide">
+<thead><tr><th scope="col">항목</th><th scope="col">확인 방법</th><th scope="col">담당</th></tr></thead>
+<tbody>
+<tr><td>인터넷 노출 목록</td><td>Ingress, LoadBalancer Service, 공개 bucket, DNS 레코드를 한 목록으로. 주인 없는 항목은 내림. 관리 화면이 외부에서 닿는지 확인</td><td>인프라 담당</td></tr>
+<tr><td>긴급 patch 절차</td><td>노출 자산의 KEV 등재 취약점을 몇 시간 안에 조치하거나 노출을 끊는 절차와 승인자가 있는지</td><td>팀 리드</td></tr>
+<tr><td>의존성과 이미지</td><td>이미지와 Python, npm 의존성 검사가 CI에서 고위험을 막는지</td><td>개발자</td></tr>
+<tr><td>인증</td><td>사내 도구와 cloud console에 passkey나 하드웨어 키. 비밀번호만 쓰는 legacy 로그인 제거</td><td>팀 리드</td></tr>
+<tr><td>workload 권한</td><td>Pod별 IRSA 또는 Pod Identity, GitHub Actions OIDC, 남은 장기 access key 목록</td><td>인프라 담당</td></tr>
+<tr><td>비밀값</td><td>git 이력, 이미지, Helm values, 프런트엔드 bundle 검사. 발견하면 교체까지</td><td>개발자</td></tr>
+<tr><td>API 권한과 오류</td><td>FastAPI endpoint마다 인증과 객체 단위 권한 테스트, rate limit, 운영에서 stack trace 꺼짐</td><td>개발자</td></tr>
+<tr><td>네트워크 분리</td><td>namespace 간 NetworkPolicy, egress 허용 목적지 목록</td><td>인프라 담당</td></tr>
+<tr><td>로그 보관</td><td>CloudTrail, EKS audit log가 별도 계정에 변경 방지 설정으로 보관되는지</td><td>인프라 담당</td></tr>
+<tr><td>탐지 경보</td><td>분 단위 요청 급증, 4xx 급증, 보안 서비스 꺼짐, 예상 밖 외부 연결에 경보가 있는지</td><td>인프라 담당</td></tr>
+<tr><td>AI agent 권한</td><td>팀이 쓰는 코딩 agent와 업무 agent가 가진 token과 권한 목록. 외부 내용을 읽는 agent의 쓰기 권한</td><td>팀 리드</td></tr>
+<tr><td>사고 playbook과 연습</td><td>네 상황의 절차, 분기 연습 기록</td><td>팀 리드</td></tr>
+<tr><td>격리 권한</td><td>계정 차단과 서비스 격리를 실행할 사람, 증거 보존 순서</td><td>팀 리드</td></tr>
+</tbody>
+</table>
+</div>
+<p>AI agent 권한 항목은 경보에 없고 FBI PSA와 OWASP Agentic 목록에서 가져왔다. patch 자동화는 <a href="/ai/gartner-2027/">Gartner 2027년 전략 기술 트렌드</a>의 Autonomous Exposure Remediation, workload와 agent의 권한 관리는 같은 글의 AI Agent Identity와 겹친다.</p>
+<h2 id="미확인-항목">미확인 항목</h2>
+<ul>
+<li>경보가 말한 사고의 건수, 피해 규모, 공격 주체. 경보에 없다.</li>
+<li>SI라는 표현의 출처. FBI 문서와 경보에 나오지만 ARTEX 자체의 명칭에서 왔는지 확인하지 못했다.</li>
+<li>BOD 26-04의 범주별 조치 기한. 표가 이미지라 사흘 기한 범주 외에는 읽지 못했다.</li>
+<li>Cairn의 Amazon 원문(본문이 열리지 않음), CyberStrikeAI의 인수와 중단(기사 403), HexStrike의 성격. 셋 다 검색 결과 요약으로만 봤다.</li>
+<li>Sophos 글과 캐나다 Cyber Centre 권고의 발행일. 페이지에 각각 날짜 표기가 없거나 수정일만 있다.</li>
+<li>FBI Flash와 Google 글이 인용한 다른 회사 글, CISA의 서비스 제공자 소통 지침은 열지 않았다.</li>
+</ul>
+<h2 id="확인-질문">확인 질문</h2>
+<ol>
+<li><div>CISA alert와 BOD는 성격이 어떻게 다르고, 민간 회사에게 이번 경보는 어떤 의미인가요?</div></li>
+<li><div>경보가 AOF로 바뀌지 않는다고 본 것과 바뀐다고 본 것은 각각 무엇인가요?</div></li>
+<li><div>이름이 나온 도구들이 malware가 아니라는 점은 방어 방식에 어떤 영향을 주나요?</div></li>
+<li><div>BOD 26-04의 위험 기준 가운데 AOF와 가장 직접 맞닿는 것은 무엇이고, 그 이유는 무엇인가요?</div></li>
+<li><div>로그를 별도 SIEM으로 옮기고 egress를 제한하는 것이 AOF 탐지에 도움이 되는 이유는 무엇인가요?</div></li>
+<li><div>격리 담당자를 미리 정하면서 증거 보존도 함께 준비해야 하는 이유는 무엇인가요?</div></li>
+</ol>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks" rel="noopener">CISA 경보 원문</a>: 본문 전체, 12-08 개정, 참고 자료, 면책 문구</li>
+<li><a href="https://content.govdelivery.com/accounts/USDHSCISA/bulletins/434989d" rel="noopener">CISA 메일 게시본</a>: 정의 문장, 개정 전 참고 자료 목록</li>
+<li><a href="https://www.ic3.gov/CSA/2026/261113.pdf" rel="noopener">FBI Flash, ARTEX 위협 개요</a>: PDF 본문 전체. 기원, 연결 모델, 관측 기법, 권고</li>
+<li><a href="https://www.ic3.gov/PSA/2026/PSA261205" rel="noopener">FBI PSA, 2026-12-05</a>: SI 표현, 권고</li>
+<li><a href="https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk" rel="noopener">CISA BOD 26-04</a>: 발행일, 적용 대상, 위험 기준 네 가지. 기한 표는 못 읽음</li>
+<li><a href="https://www.cisa.gov/resources-tools/resources/exposure-reduction" rel="noopener">CISA Internet Exposure Reduction Guidance</a>: 노출 확인 권고. 산업 제어 시스템 중심</li>
+<li><a href="https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks" rel="noopener">Google, ARTEX and Friends, 2026-10-31</a>: 도구별 성격, 관측 속도, 방어 권고</li>
+<li><a href="https://www.microsoft.com/en-us/security/blog/2026/11/06/artex-abuse-expands-as-cybercriminals-target-financial-sector/" rel="noopener">Microsoft, ARTEX abuse expands</a>: Storm-3358 활동, 탐지 신호, 기만 수단</li>
+<li><a href="https://www.ncsc.gov.uk/blogs/familiar-weaknesses-exploited-faster-defending-against-agentic-cyber-attacks" rel="noopener">영국 NCSC 경보</a>: 같은 시기 영국 판단과 권고</li>
+<li><a href="https://www.cyber.gc.ca/en/news-events/cyber-threat-actors-increasingly-use-automated-ai-enabled-tools-cyber-attacks" rel="noopener">캐나다 Cyber Centre 권고</a>: 도구별 인프라 비중, 권고</li>
+<li><a href="https://www.sophos.com/en-us/blog/backstage-at-an-artex-financial-campaign" rel="noopener">Sophos의 ARTEX 작전 분석</a>: 노출된 작전 기록</li>
+<li><a href="https://bleepingcomputer.com/news/security/hackers-use-autonomous-ai-tool-cairn-to-find-zero-day-take-over-server" rel="noopener">BleepingComputer의 Cairn 기사</a>: Amazon 건. 검색 결과 요약으로만 확인</li>
+<li><a href="https://thehackernews.com/2026/11/threatbook-kills-open-source-version-of.html" rel="noopener">The Hacker News, CyberStrikeAI 중단</a>: 열리지 않음(403). 검색 결과 요약으로만 확인</li>
+</ul>
+<h2 id="이-글에-대해">이 글에 대해</h2>
+<ul>
+<li>다루는 질문: CISA 경보의 성격과 주장, 도구, 권고의 뜻, 팀 점검</li>
+<li>근거: CISA 경보 두 게시본, FBI Flash와 PSA, BOD 26-04, Google, Microsoft, NCSC, 캐나다 Cyber Centre, Sophos 글. 2026-12-16에 열어 읽음</li>
+<li>한계: 스택별 실무 예, 점검표의 항목과 담당, 속도에 따른 기준 변화는 해석이고 해당 자리에 표시. 공격 절차와 도구 사용법은 넣지 않음</li>
+<li>미확인: Amazon, ThreatBook, HexStrike 관련 내용은 검색 결과 요약 수준. 목록은 &quot;미확인 항목&quot; 절</li>
+<li>그림: 침입 단계를 다섯으로 줄여 권고 조치를 대응시킨 것. 대응 관계는 해석이고 실제 침입은 단계가 겹치고 되돌아감</li>
+</ul>
+      </div>
+    </div>
+  </article>
+
+  <section class="more grid" aria-labelledby="h-more">
+    <h2 id="h-more">AI의 다른 글</h2>
+    <ol>
+      <li><a href="/ai/owasp/"><time class="num" datetime="2026-12-16">2026.12.16</time><span class="t">OWASP와 Top 10 목록</span><span class="k">질문 정리</span></a></li>
+      <li><a href="/ai/ai-attacks/"><time class="num" datetime="2026-12-15">2026.12.15</time><span class="t">AI를 이용한 사이버 공격</span><span class="k">질문 정리</span></a></li>
+      <li><a href="/ai/world-models/"><time class="num" datetime="2026-12-15">2026.12.15</time><span class="t">월드모델(world model)</span><span class="k">질문 정리</span></a></li>
+      <li><a href="/ai/unlearning/"><time class="num" datetime="2026-12-15">2026.12.15</time><span class="t">머신 언러닝(machine unlearning)</span><span class="k">질문 정리</span></a></li>
+      <li><a href="/ai/gartner-2027/"><time class="num" datetime="2026-12-15">2026.12.15</time><span class="t">Gartner 2027년 전략 기술 트렌드</span><span class="k">발표 해설</span></a></li>
+      <li><a href="/ai/vit/"><time class="num" datetime="2026-12-14">2026.12.14</time><span class="t">Vision Transformer (ViT)</span><span class="k">논문 해설</span></a></li>
+      <li><a href="/ai/npu-gpu/"><time class="num" datetime="2026-12-14">2026.12.14</time><span class="t">NPU와 GPU</span><span class="k">질문 정리</span></a></li>
+      <li><a href="/ai/transformer/"><time class="num" datetime="2026-12-06">2026.12.06</time><span class="t">트랜스포머 동작 원리</span><span class="k">영상 해설</span></a></li>
+      <li><a href="/ai/ml-algorithms/"><time class="num" datetime="2026-12-01">2026.12.01</time><span class="t">머신러닝 알고리즘 5가지</span><span class="k">영상 해설</span></a></li>
+    </ol>
+  </section>
+
+  <footer class="colophon grid">
+    <span class="l"><a href="/">zoona.com</a>, <span class="num">2026</span></span>
+    <span class="r">발표 자료는 <a href="https://decks.zoona.com/">decks.zoona.com<span class="arr" aria-hidden="true">&#8599;</span></a></span>
+  </footer>
+</div>
+<script async src="https://vosne-romanee.tail2a32bf.ts.net:8766/embed.js?doc=cisa-aof-advisory"></script>
+</body>
+</html>
