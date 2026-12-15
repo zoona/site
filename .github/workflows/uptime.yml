@@ -1,0 +1,52 @@
+# zoona.com 가동 확인. 15분마다 주요 주소를 열어 보고, 하나라도 기대와 다르면 실패한다.
+# 실패하면 GitHub가 저장소 주인에게 메일을 보낸다(Actions 알림 설정의 실패 알림).
+# 이 파일은 공개 저장소에만 있다. build_site.py는 public/과 src/만 다시 만들므로 지워지지 않는다.
+# 예약 실행은 저장소에 60일 동안 커밋이 없으면 GitHub가 멈춘다. 그때는 Actions 화면에서 다시 켠다.
+name: uptime
+
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: uptime
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: 주요 주소 확인
+        shell: bash
+        run: |
+          set -u
+          fail=0
+          # 주소, 기대 상태 코드, 기대 Content-Type 앞부분, 본문에 있어야 할 글자(없으면 -)
+          checks=(
+            "/|200|text/html|<title>"
+            "/ai/|200|text/html|<title>"
+            "/ai/vit/|200|text/html|og:image"
+            "/og/home.png|200|image/png|-"
+            "/api/e|405|-|-"
+          )
+          for c in "${checks[@]}"; do
+            IFS='|' read -r path want_code want_type want_text <<< "$c"
+            url="https://zoona.com$path"
+            out=$(curl -sS --retry 2 --retry-delay 5 --max-time 20 -o body -w '%{http_code}|%{content_type}' "$url") || out="000|curl 실패"
+            code=${out%%|*}; type=${out#*|}
+            ok=1
+            [ "$code" = "$want_code" ] || ok=0
+            [ "$want_type" = "-" ] || [[ "$type" == "$want_type"* ]] || ok=0
+            [ "$want_text" = "-" ] || grep -q -- "$want_text" body || ok=0
+            if [ $ok = 1 ]; then
+              echo "정상 $path $code $type"
+            else
+              echo "::error::$path 기대 $want_code $want_type, 받은 값 $code $type"
+              fail=1
+            fi
+          done
+          exit $fail
