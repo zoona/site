@@ -23,7 +23,7 @@
     L.vw = vw; L.vh = vh; L.mob = mob;
     L.dpr = Math.min(devicePixelRatio || 1, mob ? 1.6 : 2);
     var m = Math.max(20, Math.min(46, vw * 0.032));
-    L.hero = [m, mob ? 62 : 80, vw - m * 2, Math.round(mob ? Math.min(vh * 0.44, vw * 1.05) : Math.min(vh * 0.56, (vw - m * 2) * 0.44))];
+    L.hero = [m, mob ? 62 : 80, vw - m * 2, Math.round(mob ? Math.min(vh * 0.32, vw * 0.78) : Math.min(vh * 0.40, (vw - m * 2) * 0.32))];
     L.rad = mob ? 8 : 12;
     L.title = mob ? Math.min(96, vw * 0.26) : Math.max(96, Math.min(200, vw * 0.13));
     c.width = Math.round(vw * L.dpr); c.height = Math.round(vh * L.dpr);

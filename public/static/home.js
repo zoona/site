@@ -401,7 +401,7 @@
     var vw = L.vw, vh = L.vh;
     if (!ROOMS[i].href) return [0, 0, vw, vh, 0];
     var mob = vw < 760, m = Math.max(20, Math.min(46, vw * 0.032)), w = vw - m * 2;
-    var h = Math.round(mob ? Math.min(vh * 0.44, vw * 1.05) : Math.min(vh * 0.56, w * 0.44));
+    var h = Math.round(mob ? Math.min(vh * 0.32, vw * 0.78) : Math.min(vh * 0.40, w * 0.32));
     return [m, mob ? 62 : 80, w, h, mob ? 8 : 12];
   }
   function lerpRect(r, T, e) { return [r[0] + (T[0] - r[0]) * e, r[1] + (T[1] - r[1]) * e, r[2] + (T[2] - r[2]) * e, r[3] + (T[3] - r[3]) * e]; }

@@ -164,7 +164,7 @@
     for (j = 0; j < n; j++) {
       if (j === q) continue;
       var w = st.cur[j], x1 = L.xs[j];
-      var span = Math.abs(x1 - xq), hgt = Math.min(f.h * 0.5, span * 0.55 + f.h * 0.04);
+      var span = Math.abs(x1 - xq), hgt = Math.min(f.h * 0.36, span * 0.55 + f.h * 0.04); // 꼭대기 숫자가 위쪽 설명 글자에 닿지 않는 높이
       var top = j === maxj;
       ctx.strokeStyle = top ? rgba(pal.A, (0.35 + 0.65 * smooth(w * 2)) * alpha) : rgba(pal.I, (0.12 + 0.88 * w) * alpha);
       ctx.lineWidth = u * (0.8 + w * 16);
