@@ -276,12 +276,14 @@
     S.enter = { i: i, t: performance.now(), dur: MODE === "gl" ? 950 : 800, dir: 1 };
     kick();
   }
+  var lastEntered = -1, stuckTimer = 0;
   function arrive(i) {
     if (ROOMS[i].href) {
+      lastEntered = i;
       try { sessionStorage.setItem("d-enter", JSON.stringify({ t: (performance.now() - t0) / 1000, at: Date.now() })); } catch (e) {}
       location.href = ROOMS[i].href + KEEP;
       // 이동이 취소되거나(뒤로 가기를 빨리 누름 등) 이 페이지가 그대로 남으면 들어가기 상태를 풀어 다시 조작되게 한다.
-      setTimeout(resetEnter, 4000); return;
+      stuckTimer = setTimeout(resetEnter, 4000); return;
     }
     S.inRoom = i;
     document.getElementById("soonT").textContent = ROOMS[i].en;
@@ -398,7 +400,7 @@
 
     if (E && E.done) {
       if (S.enter.dir > 0) { var ei = S.enter.i; S.enter = null; arrive(ei); if (ROOMS[ei].href) { running = false; return; } }
-      else { S.enter = null; document.body.classList.remove("entering"); document.getElementById("enter").focus({ preventScroll: true }); }
+      else { S.enter = null; sizeCanvases(); document.documentElement.classList.remove("leaving"); document.body.classList.remove("entering"); document.getElementById("enter").focus({ preventScroll: true }); }
     }
     var moving = Math.abs(S.target - S.cur) > 0.0005 || Math.abs(S.vel) > 0.002 || S.enter;
     if (MODE === "gl" || moving) requestAnimationFrame(frame); else running = false;
@@ -444,12 +446,34 @@
   addEventListener("resize", resize);
   var ready = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
   layout(); sizeCanvases(); sizeGL(); placeCaption();
-  Promise.race([ready, new Promise(function (r) { setTimeout(r, 1500); })]).then(function () {
-    if (MODE === "dom") staticPaint();
-    kick();
-  });
+
+  // 전시실에서 돌아왔을 때: 판이 전시실 페이지의 그림 자리에서 제자리로 줄어든다(들어가기의 반대).
+  // room.js가 떠나기 직전 그림 시각과 전시실을 d-leave에 남긴다. 시각을 이어 받아 같은 장면에서 시작한다.
+  function playLeave(i) {
+    S.cur = S.target = i; S.inRoom = -1;
+    document.body.classList.add("entering");
+    S.enter = { i: i, t: performance.now(), dur: MODE === "gl" ? 950 : 800, dir: -1 };
+    running = false; kick();
+  }
+  var leave0 = null;
+  try { leave0 = JSON.parse(sessionStorage.getItem("d-leave") || "null"); sessionStorage.removeItem("d-leave"); } catch (e) {}
+  if (leave0 && !reduced && Date.now() - leave0.at < 8000 && leave0.key === KEYS[start] && ROOMS[start].href) {
+    t0 = performance.now() - leave0.t * 1000; lastT = performance.now();
+    playLeave(start); // 글꼴을 기다리지 않는다. 기다리면 그동안 빈 화면이 보인다.
+  } else {
+    document.documentElement.classList.remove("leaving");
+    Promise.race([ready, new Promise(function (r) { setTimeout(r, 1500); })]).then(function () {
+      if (MODE === "dom") staticPaint();
+      kick();
+    });
+  }
   // 다른 탭에서 돌아왔을 때 들어가기 상태 정리
   // 뒤로 가기로 이 페이지가 캐시에서 그대로 살아났을 때 들어가기 상태를 풀고 그리기를 다시 시작한다.
   function resetEnter() { S.enter = null; S.inRoom = -1; document.body.classList.remove("entering"); sizeCanvases(); running = false; kick(); }
-  addEventListener("pageshow", function (e) { if (e.persisted) resetEnter(); });
+  addEventListener("pageshow", function (e) {
+    if (!e.persisted) return;
+    clearTimeout(stuckTimer); // 캐시에 얼어 있던 4초 타이머가 되살아난 뒤 새 들어가기를 끊지 않게
+    // 뒤로 가기로 되살아났으면 판이 아직 전시실 그림 자리 크기로 멈춰 있다. 거기서 제자리로 줄어든다.
+    if (lastEntered >= 0 && !reduced) { var i = lastEntered; lastEntered = -1; playLeave(i); } else resetEnter();
+  });
 })();

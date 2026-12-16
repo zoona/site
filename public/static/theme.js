@@ -14,6 +14,12 @@
     if (e && Date.now() - e.at < 8000) { d.classList.add("arriving"); window.__enter = e; }
   }
 
+  // 전시실에서 첫 화면으로 돌아올 때: home.js가 판을 줄이는 동안 제목과 메뉴를 숨긴다. 여기서 먼저 붙여야
+  // 첫 그림에 제목이 보였다가 사라지지 않는다. 기록은 home.js가 읽고 지운다.
+  if (location.pathname === "/") {
+    try { var lv = JSON.parse(sessionStorage.getItem("d-leave") || "null"); if (lv && Date.now() - lv.at < 8000) d.classList.add("leaving"); } catch (x) {}
+  }
+
   // 입력칸 밖에서 / 를 누르면 검색 페이지로 간다. 검색 페이지 안에서는 search.js가 입력칸으로 옮긴다.
   // 첫 화면의 키보드 조작(home.js: 화살표, Home, End, PageUp/Down, Enter, Esc)과 겹치지 않는다.
   if (location.pathname !== "/search/") {

@@ -55,7 +55,14 @@
     if (ptr.on) { ptr.x = (x - h[0]) / h[2]; ptr.y = (y - h[1]) / h[3]; }
     if (reduced && ptr.on) still();
   });
-  addEventListener("keydown", function (e) { if (e.key === "Escape") location.href = "/" + (window.__keepQuery || "") + "#" + KEY; });
+  // 첫 화면으로 돌아갈 때 그림 시각을 남겨 첫 화면이 같은 장면에서 판을 제자리로 줄이게 한다(home.js playLeave).
+  // 그림이 화면 맨 위에 있을 때만 남긴다. 스크롤해서 그림이 위로 밀려났으면 자리가 맞지 않으므로 그냥 바뀐다.
+  function markLeave() {
+    if (scrollY > 8) return;
+    try { sessionStorage.setItem("d-leave", JSON.stringify({ t: tOff + Math.max(0, (performance.now() - t0) / 1000), key: KEY, at: Date.now() })); } catch (e) {}
+  }
+  document.querySelectorAll('.top a[href^="/#"]').forEach(function (a) { a.addEventListener("click", markLeave); });
+  addEventListener("keydown", function (e) { if (e.key === "Escape") { markLeave(); location.href = "/" + (window.__keepQuery || "") + "#" + KEY; } });
 
   layout();
   addEventListener("resize", function () { layout(); if (reduced) still(); });

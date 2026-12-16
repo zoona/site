@@ -78,6 +78,7 @@ body {
 .count .bar i { position: absolute; left: 0; top: 0; height: 100%; background: var(--ink); opacity: 1; }
 
 body.entering .top, body.entering .cap, body.entering .hint, body.entering .count { opacity: 0; pointer-events: none; }
+html.leaving .top, html.leaving .cap, html.leaving .hint, html.leaving .count, html.leaving .card { opacity: 0 !important; transition: none !important; }
 body.entering .card { opacity: 0 !important; transition: opacity .35s ease; }
 
 /* 준비 중 */
@@ -125,8 +126,7 @@ body.entering .card { opacity: 0 !important; transition: opacity .35s ease; }
   .count { bottom: 18px; }
 }
 
-/* 첫 화면과 전시실 사이를 오갈 때 페이지 바뀜을 깜빡임 없이 겹쳐 잇는다(두 페이지가 모두 켜야 동작). */
-@media (prefers-reduced-motion: no-preference) {
-  @view-transition { navigation: auto; }
-  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .3s; }
-}
+/* 첫 화면과 전시실 사이를 오갈 때 새 페이지가 준비될 때까지 이전 화면을 붙잡아 두고 한 번에 바꾼다(두 페이지가 모두 켜야 동작).
+   두 화면의 마지막 장면과 첫 장면을 같게 맞춰 두었으므로 겹쳐 녹이지 않는다. 녹이면 겹치는 동안 흐려져 깜빡여 보인다. */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; }
