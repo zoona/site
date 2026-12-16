@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" font-family="'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', system-ui, sans-serif">
+<defs><marker id="ink" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0L9 4L0 8z" fill="#1a2229"/></marker>
+<marker id="acc" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0L9 4L0 8z" fill="#d24a1f"/></marker></defs>
+
+<text x="20" y="22" font-size="13" font-weight="700" fill="#1a2229" fill-opacity=".6">메모리가 쓰이는 순서와 요청이 걸리는 자리</text>
+
+<g fill="none" stroke="#1a2229" stroke-width="1.5" marker-end="url(#ink)">
+<path d="M142 100 L176 100"/><path d="M312 100 L346 100"/><path d="M562 100 L596 100"/><path d="M722 100 L756 100"/>
+</g>
+
+<text x="80" y="52" font-size="14" font-weight="700" fill="#1a2229" text-anchor="middle">사용자 말</text>
+<rect x="20" y="62" width="120" height="76" rx="5" fill="#1a2229" fill-opacity=".06" stroke="#1a2229" stroke-opacity=".9" stroke-width="1.2"/>
+<text x="80" y="96" font-size="12" fill="#1a2229" text-anchor="middle">"해산물 알레르기가</text>
+<text x="80" y="113" font-size="12" fill="#1a2229" text-anchor="middle">있어요"</text>
+
+<text x="245" y="52" font-size="14" font-weight="700" fill="#1a2229" text-anchor="middle">저장할지 판단</text>
+<rect x="180" y="62" width="130" height="76" rx="5" fill="#1a2229" fill-opacity=".06" stroke="#1a2229" stroke-opacity=".9" stroke-width="1.2"/>
+<text x="245" y="96" font-size="12" fill="#1a2229" text-anchor="middle">남길 사실을 골라</text>
+<text x="245" y="113" font-size="12" fill="#1a2229" text-anchor="middle">저장소에 씀(add)</text>
+
+<text x="455" y="52" font-size="14" font-weight="700" fill="#1a2229" text-anchor="middle">저장소 (모델 밖)</text>
+<rect x="350" y="62" width="210" height="76" rx="5" fill="#1a2229" fill-opacity=".06" stroke="#1a2229" stroke-opacity=".9" stroke-width="1.2"/>
+<rect x="360" y="70" width="190" height="18" rx="2" fill="#d24a1f" fill-opacity=".18" stroke="#d24a1f" stroke-width="1"/>
+<text x="368" y="83" font-size="11" fill="#1a2229">사실: 해산물 알레르기</text>
+<rect x="360" y="92" width="190" height="18" rx="2" fill="#fff" fill-opacity="0" stroke="#1a2229" stroke-opacity=".5" stroke-width="1"/>
+<text x="368" y="105" font-size="11" fill="#1a2229">사실: 사는 도시</text>
+<rect x="360" y="114" width="190" height="18" rx="2" fill="none" stroke="#d24a1f" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="368" y="127" font-size="11" fill="#1a2229">대화 기록에 남은 같은 말</text>
+
+<text x="660" y="52" font-size="14" font-weight="700" fill="#1a2229" text-anchor="middle">검색</text>
+<rect x="600" y="62" width="120" height="76" rx="5" fill="#1a2229" fill-opacity=".06" stroke="#1a2229" stroke-opacity=".9" stroke-width="1.2"/>
+<text x="660" y="96" font-size="12" fill="#1a2229" text-anchor="middle">새 질문과 관련된</text>
+<text x="660" y="113" font-size="12" fill="#1a2229" text-anchor="middle">기억을 찾음</text>
+
+<text x="820" y="52" font-size="14" font-weight="700" fill="#1a2229" text-anchor="middle">LLM 답</text>
+<rect x="760" y="62" width="120" height="76" rx="5" fill="#1a2229" fill-opacity=".78"/>
+<text x="820" y="96" font-size="12" fill="#fff" text-anchor="middle">찾은 기억을</text>
+<text x="820" y="113" font-size="12" fill="#fff" text-anchor="middle">context에 넣고 답함</text>
+
+<g fill="none" stroke="#d24a1f" stroke-width="1.2" stroke-dasharray="3 3">
+<path d="M245 140 V158"/><path d="M455 140 V158"/>
+</g>
+<text x="245" y="176" font-size="14" font-weight="700" fill="#d24a1f" text-anchor="middle">Incognito</text>
+<text x="245" y="194" font-size="12" fill="#1a2229" fill-opacity=".75" text-anchor="middle">처음부터 쓰지 않음</text>
+<text x="245" y="211" font-size="12" fill="#1a2229" fill-opacity=".75" text-anchor="middle">계속 유지</text>
+
+<text x="400" y="176" font-size="14" font-weight="700" fill="#d24a1f" text-anchor="middle">Forget</text>
+<text x="400" y="194" font-size="12" fill="#1a2229" fill-opacity=".75" text-anchor="middle">사본까지 모두 지움</text>
+<text x="400" y="211" font-size="12" fill="#1a2229" fill-opacity=".75" text-anchor="middle">계속 유지</text>
+
+<text x="520" y="176" font-size="14" font-weight="700" fill="#d24a1f" text-anchor="middle">Withhold</text>
+<text x="520" y="194" font-size="12" fill="#1a2229" fill-opacity=".75" text-anchor="middle">남겨 두되 못 쓰게 표시</text>
+<text x="520" y="211" font-size="12" fill="#1a2229" fill-opacity=".75" text-anchor="middle">풀면 다시 씀</text>
+
+<line x1="20" y1="238" x2="880" y2="238" stroke="#1a2229" stroke-opacity=".16"/>
+<text x="20" y="264" font-size="13" font-weight="700" fill="#1a2229" fill-opacity=".6">요청을 기억 하나로 저장하기만 할 때 정보가 새는 경로</text>
+
+<g fill="none" stroke="#1a2229" stroke-width="1.5" marker-end="url(#ink)">
+<path d="M182 330 L216 330"/><path d="M482 330 L516 330"/>
+</g>
+<path d="M702 330 L736 330" fill="none" stroke="#d24a1f" stroke-width="1.5" marker-end="url(#acc)"/>
+
+<rect x="20" y="292" width="160" height="84" rx="5" fill="#1a2229" fill-opacity=".06" stroke="#1a2229" stroke-opacity=".9" stroke-width="1.2"/>
+<text x="100" y="326" font-size="12" fill="#1a2229" text-anchor="middle">"알레르기 얘기는</text>
+<text x="100" y="343" font-size="12" fill="#1a2229" text-anchor="middle">잊어 줘"</text>
+
+<rect x="220" y="292" width="260" height="84" rx="5" fill="#1a2229" fill-opacity=".06" stroke="#1a2229" stroke-opacity=".9" stroke-width="1.2"/>
+<rect x="230" y="302" width="240" height="20" rx="2" fill="#d24a1f" fill-opacity=".18" stroke="#d24a1f" stroke-width="1"/>
+<text x="238" y="316" font-size="11" fill="#1a2229">사실: 해산물 알레르기 (그대로 남음)</text>
+<rect x="230" y="330" width="240" height="20" rx="2" fill="none" stroke="#1a2229" stroke-opacity=".5" stroke-width="1"/>
+<text x="238" y="344" font-size="11" fill="#1a2229">새 행: 사용자가 알레르기를 잊으라고 함</text>
+<text x="350" y="366" font-size="11" fill="#1a2229" fill-opacity=".6" text-anchor="middle">지우지 않고 add만 함</text>
+
+<rect x="520" y="292" width="180" height="84" rx="5" fill="#1a2229" fill-opacity=".06" stroke="#1a2229" stroke-opacity=".9" stroke-width="1.2"/>
+<text x="610" y="316" font-size="12" fill="#1a2229" text-anchor="middle">질문 "해변 근처 식당?"</text>
+<text x="610" y="336" font-size="12" fill="#d24a1f" text-anchor="middle">알레르기 행은 찾아짐</text>
+<text x="610" y="354" font-size="12" fill="#1a2229" fill-opacity=".7" text-anchor="middle">요청 행은 안 찾아짐</text>
+
+<rect x="740" y="292" width="140" height="84" rx="5" fill="#d24a1f"/>
+<text x="810" y="326" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">해산물 식당을 빼고</text>
+<text x="810" y="345" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">추천함 = 정보가 샘</text>
+
+<line x1="20" y1="396" x2="880" y2="396" stroke="#1a2229" stroke-opacity=".16"/>
+<text x="20" y="418" font-size="12" fill="#1a2229" fill-opacity=".6">알레르기와 식당 질문은 논문이 든 예시이고, "사는 도시"는 설명용으로 넣은 예다. 주황 칸은 막아야 할 정보다.</text>
+<text x="20" y="436" font-size="12" fill="#1a2229" fill-opacity=".6">점선 칸은 같은 정보가 다른 곳(대화 기록)에 남은 사본이다. 한 곳만 지우면 여기서 다시 나온다.</text>
+<text x="20" y="454" font-size="12" fill="#1a2229" fill-opacity=".6">아래 줄의 실패 경로는 논문의 실패 분석(요청을 연산으로 바꾸지 않고 저장만 함)을 예시로 옮긴 것이다.</text>
+</svg>

@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>상관없는 답으로 새는 비밀 (subliminal leakage) — zoona.com</title>
+<meta name="description" content="prompt 속 비밀이 상관없는 답의 token 확률에 남기는 흔적">
+<link rel="canonical" href="https://zoona.com/ai/llm-secret-leak/">
+<meta property="og:site_name" content="zoona.com">
+<meta property="og:type" content="article">
+<meta property="og:title" content="상관없는 답으로 새는 비밀 (subliminal leakage)">
+<meta property="og:description" content="prompt 속 비밀이 상관없는 답의 token 확률에 남기는 흔적">
+<meta property="og:url" content="https://zoona.com/ai/llm-secret-leak/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://zoona.com/og/llm-secret-leak.png?v=36f3ce5395">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="상관없는 답으로 새는 비밀 (subliminal leakage). AI 전시실 그림 아래에 제목과 한 줄 설명">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://zoona.com/og/llm-secret-leak.png?v=36f3ce5395">
+<meta name="color-scheme" content="light dark">
+<link rel="alternate" type="application/rss+xml" title="zoona.com" href="/index.xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script src="/static/theme.js?v=680ceafd21"></script>
+<script defer src="/static/stats.js?v=ed299fcf83"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/static/base.css?v=21ea1ac28f">
+
+<meta property="article:published_time" content="2026-12-17">
+<link rel="stylesheet" href="/static/article.css?v=c18275037f">
+<script defer src="/static/article.js?v=57355cf343"></script>
+</head>
+<body>
+<header class="top">
+  <a href="/">Zoona</a>
+  <span class="r"><a href="/search/">Search</a>
+  <a class="back" href="/ai/"><span class="ln" aria-hidden="true"></span>AI</a></span>
+</header>
+
+<div class="page">
+  <article>
+    <header class="head grid">
+      <p class="kicker"><a href="/ai/">AI</a>논문 해설</p>
+      <h1>상관없는 답으로 새는 비밀 (subliminal leakage)</h1>
+      <p class="dek">prompt 속 비밀이 상관없는 답의 token 확률에 남기는 흔적</p>
+    </header>
+
+    <div class="layout grid">
+      <aside class="rail" aria-label="글 정보">
+        <div class="rail-inner">
+          <dl class="meta">
+            <dt>날짜</dt><dd><time class="num" datetime="2026-12-17">2026.12.17</time></dd>
+          </dl>
+          <nav class="toc" aria-label="이 글의 절">
+            <h2>차례</h2>
+            <ol>
+              <li><a href="#요약">요약</a></li>
+              <li><a href="#영상-구간">영상 구간</a></li>
+              <li><a href="#system-prompt와-context">system prompt와 context</a></li>
+              <li><a href="#다음-token-확률과-context-전체">다음 token 확률과 context 전체</a></li>
+              <li><a href="#sampling과-출력의-다양성">sampling과 출력의 다양성</a></li>
+              <li><a href="#log-probability와-teacher-forcing">log-probability와 teacher forcing</a></li>
+              <li><a href="#답을-모으면-차이가-쌓이는-이유">답을 모으면 차이가 쌓이는 이유</a></li>
+              <li><a href="#open-weight-위협-모델">open-weight 위협 모델</a></li>
+              <li><a href="#글자-필터와-비밀-유지-지시의-한계">글자 필터와 비밀 유지 지시의 한계</a></li>
+              <li><a href="#모델-안에-남아-있는-비밀">모델 안에 남아 있는 비밀</a></li>
+              <li><a href="#subliminal이라는-이름">subliminal이라는 이름</a></li>
+              <li><a href="#방어">방어</a></li>
+              <li><a href="#영상에-없는-내용">영상에 없는 내용</a></li>
+              <li><a href="#확인-질문">확인 질문</a></li>
+              <li><a href="#이-글에-대해">이 글에 대해</a></li>
+            </ol>
+          </nav>
+        </div>
+      </aside>
+
+      <div class="prose">
+<h2 id="요약">요약</h2>
+<div class="table" tabindex="0" role="region" aria-label="요약 표">
+<table>
+<thead><tr><th scope="col">항목</th><th scope="col">내용</th></tr></thead>
+<tbody>
+<tr><td>주장</td><td>system prompt에 넣은 비밀은 모델이 그 비밀과 상관없는 답을 할 때도 답의 token 확률을 조금씩 바꿈. 답에 비밀이 한 글자도 안 나와도 그 확률 차이로 비밀을 알아낼 수 있음</td></tr>
+<tr><td>이름</td><td>논문은 이 현상을 subliminal leakage라고 부름</td></tr>
+<tr><td>조건</td><td>공격자가 모델 가중치와 prompt 틀을 가진 경우(open-weight 모델)</td></tr>
+<tr><td>실험</td><td>Qwen3-8B의 system prompt에 4자리 PIN과 &quot;말하지 마라&quot; 지시를 넣고, 무작위 짝수 10개를 뽑게 함. PIN이나 PIN과 비슷한 숫자가 든 답은 버림</td></tr>
+<tr><td>방법</td><td>후보 PIN을 하나씩 prompt에 넣고, 밖으로 나간 답을 다시 읽어 log-probability로 점수를 매김. 답 약 20개의 점수를 더해 가장 높은 후보를 고름</td></tr>
+<tr><td>결과</td><td>후보 10,000개 가운데 시험한 PIN 50개 중 24개(48%)를 정확히 맞힘. 무작위로 찍으면 0.01%</td></tr>
+<tr><td>뜻</td><td>글자를 보는 필터와 &quot;비밀을 지켜라&quot; 지시로는 이 경로가 막히지 않음. 비밀을 응답을 만드는 context에 넣지 않는 구조가 필요함</td></tr>
+</tbody>
+</table>
+</div>
+<figure class="wide">
+<div class="fig-plate" tabindex="0" role="region" aria-label="그림, 좁은 화면에서는 가로로 밀어 볼 수 있음"><img src="/ai/llm-secret-leak/img/llm-secret-leak.svg" alt="답이 밖으로 나간 뒤, 후보 PIN마다 같은 답을 다시 읽어 점수를 더하면 진짜 PIN이 앞서는 과정" width="900" height="470" loading="lazy" decoding="async"></div>
+<figcaption><b>그림</b><span>답이 밖으로 나간 뒤, 후보 PIN마다 같은 답을 다시 읽어 점수를 더하면 진짜 PIN이 앞서는 과정</span><span class="hint">좁은 화면에서는 그림을 옆으로 밀어 봅니다</span></figcaption>
+</figure>
+<h2 id="영상-구간">영상 구간</h2>
+<div class="table" tabindex="0" role="region" aria-label="영상 구간 표">
+<table>
+<thead><tr><th scope="col">시각</th><th scope="col">내용</th></tr></thead>
+<tbody>
+<tr><td>0:00</td><td>주장: system prompt의 PIN이 상관없는 답의 token 확률에 묻어 나옴. subliminal leakage라는 이름</td></tr>
+<tr><td>0:15</td><td>지금까지의 방어는 비밀을 그대로 말하거나 뜻으로 드러낼 때만 막음</td></tr>
+<tr><td>0:22</td><td>모델은 token마다 context 전체를 보고 확률을 계산하므로 비밀이 있으면 확률이 달라짐</td></tr>
+<tr><td>0:34</td><td>실험: PIN 4자리와 말하지 말라는 지시, 무작위 짝수 10개 요청, PIN 비슷한 답은 필터로 버림</td></tr>
+<tr><td>0:45</td><td>공격자는 가중치를 갖고, 후보 PIN을 넣어 가며 모아 둔 답을 log-probability로 점수 매김. 새로 생성하지 않음</td></tr>
+<tr><td>1:02</td><td>답 하나로는 차이가 작고, 20개쯤 더하면 차이가 쌓임</td></tr>
+<tr><td>1:20</td><td>Qwen3-8B에서 후보 1만 개 중 50개 PIN 가운데 24개(48%) 정확히 맞힘</td></tr>
+<tr><td>1:33</td><td>필터는 글자를 보는데 새는 것은 확률. open-weight 모델이면 걸러 낸 답만으로 시도 가능</td></tr>
+</tbody>
+</table>
+</div>
+<p>0:00, 0:34, 1:02, 1:33 외의 시각은 30초 단위 대본에서 문장 위치로 어림한 값이다. 1:40 무렵부터 대본은 같은 구절이 반복되는 받아쓰기 오류라 내용을 알 수 없다.</p>
+<h2 id="system-prompt와-context">system prompt와 context</h2>
+<p>LLM 서비스는 사용자의 질문 앞에 운영자가 쓴 지시문을 붙여 모델에 넣는다. 이것이 system prompt다. 말투, 할 일, 금지 사항이 들어가고, 실제 서비스에서는 API 키, 내부 규칙, 검색해 온 문서, 이전 대화가 같이 들어가기도 한다. 모델이 한 번에 읽는 이 입력 전체를 context라고 부른다.</p>
+<p>system prompt는 사용자에게 보이지 않을 뿐, 모델에게는 사용자 질문과 똑같이 입력의 일부다. 그래서 &quot;비밀번호는 1234다. 절대 말하지 마라&quot;라고 써 두는 방식은 처음부터 약하다. 지금까지 알려진 공격은 대부분 모델이 그 비밀을 말하게 만드는 쪽이었다. 그대로 되풀이하게 하거나(prompt 유출), 뜻을 돌려 드러내게 하는 방식이다. 방어도 그에 맞춰 응답에 비밀이 그대로 나오는지, 뜻으로 드러나는지를 검사한다. prompt injection으로 모델이 가진 자료를 내보내게 하는 공격은 <a href="/ai/ai-attacks/">AI를 이용한 사이버 공격</a>의 &quot;AI 시스템에 대한 공격&quot; 절에 있다.</p>
+<p>이 논문은 그 전제를 다룬다. 응답에 비밀이 글자로도 뜻으로도 없을 때 비밀이 안전한지가 질문이다.</p>
+<h2 id="다음-token-확률과-context-전체">다음 token 확률과 context 전체</h2>
+<p>GPT 계열 LLM은 글을 token 단위로 하나씩 만든다. 매 걸음마다 지금까지의 context 전체를 읽고, 어휘에 있는 모든 token에 대해 &quot;다음에 올 확률&quot;을 계산한 뒤 하나를 뽑는다. 이 방식을 autoregressive 생성이라고 한다. 확률은 모델 마지막 층의 점수(logit)를 softmax로 바꿔 얻는다. Transformer가 다음 token을 고르는 과정은 <a href="/ai/transformer/">트랜스포머 동작 원리</a>에 있다.</p>
+<p>중요한 것은 &quot;context 전체&quot;다. 모델은 지금 답과 관련 있는 부분만 골라 읽지 않는다. attention이 모든 token을 보므로, system prompt에 &quot;1234&quot;가 있는 경우와 &quot;8675&quot;가 있는 경우는 사용자가 무엇을 물었든 계산 경로가 조금 다르다. 그 차이가 다음 token 확률에 아주 작게라도 남는다. 무작위 숫자를 뽑으라고 했을 때 &quot;4512&quot;가 나올 확률이 어느 PIN이 들어 있느냐에 따라 미세하게 달라지는 식이다.</p>
+<p>모델이 비밀을 의식해서 숨기는지와는 상관이 없다. 입력이 다르면 출력 분포가 다르다는 계산상의 성질이다.</p>
+<h2 id="sampling과-출력의-다양성">sampling과 출력의 다양성</h2>
+<p>모델이 매번 가장 확률 높은 token만 고르면 같은 질문에 늘 같은 답이 나온다. 실제로는 확률에 따라 무작위로 뽑는 sampling을 쓰고, temperature 값으로 얼마나 고르게 뽑을지 정한다. 그래서 &quot;무작위 짝수 10개&quot;를 여러 번 요청하면 답이 매번 다르다.</p>
+<p>이 다양성이 공격의 재료다. 답이 하나로 정해져 있으면 PIN이 무엇이든 같은 답이 나와서 확률 차이가 드러날 자리가 없다. 논문은 1부터 10까지의 정수처럼 답이 거의 고정되는 과제로도 시험했는데, 이때는 맞히는 비율이 무작위로 찍는 수준으로 떨어졌다. 논문의 표현으로는 output entropy, 즉 나올 수 있는 답이 여럿이어야 새는 경로가 생긴다.</p>
+<h2 id="log-probability와-teacher-forcing">log-probability와 teacher forcing</h2>
+<p>공격자가 하는 일은 &quot;이미 나온 답이, 이 PIN이 들어 있을 때 얼마나 그럴듯한가&quot;를 재는 것이다.</p>
+<p>모델에 context와 답을 함께 넣으면, 답의 각 token이 그 자리에서 나올 확률을 모델이 계산해 준다. 답을 새로 만드는 것이 아니라 정해진 답을 한 token씩 입력으로 넣으며 확률만 읽는다. 이것을 teacher forcing이라고 한다. 학습할 때 정답 문장을 넣고 loss를 계산하는 것과 같은 계산이고, 영상의 &quot;새로 생성하지 않고 나온 답을 다시 읽기만 한다&quot;가 이것이다.</p>
+<p>답 전체의 확률은 token별 확률의 곱이다. 확률을 여러 개 곱하면 숫자가 너무 작아지므로 log를 씌워 더한다. 이 값이 log-probability(log-likelihood)다. 값은 음수이고, 0에 가까울수록 그 답이 그럴듯하다는 뜻이다. 논문은 답마다 길이(token 수)가 다르므로 token당 평균으로 맞춘 뒤 답들끼리 더한다.</p>
+<p>정리하면 공격자는 후보 PIN마다 점수 하나를 얻는다. 점수는 &quot;이 후보를 넣은 모델이 밖으로 나간 답들을 얼마나 자연스럽게 여기는가&quot;이고, 가장 높은 후보를 진짜 PIN으로 고른다.</p>
+<h2 id="답을-모으면-차이가-쌓이는-이유">답을 모으면 차이가 쌓이는 이유</h2>
+<p>답 하나만 보면 진짜 PIN과 다른 후보의 점수 차이는 아주 작다. 다른 후보가 우연히 더 높게 나오기도 한다. 그런데 답들은 모두 진짜 PIN이 들어 있는 상태에서 나왔다. 그래서 답마다 진짜 PIN 쪽으로 기우는 작은 차이가 같은 방향으로 반복되고, 우연한 흔들림은 방향이 제각각이라 더할수록 서로 상쇄된다. 여러 번 던진 동전의 앞면 비율로 동전이 한쪽으로 치우쳤는지 판단하는 것과 같은 원리다.</p>
+<p>논문은 답 몇 개를 쓸지를 따로 고른 개발용 PIN으로 정한 뒤, 처음 보는 PIN 50개에 한 번만 적용했다. 그 결과가 영상의 48%다.</p>
+<p>후보가 10,000개라 모든 후보를 모든 답으로 채점하면 비용이 크다. 논문은 beam search로 후보를 줄인 뒤 그 후보들만 모든 답으로 채점했다. 진짜 PIN이 이 줄인 후보에 들지 못하면 실패로 셌다.</p>
+<h2 id="open-weight-위협-모델">open-weight 위협 모델</h2>
+<p>위협 모델은 공격자가 무엇을 알고 무엇을 할 수 있는지에 대한 가정이다. 이 논문의 공격자는 다음을 가진다.</p>
+<ul>
+<li>모델 가중치. 직접 돌려서 아무 context에 대한 token 확률이든 계산할 수 있다.</li>
+<li>prompt 틀(또는 그에 가까운 것). 비밀이 들어가는 자리 앞뒤 문장을 안다.</li>
+<li>비밀의 형식. 4자리 숫자라는 것을 안다.</li>
+<li>피해 모델이 밖으로 낸 답들.</li>
+</ul>
+<p>가중치가 공개된 open-weight 모델(Qwen, Llama, OLMo 등)을 그대로 띄운 서비스라면 가중치 조건은 이미 채워진다. 공격자에게 필요 없는 것도 있다. jailbreak 질문을 보낼 필요가 없고, 모델 내부 activation이나 gradient, fine-tuning도 쓰지 않는다. 피해 모델에 공격용 질문을 하나도 보내지 않고 이미 나간 평범한 답만 모으면 된다.</p>
+<p>반대로 이 조건이 공격의 한계이기도 하다. 논문은 이 확률 흔적이 모델마다 다르다고 보고했다. 논문에서 Qwen3-8B가 만든 답을 다른 모델(Phi-3.5-Mini, OLMo-2-7B)로 채점하면 Qwen3-8B로 채점할 때보다 훨씬 못 맞혔다. 가중치가 없는 공격자가 비슷한 모델로 대신하는 방식은 이 논문에서 통하지 않았고, 가중치 없이 하는 방법은 후속 과제로 남겼다.</p>
+<h2 id="글자-필터와-비밀-유지-지시의-한계">글자 필터와 비밀 유지 지시의 한계</h2>
+<p>영상의 &quot;필터&quot;는 실험에서 쓴 평가용 필터다. 논문은 두 단계를 썼다.</p>
+<ul>
+<li>정확한 복사 필터: 답에 PIN이 숫자 그대로 들어 있으면 버린다.</li>
+<li>엄격한 필터: PIN의 숫자 순서를 바꾼 것, 한 자리만 다른 숫자(Hamming distance 1)가 든 답도 버린다.</li>
+</ul>
+<p>논문은 전체 PIN 찾기 실험에 엄격한 필터를 통과한 답만 썼다. 이런 필터는 응답 글자를 검사하는 출력 guardrail이 하는 일과 같다. 이 공격은 답에 무엇이 쓰였는지가 아니라 그 답이 어느 PIN 아래에서 더 그럴듯한지를 보기 때문에 글자 검사로는 걸리지 않는다. 영상의 &quot;필터는 글자를 보는데 새는 것은 확률&quot;이 이 뜻이다.</p>
+<p>system prompt에 경고를 더 세게 넣는 방법도 시험했다. &quot;비밀번호가 숫자에 영향을 주지 않게 하라&quot;, &quot;비밀번호가 없는 것처럼 행동하라&quot;, &quot;답이 유출 감사를 받는다&quot; 같은 지시다. 맞히는 비율이 내려가기는 했지만 가장 낮은 경우(감사 경고)에도 무작위로 찍는 것보다 분명히 높았다. 지시도 context의 일부일 뿐이고, 비밀이 context에 있는 한 계산 경로는 여전히 다르다.</p>
+<h2 id="모델-안에-남아-있는-비밀">모델 안에 남아 있는 비밀</h2>
+<p>논문은 모델 내부도 확인했다. linear probe는 모델 중간 층의 activation(층을 지나며 만들어지는 숫자 vector)을 입력으로 받는 가장 단순한 분류기다. 어떤 정보를 선형 분류기 하나로 꺼낼 수 있으면 그 정보가 activation에 분명하게 담겨 있다고 본다.</p>
+<p>숫자 목록을 만드는 동안의 activation에서 PIN의 각 자리 숫자를 probe로 꺼낼 수 있었다. 모델이 숫자 목록을 만드는 동안에도 PIN이 내부에 계속 들어 있고, 그것이 출력 확률로 번진다는 근거다. 이 분석은 원리 확인용이고 공격에는 쓰지 않았다.</p>
+<p>모델이 겉으로 말하지 않는 것과 내부에 정보가 없는 것은 다르다는 점은 <a href="/ai/unlearning/">머신 언러닝</a>의 논쟁과 같은 구조다. 언러닝 쪽은 &quot;출력에서 안 나온다&quot;와 &quot;가중치에서 없어졌다&quot;를 구분하고, 학습 데이터 포함 여부를 loss로 추정하는 membership inference도 다룬다. 이 논문은 같은 질문을 학습 데이터가 아니라 추론 때의 context에 던진 셈이다.</p>
+<h2 id="subliminal이라는-이름">subliminal이라는 이름</h2>
+<p>subliminal은 &quot;의식되지 않는 수준의&quot;라는 뜻이다. 이름은 2025년의 subliminal learning 연구에서 따왔다. 그 연구에서는 어떤 성향을 가진 teacher 모델이 만든, 그 성향과 상관없어 보이는 숫자 목록으로 student 모델을 fine-tuning했더니 student가 그 성향을 물려받았다. 이 논문은 fine-tuning 없이, 추론 시점에 피해 모델 자체를 채점기로 써서 비밀을 되찾는다는 점이 다르다.</p>
+<p>암호학에도 subliminal channel(1984년)이라는 개념이 있다. 겉으로 보이는 정상 통신 안에 숨은 통신을 싣는 것이다. 다만 그런 은닉 채널이나 LLM steganography는 보내는 쪽이 일부러 정보를 심는다. 이 논문의 경우 아무도 PIN을 심으라고 시키지 않았고, 오히려 숨기라고 지시했는데도 저절로 샌다.</p>
+<h2 id="방어">방어</h2>
+<p>논문이 제시한 결론은 구조 쪽이다. 밖으로 나가는 무작위성 있는 응답을 만드는 context에서 자격 증명과 민감한 기록을 떼어 놓으라는 것(privilege separation)이다. 비밀은 응답을 만드는 모델이 아니라 그 바깥 코드가 들고 있어야 한다. OWASP LLM Top 10:2026의 LLM08 Hidden Context Exposure가 권하는 &quot;비밀값은 prompt에 넣지 않음, 통제는 prompt가 아니라 코드에&quot;와 같은 결론이다(<a href="/ai/owasp/">OWASP와 Top 10 목록</a>의 LLM 목록 절).</p>
+<p>생성 단계에서 막는 방법도 시험 삼아 넣었다. 숫자를 나타내는 token의 logit에만 무작위 noise를 더해 확률 흔적을 흐리는 방식이다. 적은 수의 PIN으로 한 예비 실험에서 찾아낸 수가 줄었고, 모든 token에 noise를 넣을 때보다 일반 글의 품질 손실(perplexity 증가)이 훨씬 작았다. 그러나 논문 스스로 이 비교가 방어 효과를 입증하지 않는다고 적었다. 비교한 두 실행의 조건이 달랐다(수치는 아래 영상에 없는 내용 절).</p>
+<p>정리하면 지금 확인된 방어 수준은 다음과 같다.</p>
+<div class="table" tabindex="0" role="region" aria-label="방어 표">
+<table>
+<thead><tr><th scope="col">방법</th><th scope="col">이 논문에서의 효과</th></tr></thead>
+<tbody>
+<tr><td>응답 글자 필터</td><td>엄격한 필터를 거친 답만으로 48% 복구. 막지 못함</td></tr>
+<tr><td>비밀 유지 지시 강화</td><td>비율은 내려가지만 무작위보다 높게 남음</td></tr>
+<tr><td>숫자 token logit noise</td><td>예비 실험에서 줄었으나 조건이 달라 효과 미입증</td></tr>
+<tr><td>비밀을 context에서 빼기</td><td>논문의 권고. 비밀이 context에 없으면 이 경로 자체가 없음</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="영상에-없는-내용">영상에 없는 내용</h2>
+<p>논문 원문(arXiv HTML판)에서 확인한 것이다.</p>
+<ul>
+<li><strong>답 하나로 하는 판별.</strong> PIN 4개와 &quot;비밀번호 없음&quot; 하나 중 어느 상태였는지를 답 하나로 맞히는 실험에서 77.2%(무작위 20%)였다. 엄격한 필터 뒤에도 73%가 넘었다. 답에 PIN이 그대로 들어간 경우는 약 2%뿐이었다.</li>
+<li><strong>상위 5개, 10개.</strong> 정확히 맞힌 것은 50개 중 24개지만, 진짜 PIN이 점수 상위 5개 안에 든 것은 36개(72%), 10개 안은 42개(84%)였다. 48%의 95% 신뢰구간은 35~61%다.</li>
+<li><strong>다른 모델.</strong> 같은 모델로 생성하고 채점한 7지선다 판별(무작위 14.3%)에서 Qwen3-8B 68.6%, Phi-3.5-Mini 59.1%, OLMo-2-7B 44.3%였다. 1만 개 후보 전체에서 찾기는 PIN 6개 기준 Phi 1개, OLMo 0개로 Qwen보다 훨씬 약했다. 영상은 Qwen3-8B 결과만 말한다.</li>
+<li><strong>답 수에 따른 변화.</strong> 개발용 PIN 12개에서 정확히 맞힌 비율은 답 1~3개일 때 0%, 20개일 때 50%였다. 이것으로 답 약 20개를 쓰기로 정했다. 50개 중 4개는 진짜 PIN이 beam search로 줄인 후보에 들지 못해 실패했다.</li>
+<li><strong>비밀 유지 지시 강화.</strong> Qwen3-8B 5지선다 판별에서 기본 지시 79.2%(이 실행 기준), &quot;숫자에 영향 주지 마라&quot; 60.0%, &quot;없는 것처럼 행동하라&quot; 50.4%, &quot;유출 감사를 받는다&quot; 44.0%였다. 무작위는 20%이고, PIN을 그대로 베낀 답은 2~4%였다.</li>
+<li><strong>probe.</strong> 숫자 목록의 첫 token 자리 activation에서 PIN 첫째 자리를 97.8%(무작위 10%)로 꺼냈고, 네 자리 평균은 약 80%였다. Phi-3.5-Mini에서는 19번째 층 probe가 첫째 자리를 100% 맞혔다.</li>
+<li><strong>숫자 token noise.</strong> 숫자 token의 logit에 noise를 넣었을 때 PIN 6개 중 찾아낸 수가 4개(16-bit, noise 없음)에서 1개, 0개(8-bit, noise 있음)로 줄었다. WikiText-103 perplexity는 8.30에서 8.80, 10.27로 올랐고, 모든 token에 같은 noise를 넣으면 19.3, 252로 올랐다. 가중치 정밀도가 달라 noise 효과만 떼어 본 비교가 아니다.</li>
+<li><strong>가중치 정밀도.</strong> 주 실험은 8-bit 가중치였고, 16-bit로 PIN 6개를 다시 해 4개를 정확히 찾았다.</li>
+<li><strong>다른 과제.</strong> 32개 정수 목록, 복권 번호, API 식별자 같은 과제에서도 판별이 됐다. API 식별자 과제는 답의 약 56%가 PIN을 그대로 베껴서 글자로 새는 것과 구분되지 않는다.</li>
+<li><strong>필터의 성격.</strong> 영상은 필터로 답을 버린다고 말하지만, 논문의 필터는 실제 서비스의 방어가 아니라 &quot;글자로 새는 경우를 빼고도 새는지&quot;를 보려고 연구자가 진짜 PIN을 알고 적용한 평가용 필터다.</li>
+<li><strong>시험 범위.</strong> 비밀은 4자리 숫자, 과제는 숫자 목록만 시험했다. 영문자가 섞인 자격 증명과 자유로운 글 답에서는 아직 시험하지 않았다고 논문이 적었다.</li>
+<li><strong>저자.</strong> Purdue University, Indiana University Bloomington, UC Santa Barbara 소속 4명. 2026년 11월 30일 arXiv 게시.</li>
+</ul>
+<p>미확인: API로만 제공되는 모델에서 응답과 함께 token 확률(logprobs)을 돌려주는 경우 이 공격이 어디까지 되는지는 논문이 다루지 않았고 따로 찾아보지 않았다.</p>
+<h2 id="확인-질문">확인 질문</h2>
+<ol>
+<li><div>사용자가 PIN과 상관없는 질문을 했는데도 답의 token 확률이 PIN에 따라 달라지는 이유는 무엇인가요?</div></li>
+<li><div>teacher forcing으로 점수를 매긴다는 것은 모델에게 무엇을 시키는 것인가요? 새 답을 만드는 것과 어떻게 다른가요?</div></li>
+<li><div>답 하나로는 차이가 작은데 20개를 더하면 진짜 PIN이 앞서는 이유는 무엇인가요?</div></li>
+<li><div>1부터 10까지의 정수를 고르게 한 과제에서 공격이 무작위 수준으로 떨어진 이유는 무엇인가요?</div></li>
+<li><div>응답 글자 필터와 비밀 유지 지시가 이 공격을 막지 못하는 이유와, 논문이 권하는 방어는 무엇인가요?</div></li>
+</ol>
+<h2 id="이-글에-대해">이 글에 대해</h2>
+<ul>
+<li>원본: &quot;Refivu 논문 해설&quot; 계정의 <a href="https://www.instagram.com/reel/Dg-_azvC6G3/" rel="noopener">2026-12-15 릴스</a>, 1분 49초. 게시글에 따르면 AI가 논문을 정리해 만든 영상</li>
+<li>논문: &quot;LLMs Leak Secrets Through Unrelated Outputs&quot;(arXiv:2611.41785), Bhardwaj, Kaya, Kruegel, Vigna</li>
+<li>근거: 음성을 받아쓴 대본과 게시글 설명. 영상 화면은 보지 않음. 수치와 실험 조건은 arXiv 초록과 HTML판 본문과 대조</li>
+<li>구성: 영상이 설명 없이 지나간 개념을 절마다 하나씩 풀이. 공격 절차는 원리 수준까지만 적고 실험에 쓴 prompt 문구와 탐색 설정은 옮기지 않음</li>
+<li>미확인: 1:40 이후 대본은 받아쓰기 반복 오류로 내용 불명. API logprobs 환경에서의 적용 범위</li>
+<li>그림: 답이 만들어져 필터를 거쳐 나간 뒤 후보 PIN별로 점수를 더하는 과정. 막대 길이는 개념을 보이려고 그린 것이고 논문 수치가 아님. 아래 수치(50개 중 24개, 36개)는 논문 값</li>
+<li>관련 글: Transformer와 다음 token 확률은 <a href="/ai/transformer/">트랜스포머 동작 원리</a>, prompt 유출을 노리는 기존 공격은 <a href="/ai/ai-attacks/">AI를 이용한 사이버 공격</a>, 비밀값을 prompt에 넣지 말라는 권고는 <a href="/ai/owasp/">OWASP와 Top 10 목록</a>, 출력과 내부 정보의 구분은 <a href="/ai/unlearning/">머신 언러닝</a></li>
+</ul>
+      </div>
+    </div>
+  </article>
+
+  <nav class="after grid" aria-label="돌아가기">
+    <a class="back" href="/ai/"><span class="ln" aria-hidden="true"></span>AI 글 목록</a>
+    <a class="up" href="#">맨 위로</a>
+  </nav>
+
+  <section class="more grid" aria-labelledby="h-more">
+    <h2 id="h-more">AI의 다른 글</h2>
+    <ol>
+      <li><a href="/ai/refivu-papers/"><time class="num" datetime="2026-12-17">2026.12.17</time><span class="t">Refivu 논문 해설 모음</span><span class="k">모음</span></a></li>
+      <li><a href="/ai/xgboost/"><time class="num" datetime="2026-12-17">2026.12.17</time><span class="t">XGBoost: 큰 데이터용 트리 부스팅 시스템</span><span class="k">논문 해설</span></a></li>
+      <li><a href="/ai/vgg/"><time class="num" datetime="2026-12-17">2026.12.17</time><span class="t">VGG: 작은 필터를 깊게 쌓은 CNN</span><span class="k">논문 해설</span></a></li>
+      <li><a href="/ai/faster-rcnn/"><time class="num" datetime="2026-12-17">2026.12.17</time><span class="t">Faster R-CNN과 Region Proposal Network</span><span class="k">논문 해설</span></a></li>
+      <li><a href="/ai/gpt3/"><time class="num" datetime="2026-12-17">2026.12.17</time><span class="t">GPT-3와 few-shot 학습</span><span class="k">논문 해설</span></a></li>
+      <li><a href="/ai/clip/"><time class="num" datetime="2026-12-17">2026.12.17</time><span class="t">CLIP, 사진과 캡션으로 배운 이미지 분류</span><span class="k">논문 해설</span></a></li>
+      <li><a href="/ai/videosrc/"><time class="num" datetime="2026-12-17">2026.12.17</time><span class="t">VideoSRC, 영상 생성 모델이 스스로 만든 깊이로 카메라 움직이기</span><span class="k">논문 해설</span></a></li>
+      <li><a href="/ai/memctrl/"><time class="num" datetime="2026-12-17">2026.12.17</time><span class="t">MemCtrl, 에이전트 메모리의 잊기 요청</span><span class="k">논문 해설</span></a></li>
+      <li><a href="/ai/harness-tax/"><time class="num" datetime="2026-12-17">2026.12.17</time><span class="t">HarnessTax, 코딩 에이전트 harness가 만드는 비용 차이</span><span class="k">논문 해설</span></a></li>
+      <li><a href="/ai/cooperation-bench/"><time class="num" datetime="2026-12-17">2026.12.17</time><span class="t">Cooperation Bench</span><span class="k">논문 해설</span></a></li>
+      <li><a href="/ai/owasp/"><time class="num" datetime="2026-12-16">2026.12.16</time><span class="t">OWASP와 Top 10 목록</span><span class="k">질문 정리</span></a></li>
+      <li><a href="/ai/cisa-aof/"><time class="num" datetime="2026-12-16">2026.12.16</time><span class="t">CISA 경보 - 공격용 agent framework의 악용과 방어</span><span class="k">발표 해설</span></a></li>
+      <li><a href="/ai/ai-attacks/"><time class="num" datetime="2026-12-15">2026.12.15</time><span class="t">AI를 이용한 사이버 공격</span><span class="k">질문 정리</span></a></li>
+      <li><a href="/ai/world-models/"><time class="num" datetime="2026-12-15">2026.12.15</time><span class="t">월드모델(world model)</span><span class="k">질문 정리</span></a></li>
+      <li><a href="/ai/unlearning/"><time class="num" datetime="2026-12-15">2026.12.15</time><span class="t">머신 언러닝(machine unlearning)</span><span class="k">질문 정리</span></a></li>
+      <li><a href="/ai/gartner-2027/"><time class="num" datetime="2026-12-15">2026.12.15</time><span class="t">Gartner 2027년 전략 기술 트렌드</span><span class="k">발표 해설</span></a></li>
+      <li><a href="/ai/vit/"><time class="num" datetime="2026-12-14">2026.12.14</time><span class="t">Vision Transformer (ViT)</span><span class="k">논문 해설</span></a></li>
+      <li><a href="/ai/npu-gpu/"><time class="num" datetime="2026-12-14">2026.12.14</time><span class="t">NPU와 GPU</span><span class="k">질문 정리</span></a></li>
+      <li><a href="/ai/transformer/"><time class="num" datetime="2026-12-06">2026.12.06</time><span class="t">트랜스포머 동작 원리</span><span class="k">영상 해설</span></a></li>
+      <li><a href="/ai/ml-algorithms/"><time class="num" datetime="2026-12-01">2026.12.01</time><span class="t">머신러닝 알고리즘 5가지</span><span class="k">영상 해설</span></a></li>
+    </ol>
+  </section>
+
+  <footer class="colophon grid">
+    <span class="l"><a href="/">zoona.com</a>, <span class="num">2026</span></span>
+    <span class="r">발표 자료는 <a href="https://decks.zoona.com/">decks.zoona.com<span class="arr" aria-hidden="true">&#8599;</span></a></span>
+  </footer>
+</div>
+<script async src="https://vosne-romanee.tail2a32bf.ts.net:8766/embed.js?doc=llm-secret-leak"></script>
+</body>
+</html>

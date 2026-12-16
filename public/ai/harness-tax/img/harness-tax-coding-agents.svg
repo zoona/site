@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 380" font-family="'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', system-ui, sans-serif">
+<defs><marker id="ink" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0L9 4L0 8z" fill="#1a2229"/></marker>
+<marker id="acc" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0L9 4L0 8z" fill="#d24a1f"/></marker></defs>
+
+<text x="20" y="28" font-size="14" font-weight="700" fill="#1a2229">1. harness의 반복문</text>
+
+<rect x="20" y="70" width="176" height="64" rx="5" fill="#1a2229" fill-opacity=".08" stroke="#1a2229" stroke-opacity=".9" stroke-width="1.2"/>
+<text x="108" y="98" font-size="14" font-weight="700" fill="#1a2229" text-anchor="middle">harness</text>
+<text x="108" y="118" font-size="12" fill="#1a2229" fill-opacity=".7" text-anchor="middle">Claude Code, Codex, Pi</text>
+
+<rect x="316" y="70" width="110" height="64" rx="5" fill="#1a2229" fill-opacity=".78"/>
+<text x="371" y="98" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">model</text>
+<text x="371" y="118" font-size="12" fill="#fff" fill-opacity=".85" text-anchor="middle">같은 모델</text>
+
+<path d="M198 86 L312 86" fill="none" stroke="#d24a1f" stroke-width="1.5" marker-end="url(#acc)"/>
+<text x="256" y="78" font-size="12" fill="#d24a1f" text-anchor="middle">입력 전체를 보냄</text>
+<path d="M314 118 L200 118" fill="none" stroke="#1a2229" stroke-width="1.5" marker-end="url(#ink)"/>
+<text x="256" y="138" font-size="12" fill="#1a2229" fill-opacity=".7" text-anchor="middle">tool 호출로 답함</text>
+
+<rect x="20" y="200" width="150" height="56" rx="5" fill="none" stroke="#1a2229" stroke-opacity=".9" stroke-width="1.2"/>
+<text x="95" y="224" font-size="14" font-weight="700" fill="#1a2229" text-anchor="middle">tool 실행</text>
+<text x="95" y="244" font-size="12" fill="#1a2229" fill-opacity=".7" text-anchor="middle">파일 읽기, 수정, shell</text>
+<path d="M70 136 L70 196" fill="none" stroke="#1a2229" stroke-width="1.5" marker-end="url(#ink)"/>
+<text x="62" y="172" font-size="12" fill="#1a2229" fill-opacity=".7" text-anchor="end">실행</text>
+<path d="M120 198 L120 138" fill="none" stroke="#1a2229" stroke-width="1.5" marker-end="url(#ink)"/>
+<text x="128" y="164" font-size="12" fill="#1a2229" fill-opacity=".7">출력을</text>
+<text x="128" y="180" font-size="12" fill="#1a2229" fill-opacity=".7">context에 붙임</text>
+<text x="20" y="282" font-size="12" fill="#1a2229" fill-opacity=".7">모델이 끝내거나 한도에 걸릴 때까지 반복</text>
+
+<line x1="440" y1="20" x2="440" y2="300" stroke="#1a2229" stroke-opacity=".16"/>
+
+<text x="470" y="28" font-size="14" font-weight="700" fill="#1a2229">2. 호출마다 실리는 입력 토큰</text>
+
+<text x="470" y="78" font-size="12" fill="#1a2229" fill-opacity=".7">호출 1</text>
+<rect x="526" y="64" width="150" height="20" rx="2" fill="#d24a1f"/>
+
+<text x="470" y="112" font-size="12" fill="#1a2229" fill-opacity=".7">호출 2</text>
+<rect x="526" y="98" width="150" height="20" rx="2" fill="#d24a1f"/>
+<rect x="678" y="98" width="45" height="20" rx="2" fill="#1a2229" fill-opacity=".78"/>
+
+<text x="470" y="146" font-size="12" fill="#1a2229" fill-opacity=".7">호출 3</text>
+<rect x="526" y="132" width="150" height="20" rx="2" fill="#d24a1f"/>
+<rect x="678" y="132" width="90" height="20" rx="2" fill="#1a2229" fill-opacity=".78"/>
+
+<text x="470" y="180" font-size="12" fill="#1a2229" fill-opacity=".7">호출 4</text>
+<rect x="526" y="166" width="150" height="20" rx="2" fill="#d24a1f"/>
+<rect x="678" y="166" width="135" height="20" rx="2" fill="#1a2229" fill-opacity=".78"/>
+
+<rect x="470" y="212" width="14" height="14" rx="2" fill="#d24a1f"/>
+<text x="492" y="224" font-size="12" fill="#1a2229">prefix: instructions, tool definitions, task</text>
+<text x="492" y="242" font-size="12" fill="#1a2229" fill-opacity=".7">매 호출에 똑같이 다시 보냄. 짧은 task의 추가 비용 대부분</text>
+<rect x="470" y="256" width="14" height="14" rx="2" fill="#1a2229" fill-opacity=".78"/>
+<text x="492" y="268" font-size="12" fill="#1a2229">accumulated context: tool 출력과 이전 답</text>
+<text x="492" y="286" font-size="12" fill="#1a2229" fill-opacity=".7">호출마다 길어짐. 긴 task의 추가 비용 대부분</text>
+
+<line x1="20" y1="314" x2="900" y2="314" stroke="#1a2229" stroke-opacity=".16"/>
+<text x="20" y="336" font-size="12" fill="#1a2229" fill-opacity=".6">막대 길이는 구성을 나타낸 것이고 측정 비율이 아니다. 논문 측정값: Claude Code 첫 호출 약 32K 토큰, 대부분 tool definitions</text>
+<text x="20" y="354" font-size="12" fill="#1a2229" fill-opacity=".6">(Claude Fable 5, Terminal-Bench 4.0). Pi는 tool 4개와 짧은 instructions라 prefix가 짧다.</text>
+</svg>

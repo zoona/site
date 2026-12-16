@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GPT-3와 few-shot 학습 — zoona.com</title>
+<meta name="description" content="모델을 키우면 예시 몇 개만으로 새 과제를 하는 few-shot 학습">
+<link rel="canonical" href="https://zoona.com/ai/gpt3/">
+<meta property="og:site_name" content="zoona.com">
+<meta property="og:type" content="article">
+<meta property="og:title" content="GPT-3와 few-shot 학습">
+<meta property="og:description" content="모델을 키우면 예시 몇 개만으로 새 과제를 하는 few-shot 학습">
+<meta property="og:url" content="https://zoona.com/ai/gpt3/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://zoona.com/og/gpt3.png?v=f97f2ff588">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="GPT-3와 few-shot 학습. AI 전시실 그림 아래에 제목과 한 줄 설명">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://zoona.com/og/gpt3.png?v=f97f2ff588">
+<meta name="color-scheme" content="light dark">
+<link rel="alternate" type="application/rss+xml" title="zoona.com" href="/index.xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script src="/static/theme.js?v=680ceafd21"></script>
+<script defer src="/static/stats.js?v=ed299fcf83"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/static/base.css?v=21ea1ac28f">
+
+<meta property="article:published_time" content="2026-12-17">
+<link rel="stylesheet" href="/static/article.css?v=c18275037f">
+<script defer src="/static/article.js?v=57355cf343"></script>
+</head>
+<body>
+<header class="top">
+  <a href="/">Zoona</a>
+  <span class="r"><a href="/search/">Search</a>
+  <a class="back" href="/ai/"><span class="ln" aria-hidden="true"></span>AI</a></span>
+</header>
+
+<div class="page">
+  <article>
+    <header class="head grid">
+      <p class="kicker"><a href="/ai/">AI</a>논문 해설</p>
+      <h1>GPT-3와 few-shot 학습</h1>
+      <p class="dek">모델을 키우면 예시 몇 개만으로 새 과제를 하는 few-shot 학습</p>
+    </header>
+
+    <div class="layout grid">
+      <aside class="rail" aria-label="글 정보">
+        <div class="rail-inner">
+          <dl class="meta">
+            <dt>날짜</dt><dd><time class="num" datetime="2026-12-17">2026.12.17</time></dd>
+          </dl>
+          <nav class="toc" aria-label="이 글의 절">
+            <h2>차례</h2>
+            <ol>
+              <li><a href="#요약">요약</a></li>
+              <li><a href="#영상-구간">영상 구간</a></li>
+              <li><a href="#언어-모델과-다음-token-예측">언어 모델과 다음 token 예측</a></li>
+              <li><a href="#parameter와-가중치">parameter와 가중치</a></li>
+              <li><a href="#파인튜닝과-라벨-데이터">파인튜닝과 라벨 데이터</a></li>
+              <li><a href="#prompt와-context-window">prompt와 context window</a></li>
+              <li><a href="#in-context-learning">in-context learning</a></li>
+              <li><a href="#zero-shot-one-shot-few-shot">zero-shot, one-shot, few-shot</a></li>
+              <li><a href="#모델-규모와-few-shot-성능">모델 규모와 few-shot 성능</a></li>
+              <li><a href="#winogrande와-roberta">Winogrande와 RoBERTa</a></li>
+              <li><a href="#영상에-없는-내용">영상에 없는 내용</a></li>
+              <li><a href="#확인-질문">확인 질문</a></li>
+              <li><a href="#이-글에-대해">이 글에 대해</a></li>
+            </ol>
+          </nav>
+        </div>
+      </aside>
+
+      <div class="prose">
+<h2 id="요약">요약</h2>
+<div class="table" tabindex="0" role="region" aria-label="요약 표">
+<table>
+<thead><tr><th scope="col">항목</th><th scope="col">내용</th></tr></thead>
+<tbody>
+<tr><td>주장</td><td>언어 모델을 충분히 키우면 과제마다 파인튜닝하지 않아도 됨. 예시 몇 개를 입력 글에 적어 주면 그 과제를 꽤 해냄</td></tr>
+<tr><td>방법</td><td>parameter 1,750억 개짜리 언어 모델 GPT-3를 학습. 평가할 때 가중치는 건드리지 않고 과제 설명과 예시를 prompt에 넣어 모델이 뒤를 이어 쓰게 함</td></tr>
+<tr><td>조건</td><td>예시 수에 따라 zero-shot(0개), one-shot(1개), few-shot(보통 10~100개)으로 나눔</td></tr>
+<tr><td>결과</td><td>모델이 클수록 few-shot이 zero-shot보다 빨리 좋아짐. Winogrande에서 few-shot 77.7%로, 파인튜닝한 RoBERTa 79%에 가까움</td></tr>
+</tbody>
+</table>
+</div>
+<figure class="wide">
+<div class="fig-plate" tabindex="0" role="region" aria-label="그림, 좁은 화면에서는 가로로 밀어 볼 수 있음"><img src="/ai/gpt3/img/gpt3-few-shot.svg" alt="few-shot prompt의 구성과 모델 크기에 따른 Winogrande 정확도" width="900" height="372" loading="lazy" decoding="async"></div>
+<figcaption><b>그림</b><span>few-shot prompt의 구성과 모델 크기에 따른 Winogrande 정확도</span><span class="hint">좁은 화면에서는 그림을 옆으로 밀어 봅니다</span></figcaption>
+</figure>
+<h2 id="영상-구간">영상 구간</h2>
+<div class="table" tabindex="0" role="region" aria-label="영상 구간 표">
+<table>
+<thead><tr><th scope="col">시각</th><th scope="col">내용</th></tr></thead>
+<tbody>
+<tr><td>0:00</td><td>주장: 파인튜닝 없이 예시 몇 개로 새 일을 시킴, 1,750억 parameter GPT-3</td></tr>
+<tr><td>0:13</td><td>기존 방식: 과제마다 라벨 데이터로 파인튜닝</td></tr>
+<tr><td>0:23</td><td>GPT-3는 가중치를 바꾸지 않고 과제 설명과 예시를 입력 글에 넣음</td></tr>
+<tr><td>0:30</td><td>모델이 마지막 예시 뒤를 이어 씀, in-context learning</td></tr>
+<tr><td>0:36</td><td>few-shot, one-shot, zero-shot 구분</td></tr>
+<tr><td>0:42</td><td>모델이 클수록 few-shot이 더 빨리 좋아짐</td></tr>
+<tr><td>0:49</td><td>Winogrande few-shot 77.7%, 파인튜닝한 RoBERTa 79%</td></tr>
+<tr><td>1:01</td><td>정리: 데이터 모아 재학습하던 일이 예시 적는 일로 바뀜</td></tr>
+</tbody>
+</table>
+</div>
+<p>시각은 받아쓰기의 문장별 시작 시각이다.</p>
+<h2 id="언어-모델과-다음-token-예측">언어 모델과 다음 token 예측</h2>
+<p>언어 모델은 앞에 놓인 글을 보고 다음에 올 token(단어나 단어 조각)의 확률을 내는 모델이다. 하나를 고르면 그것을 입력 끝에 붙이고 다시 다음 token을 예측한다. 이렇게 한 token씩 이어 쓰는 방식을 autoregressive라고 한다. GPT 계열은 Transformer의 decoder 쪽 구조로 이 일을 한다. 구조 자체는 <a href="/ai/transformer/">트랜스포머 동작 원리</a>에 있다.</p>
+<p>학습할 때는 인터넷 글, 책, 위키백과 같은 대량의 글에서 &quot;다음 token 맞히기&quot;만 반복한다. 라벨을 따로 붙이지 않아도 글 자체가 정답이 된다. 이 단계가 사전학습(pre-training)이다.</p>
+<h2 id="parameter와-가중치">parameter와 가중치</h2>
+<p>parameter는 모델 안에서 학습으로 정해지는 숫자다. 가중치(weight)라고도 부른다. 영상의 &quot;1,750억 파라미터&quot;는 이 숫자가 1,750억 개라는 뜻이다(175B). 학습은 이 숫자들을 조금씩 고쳐서 예측이 맞도록 만드는 과정이고, 고치는 방향은 loss의 gradient로 정한다. 이것을 gradient update라고 한다.</p>
+<p>&quot;가중치를 하나도 바꾸지 않는다&quot;는 말은 평가하는 동안 이 1,750억 개 숫자가 고정이라는 뜻이다. 모델은 입력을 받아 출력을 계산하기만 한다(forward pass).</p>
+<h2 id="파인튜닝과-라벨-데이터">파인튜닝과 라벨 데이터</h2>
+<p>GPT-3 이전에 흔한 방식은 사전학습한 모델을 가져와 과제별 데이터로 한 번 더 학습하는 것이었다. 이것이 파인튜닝이다. 감정 분류를 시키려면 &quot;이 리뷰는 긍정&quot; 같은 라벨이 붙은 예시를 수천 개 모아 가중치를 고친다. 과제가 바뀌면 데이터를 다시 모으고 다시 학습한다.</p>
+<p>여기서 생기는 문제는 둘이다. 라벨 데이터가 없는 과제에는 쓰기 어렵다. 그리고 과제마다 따로 학습한 모델이 하나씩 생긴다. 영상이 말한 &quot;데이터가 없는 과제에는 쓰기 어려웠다&quot;가 앞의 문제다.</p>
+<h2 id="prompt와-context-window">prompt와 context window</h2>
+<p>prompt는 모델에 넣는 입력 글 전체다. GPT-3에서는 과제 설명, 예시, 풀 문제를 모두 한 덩어리 글로 이어 붙여 prompt를 만든다. 모델 입장에서는 그냥 이어 쓸 글이다.</p>
+<p>모델이 한 번에 읽을 수 있는 token 수에는 한도가 있다. 이것이 context window이고 GPT-3는 논문 기준 2,048 token이다. 예시를 많이 넣고 싶어도 이 한도 안에 들어가야 한다.</p>
+<h2 id="in-context-learning">in-context learning</h2>
+<p>prompt에 예시를 넣으면 모델이 그 형식을 따라 마지막 문제의 답을 이어 쓴다. 가중치는 그대로인데 입력 글만 보고 과제를 맞춰 수행한다. 논문은 이것을 in-context learning이라고 부른다. 여기서 context는 prompt에 들어 있는 글을 말한다.</p>
+<p>그림 왼쪽처럼, 과제 설명 한 줄과 &quot;영어 단어 =&gt; 프랑스어 단어&quot; 예시 몇 줄을 쓴 뒤 마지막에 &quot;bread =&gt;&quot;만 적어 두면 모델이 &quot;pain&quot;을 이어 쓰는 식이다. 영상이 &quot;마지막 예시 뒤를 이었다&quot;고 한 부분이 이것이다. 정확히는 마지막 줄은 답이 비어 있는 문제이고, 모델이 그 빈칸을 채운다.</p>
+<p>논문은 이 과정을 두 단계로 나눠 설명한다. 사전학습 동안 모델이 여러 패턴과 기술을 익히는 것이 바깥 단계(outer loop)이고, prompt 하나를 읽는 동안 그 안의 예시에 맞춰 과제를 알아채는 것이 안쪽 단계(inner loop)다. in-context learning은 안쪽 단계를 가리킨다. 모델이 prompt를 읽으며 정말 새 과제를 배우는지, 사전학습 때 본 패턴을 알아보는 것인지는 논문이 판단하지 않고 열어 둔다.</p>
+<h2 id="zero-shot-one-shot-few-shot">zero-shot, one-shot, few-shot</h2>
+<p>shot은 prompt에 넣는 예시 하나를 말한다. 예시 수로 세 가지 조건을 나눈다.</p>
+<div class="table" tabindex="0" role="region" aria-label="zero-shot, one-shot, few-shot 표">
+<table>
+<thead><tr><th scope="col">조건</th><th scope="col">prompt 구성</th></tr></thead>
+<tbody>
+<tr><td>zero-shot</td><td>과제 설명과 문제만. 예시 없음</td></tr>
+<tr><td>one-shot</td><td>과제 설명, 예시 1개, 문제</td></tr>
+<tr><td>few-shot</td><td>과제 설명, 예시 K개, 문제. K는 보통 10~100</td></tr>
+</tbody>
+</table>
+</div>
+<p>few-shot의 K가 10~100인 이유는 context window 2,048 token에 그만큼이 들어가기 때문이다. 셋 모두 가중치는 바뀌지 않고, 바뀌는 것은 prompt뿐이다.</p>
+<h2 id="모델-규모와-few-shot-성능">모델 규모와 few-shot 성능</h2>
+<p>논문은 parameter 1억 2,500만 개부터 1,750억 개까지 크기가 다른 모델 8개(논문 기준, 영상에는 없음)를 같은 방식으로 학습했다. 그리고 같은 과제를 모델 크기별로 zero-shot, one-shot, few-shot으로 풀게 했다.</p>
+<p>대부분의 과제에서 세 조건 모두 모델이 클수록 좋아졌다. 그리고 zero-shot과 few-shot의 차이가 모델이 클수록 벌어지는 경우가 많았다. 작은 모델은 예시를 넣어도 별 차이가 없고, 큰 모델일수록 예시를 잘 활용한다는 뜻이다. 영상의 &quot;모델을 키울수록 제로샷보다 퓨샷 성능이 더 빨리 올라갔다&quot;가 이 결과다. 그림 오른쪽의 Winogrande 곡선에서 1.3B까지는 두 선이 거의 붙어 있다가 175B에서 7.5 %p 벌어진다(차이는 계산한 값).</p>
+<p>논문 기준으로 GPT-3의 175B 모델은 96층이고, 학습에는 300B token(3,000억 token)을 썼다.</p>
+<h2 id="winogrande와-roberta">Winogrande와 RoBERTa</h2>
+<p>Winograd schema는 대명사가 무엇을 가리키는지 맞히는 상식 추론 문제다. &quot;트로피가 가방에 안 들어간다. 그것이 너무 커서.&quot;에서 &quot;그것&quot;이 트로피인지 가방인지 고르는 식이다. 문법으로는 둘 다 되지만 상식으로는 하나만 맞다. Winogrande는 이런 문제를 대규모로 만들고, 단어 통계만으로 풀리는 문제를 걸러 내 어렵게 만든 데이터셋이다(트로피 예시와 이 설명은 논문에서 확인하지 않은 일반 지식이다. 논문에는 &quot;adversarially-mined&quot;라고만 나온다).</p>
+<p>RoBERTa는 BERT를 더 오래, 더 많은 데이터로 학습시켜 개선한 모델이다(이 설명은 논문에서 확인하지 않은 일반 지식). 문장을 읽고 이해하는 encoder 계열이라 파인튜닝해서 분류 과제에 쓰는 것이 기본이다. 논문 기준으로 RoBERTa-Large는 parameter가 3억 5,500만 개다.</p>
+<p>영상의 비교는 이렇다. Winogrande 전용으로 파인튜닝한 RoBERTa가 79%, 가중치를 하나도 고치지 않은 GPT-3 few-shot이 77.7%다. 같은 GPT-3로 zero-shot은 70.2%, one-shot은 73.2%였다(논문 기준, 영상에는 없음).</p>
+<h2 id="영상에-없는-내용">영상에 없는 내용</h2>
+<p>논문 원문에서 확인한 것이다.</p>
+<ul>
+<li><strong>기존 파인튜닝 데이터 규모.</strong> 영상은 &quot;수천에서 수십만 개&quot;라고 했다. 논문 초록은 &quot;수천에서 수만 개(thousands or tens of thousands)&quot;라고 적었다.</li>
+<li><strong>Winogrande의 최고 기록.</strong> 79%는 RoBERTa이고, 당시 최고 기록은 더 큰 모델을 파인튜닝한 84.6%다. GPT-3 few-shot은 최고 기록과는 7 %p쯤 차이가 난다. 영상은 RoBERTa만 비교했다.</li>
+<li><strong>few-shot이 약한 과제.</strong> 두 문장을 비교하는 과제에서 GPT-3는 few-shot으로도 약했다. 한 단어가 두 문장에서 같은 뜻으로 쓰였는지 맞히는 WiC는 few-shot 49.4%로 찍는 수준이었다. 한 문장이 다른 문장을 함의하는지 맞히는 ANLI, 일부 독해 데이터셋(RACE, QuAC)도 약했다.</li>
+<li><strong>예시가 많다고 늘 좋지는 않음.</strong> 논문은 K가 클수록 대체로 좋지만 항상은 아니라고 적었다. 개발용 데이터가 있으면 K 몇 개를 시험해 고른 값을 썼다.</li>
+<li><strong>학습 데이터와 시험 문제 겹침(contamination).</strong> 학습 글이 인터넷에서 왔기 때문에 벤치마크 문제가 학습 데이터에 섞였을 수 있다. 논문은 이를 따로 분석했다. 원래 Winograd 데이터셋(WSC273, few-shot 88.6%)에서는 학습 데이터에 겹친 문제가 일부 있었지만 결과에 미친 영향은 작다고 봤다.</li>
+<li><strong>학습 데이터 구성.</strong> 걸러 낸 Common Crawl 4,100억 token이 가장 크고, WebText2, 책 두 묶음, 위키백과를 섞었다. 섞는 비율은 데이터 크기에 비례하지 않게 정했다. 그래서 위키백과는 학습 중 3.4번, WebText2는 2.9번 보고, Common Crawl은 절반 정도(0.44번)만 봤다.</li>
+<li><strong>계산 과제.</strong> few-shot으로 두 자리 덧셈 100%, 세 자리 덧셈 80.2%를 맞혔다. 자릿수가 늘수록 떨어진다.</li>
+</ul>
+<p>미확인: 이 논문(2020년) 뒤로 prompt 작성법, instruction tuning처럼 zero-shot 성능을 끌어올리는 방법이 나왔다고 알고 있지만 이번에 찾아보지 않았다. 지금 모델에서도 few-shot과 zero-shot의 차이가 이 논문만큼 큰지는 확인하지 않았다.</p>
+<h2 id="확인-질문">확인 질문</h2>
+<ol>
+<li><div>파인튜닝과 in-context learning은 모델의 가중치를 다루는 방식에서 어떻게 다른가요?</div></li>
+<li><div>zero-shot, one-shot, few-shot은 prompt의 어느 부분이 달라지나요?</div></li>
+<li><div>GPT-3의 few-shot에서 예시를 수천 개가 아니라 10~100개만 넣는 이유는 무엇인가요?</div></li>
+<li><div>모델 크기를 키웠을 때 zero-shot과 few-shot 정확도의 차이는 어떻게 바뀌었나요?</div></li>
+<li><div>Winogrande에서 GPT-3 few-shot의 77.7%를 RoBERTa 79%와 비교할 때 두 모델이 그 과제를 위해 따로 학습한 것에는 어떤 차이가 있나요?</div></li>
+</ol>
+<h2 id="이-글에-대해">이 글에 대해</h2>
+<ul>
+<li>원본: &quot;Refivu 논문 해설&quot; 계정의 <a href="https://www.instagram.com/reel/Dg9qHmLBSST/" rel="noopener">2026-12-15 릴스</a>, 1분 14초. 게시글에 따르면 AI가 논문을 정리해 만든 영상</li>
+<li>논문: &quot;Language Models are Few-Shot Learners&quot;(arXiv:2005.14165)</li>
+<li>근거: 음성을 받아쓴 대본과 게시글 설명. 영상 화면은 보지 않음. 수치와 정의는 arXiv 초록과 논문 본문(ar5iv HTML판)에 대조</li>
+<li>구성: 영상이 설명 없이 지나간 용어를 개념 순서로 절마다 하나씩 풀이. 풀이에는 영상에 없는 설명이 들어 있음</li>
+<li>미확인: Winogrande가 단어 통계로 풀리는 문제를 걸러 냈다는 설명, 트로피와 가방 예시, RoBERTa가 BERT를 더 오래 더 많은 데이터로 학습시킨 모델이라는 설명은 논문에서 확인하지 않은 일반 지식. 받아쓰기 끝의 &quot;감사합니다&quot; 세 번이 실제 음성인지 받아쓰기 오류인지는 확인하지 않음. 본문 내용과는 관계없음</li>
+<li>그림: 왼쪽은 few-shot prompt의 형식(번역 예시는 만든 것), 오른쪽은 논문 Table 3.5와 부록 H의 모델 크기별 Winogrande 정확도. 175B에서 두 선의 차이 7.5 %p는 계산한 값</li>
+<li>관련 글: Transformer와 decoder 구조는 <a href="/ai/transformer/">트랜스포머 동작 원리</a>, zero-shot 분류를 이미지에 쓴 예는 <a href="/ai/clip/">CLIP</a></li>
+</ul>
+      </div>
+    </div>
+  </article>
+
+  <nav class="after grid" aria-label="돌아가기">
+    <a class="back" href="/ai/"><span class="ln" aria-hidden="true"></span>AI 글 목록</a>
+    <a class="up" href="#">맨 위로</a>
+  </nav>
+
+  <section class="more grid" aria-labelledby="h-more">
+    <h2 id="h-more">AI의 다른 글</h2>
+    <ol>
+      <li><a href="/ai/refivu-papers/"><time class="num" datetime="2026-12-17">2026.12.17</time><span class="t">Refivu 논문 해설 모음</span><span class="k">모음</span></a></li>
+      <li><a href="/ai/xgboost/"><time class="num" datetime="2026-12-17">2026.12.17</time><span class="t">XGBoost: 큰 데이터용 트리 부스팅 시스템</span><span class="k">논문 해설</span></a></li>
+      <li><a href="/ai/vgg/"><time class="num" datetime="2026-12-17">2026.12.17</time><span class="t">VGG: 작은 필터를 깊게 쌓은 CNN</span><span class="k">논문 해설</span></a></li>
+      <li><a href="/ai/faster-rcnn/"><time class="num" datetime="2026-12-17">2026.12.17</time><span class="t">Faster R-CNN과 Region Proposal Network</span><span class="k">논문 해설</span></a></li>
+      <li><a href="/ai/clip/"><time class="num" datetime="2026-12-17">2026.12.17</time><span class="t">CLIP, 사진과 캡션으로 배운 이미지 분류</span><span class="k">논문 해설</span></a></li>
+      <li><a href="/ai/videosrc/"><time class="num" datetime="2026-12-17">2026.12.17</time><span class="t">VideoSRC, 영상 생성 모델이 스스로 만든 깊이로 카메라 움직이기</span><span class="k">논문 해설</span></a></li>
+      <li><a href="/ai/llm-secret-leak/"><time class="num" datetime="2026-12-17">2026.12.17</time><span class="t">상관없는 답으로 새는 비밀 (subliminal leakage)</span><span class="k">논문 해설</span></a></li>
+      <li><a href="/ai/memctrl/"><time class="num" datetime="2026-12-17">2026.12.17</time><span class="t">MemCtrl, 에이전트 메모리의 잊기 요청</span><span class="k">논문 해설</span></a></li>
+      <li><a href="/ai/harness-tax/"><time class="num" datetime="2026-12-17">2026.12.17</time><span class="t">HarnessTax, 코딩 에이전트 harness가 만드는 비용 차이</span><span class="k">논문 해설</span></a></li>
+      <li><a href="/ai/cooperation-bench/"><time class="num" datetime="2026-12-17">2026.12.17</time><span class="t">Cooperation Bench</span><span class="k">논문 해설</span></a></li>
+      <li><a href="/ai/owasp/"><time class="num" datetime="2026-12-16">2026.12.16</time><span class="t">OWASP와 Top 10 목록</span><span class="k">질문 정리</span></a></li>
+      <li><a href="/ai/cisa-aof/"><time class="num" datetime="2026-12-16">2026.12.16</time><span class="t">CISA 경보 - 공격용 agent framework의 악용과 방어</span><span class="k">발표 해설</span></a></li>
+      <li><a href="/ai/ai-attacks/"><time class="num" datetime="2026-12-15">2026.12.15</time><span class="t">AI를 이용한 사이버 공격</span><span class="k">질문 정리</span></a></li>
+      <li><a href="/ai/world-models/"><time class="num" datetime="2026-12-15">2026.12.15</time><span class="t">월드모델(world model)</span><span class="k">질문 정리</span></a></li>
+      <li><a href="/ai/unlearning/"><time class="num" datetime="2026-12-15">2026.12.15</time><span class="t">머신 언러닝(machine unlearning)</span><span class="k">질문 정리</span></a></li>
+      <li><a href="/ai/gartner-2027/"><time class="num" datetime="2026-12-15">2026.12.15</time><span class="t">Gartner 2027년 전략 기술 트렌드</span><span class="k">발표 해설</span></a></li>
+      <li><a href="/ai/vit/"><time class="num" datetime="2026-12-14">2026.12.14</time><span class="t">Vision Transformer (ViT)</span><span class="k">논문 해설</span></a></li>
+      <li><a href="/ai/npu-gpu/"><time class="num" datetime="2026-12-14">2026.12.14</time><span class="t">NPU와 GPU</span><span class="k">질문 정리</span></a></li>
+      <li><a href="/ai/transformer/"><time class="num" datetime="2026-12-06">2026.12.06</time><span class="t">트랜스포머 동작 원리</span><span class="k">영상 해설</span></a></li>
+      <li><a href="/ai/ml-algorithms/"><time class="num" datetime="2026-12-01">2026.12.01</time><span class="t">머신러닝 알고리즘 5가지</span><span class="k">영상 해설</span></a></li>
+    </ol>
+  </section>
+
+  <footer class="colophon grid">
+    <span class="l"><a href="/">zoona.com</a>, <span class="num">2026</span></span>
+    <span class="r">발표 자료는 <a href="https://decks.zoona.com/">decks.zoona.com<span class="arr" aria-hidden="true">&#8599;</span></a></span>
+  </footer>
+</div>
+<script async src="https://vosne-romanee.tail2a32bf.ts.net:8766/embed.js?doc=gpt3-few-shot"></script>
+</body>
+</html>

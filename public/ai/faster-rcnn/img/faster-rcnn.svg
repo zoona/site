@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 480" font-family="'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', system-ui, sans-serif">
+<defs><marker id="ink" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0L9 4L0 8z" fill="#1a2229"/></marker>
+<marker id="acc" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0L9 4L0 8z" fill="#d24a1f"/></marker></defs>
+
+<!-- 1. image와 anchor -->
+<text x="150" y="28" font-size="14" font-weight="700" fill="#1a2229" text-anchor="middle">1. 한 자리의 anchor 9개</text>
+<rect x="30" y="50" width="240" height="200" rx="3" fill="#1a2229" fill-opacity=".04" stroke="#1a2229" stroke-opacity=".9" stroke-width="1.2"/>
+<g fill="none" stroke="#1a2229" stroke-opacity=".35" stroke-width="1">
+<rect x="132" y="132" width="36" height="36"/>
+<rect x="124.5" y="137.5" width="51" height="25"/>
+<rect x="137.5" y="124.5" width="25" height="51"/>
+<rect x="114" y="114" width="72" height="72"/>
+<rect x="99" y="124.5" width="102" height="51"/>
+<rect x="90" y="90" width="120" height="120"/>
+<rect x="65" y="107.5" width="170" height="85"/>
+<rect x="107.5" y="65" width="85" height="170"/>
+</g>
+<rect x="124.5" y="99" width="51" height="102" fill="none" stroke="#d24a1f" stroke-width="1.6" stroke-dasharray="5 3"/>
+<rect x="134" y="92" width="62" height="114" fill="#d24a1f" fill-opacity=".1" stroke="#d24a1f" stroke-width="2"/>
+<circle cx="150" cy="150" r="3.5" fill="#1a2229"/>
+<text x="150" y="274" font-size="12" fill="#1a2229" fill-opacity=".7" text-anchor="middle">크기 3가지 x 비율 3가지</text>
+<text x="150" y="292" font-size="12" fill="#d24a1f" text-anchor="middle">점선 anchor를 고친 결과가 실선 박스</text>
+
+<path d="M278 150 L322 150" fill="none" stroke="#1a2229" stroke-width="1.5" marker-end="url(#ink)"/>
+
+<!-- 2. feature map 위 3x3 창 -->
+<text x="440" y="28" font-size="14" font-weight="700" fill="#1a2229" text-anchor="middle">2. feature map 위 3x3 창</text>
+<rect x="336" y="72" width="208" height="156" fill="#1a2229" fill-opacity=".06" stroke="#1a2229" stroke-opacity=".9" stroke-width="1.2"/>
+<path d="M362 72V228M388 72V228M414 72V228M440 72V228M466 72V228M492 72V228M518 72V228M336 98H544M336 124H544M336 150H544M336 176H544M336 202H544" fill="none" stroke="#1a2229" stroke-opacity=".25" stroke-width="1"/>
+<rect x="414" y="124" width="78" height="78" fill="#d24a1f" fill-opacity=".15" stroke="#d24a1f" stroke-width="2"/>
+<rect x="440" y="150" width="26" height="26" fill="#d24a1f"/>
+<text x="440" y="274" font-size="12" fill="#1a2229" fill-opacity=".7" text-anchor="middle">칸 하나가 image의 한 자리(16 px 간격)</text>
+<text x="440" y="292" font-size="12" fill="#1a2229" fill-opacity=".7" text-anchor="middle">창을 모든 칸으로 옮기며 같은 계산</text>
+
+<path d="M552 150 L604 150" fill="none" stroke="#1a2229" stroke-width="1.5" marker-end="url(#ink)"/>
+
+<!-- 3. 두 가지 예측 -->
+<text x="750" y="28" font-size="14" font-weight="700" fill="#1a2229" text-anchor="middle">3. anchor마다 두 가지 예측</text>
+<rect x="612" y="123" width="100" height="54" rx="5" fill="#1a2229" fill-opacity=".08"/>
+<text x="662" y="146" font-size="13" font-weight="700" fill="#1a2229" text-anchor="middle">3x3 conv</text>
+<text x="662" y="165" font-size="12" fill="#1a2229" fill-opacity=".7" text-anchor="middle">512-d</text>
+<g fill="none" stroke="#1a2229" stroke-width="1.5" marker-end="url(#ink)">
+<path d="M714 140 L752 102"/><path d="M714 160 L752 198"/>
+</g>
+<rect x="756" y="72" width="134" height="58" rx="5" fill="#d24a1f" fill-opacity=".12" stroke="#d24a1f" stroke-width="1.2"/>
+<text x="823" y="96" font-size="13" font-weight="700" fill="#d24a1f" text-anchor="middle">cls (objectness)</text>
+<text x="823" y="116" font-size="12" fill="#1a2229" fill-opacity=".75" text-anchor="middle">물체, 배경 점수 18개</text>
+<rect x="756" y="170" width="134" height="58" rx="5" fill="#1a2229" fill-opacity=".08" stroke="#1a2229" stroke-opacity=".9" stroke-width="1.2"/>
+<text x="823" y="194" font-size="13" font-weight="700" fill="#1a2229" text-anchor="middle">reg</text>
+<text x="823" y="214" font-size="12" fill="#1a2229" fill-opacity=".75" text-anchor="middle">박스 보정값 36개</text>
+<text x="750" y="274" font-size="12" fill="#1a2229" fill-opacity=".7" text-anchor="middle">9개 x (물체, 배경) = 18</text>
+<text x="750" y="292" font-size="12" fill="#1a2229" fill-opacity=".7" text-anchor="middle">9개 x (x, y, 너비, 높이) = 36</text>
+
+<!-- 전체 흐름 -->
+<line x1="20" y1="316" x2="880" y2="316" stroke="#1a2229" stroke-opacity=".16"/>
+<rect x="20" y="334" width="90" height="48" rx="5" fill="none" stroke="#1a2229" stroke-opacity=".9" stroke-width="1.2"/>
+<text x="65" y="363" font-size="13" font-weight="700" fill="#1a2229" text-anchor="middle">image</text>
+<rect x="140" y="334" width="170" height="48" rx="5" fill="#1a2229" fill-opacity=".78"/>
+<text x="225" y="355" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">conv 층 (VGG-16)</text>
+<text x="225" y="373" font-size="11" fill="#fff" fill-opacity=".85" text-anchor="middle">image당 한 번만 계산</text>
+<rect x="340" y="334" width="120" height="48" rx="5" fill="#1a2229" fill-opacity=".08"/>
+<text x="400" y="363" font-size="13" font-weight="700" fill="#1a2229" text-anchor="middle">feature map</text>
+<rect x="490" y="334" width="160" height="48" rx="5" fill="#d24a1f" fill-opacity=".12" stroke="#d24a1f" stroke-width="1.2"/>
+<text x="570" y="355" font-size="13" font-weight="700" fill="#d24a1f" text-anchor="middle">RPN (약 10 ms)</text>
+<text x="570" y="373" font-size="11" fill="#1a2229" fill-opacity=".75" text-anchor="middle">proposal 300개</text>
+<rect x="680" y="334" width="200" height="48" rx="5" fill="none" stroke="#1a2229" stroke-opacity=".9" stroke-width="1.2"/>
+<text x="780" y="355" font-size="13" font-weight="700" fill="#1a2229" text-anchor="middle">Fast R-CNN 탐지 부분</text>
+<text x="780" y="373" font-size="11" fill="#1a2229" fill-opacity=".75" text-anchor="middle">RoI pooling, 종류와 박스</text>
+<g fill="none" stroke="#1a2229" stroke-width="1.5" marker-end="url(#ink)">
+<path d="M110 358 L136 358"/><path d="M310 358 L336 358"/><path d="M460 358 L486 358"/>
+</g>
+<path d="M650 358 L676 358" fill="none" stroke="#d24a1f" stroke-width="1.5" marker-end="url(#acc)"/>
+<path d="M400 382 L400 404 L780 404 L780 388" fill="none" stroke="#1a2229" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ink)"/>
+<text x="590" y="422" font-size="12" fill="#1a2229" fill-opacity=".7" text-anchor="middle">같은 feature map을 탐지 부분이 다시 씀</text>
+
+<text x="20" y="452" font-size="12" fill="#1a2229" fill-opacity=".6">anchor 9개, 10 ms는 영상과 논문의 값. 3x3 창, 512-d, 16 px 간격, 300개는 논문(VGG-16 기준)의 값이고 18과 36은 거기서 계산한 값이다.</text>
+<text x="20" y="470" font-size="12" fill="#1a2229" fill-opacity=".6">1의 anchor 크기와 실선 박스는 모양을 보이려고 줄여 그린 예시다.</text>
+</svg>

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 430" font-family="'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', system-ui, sans-serif">
+<defs><marker id="ink" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0L9 4L0 8z" fill="#1a2229"/></marker>
+<marker id="acc" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0L9 4L0 8z" fill="#d24a1f"/></marker></defs>
+
+<!-- 1. first frame -->
+<text x="80" y="28" font-size="14" font-weight="700" fill="#1a2229" text-anchor="middle">1. 첫 프레임</text>
+<rect x="30" y="56" width="100" height="74" rx="3" fill="#1a2229" fill-opacity=".06" stroke="#1a2229" stroke-opacity=".9" stroke-width="1.2"/>
+<path d="M30 112 L62 84 L84 100 L104 78 L130 104" fill="none" stroke="#1a2229" stroke-opacity=".5" stroke-width="1.2"/>
+<circle cx="106" cy="114" r="7" fill="#d24a1f"/>
+<text x="80" y="152" font-size="12" fill="#1a2229" fill-opacity=".7" text-anchor="middle">사진 한 장</text>
+<text x="80" y="170" font-size="12" fill="#d24a1f" text-anchor="middle">주황 = 움직이는 사람</text>
+
+<!-- 2. DiT + adapter + depth head -->
+<text x="268" y="28" font-size="14" font-weight="700" fill="#1a2229" text-anchor="middle">2. 깊이 예측</text>
+<rect x="188" y="46" width="160" height="56" rx="5" fill="#1a2229" fill-opacity=".08"/>
+<text x="268" y="70" font-size="13" font-weight="700" fill="#1a2229" text-anchor="middle">DiT (고정)</text>
+<text x="268" y="90" font-size="12" fill="#d24a1f" text-anchor="middle">+ 카메라 adapter</text>
+<rect x="208" y="118" width="120" height="30" rx="5" fill="none" stroke="#d24a1f" stroke-width="1.4"/>
+<text x="268" y="138" font-size="12" font-weight="700" fill="#d24a1f" text-anchor="middle">depth head</text>
+<path d="M268 102 L268 114" fill="none" stroke="#1a2229" stroke-width="1.5" marker-end="url(#ink)"/>
+<text x="268" y="170" font-size="12" fill="#1a2229" fill-opacity=".7" text-anchor="middle">adapter를 거친 feature에서</text>
+<text x="268" y="188" font-size="12" fill="#1a2229" fill-opacity=".7" text-anchor="middle">depth map을 꺼냄</text>
+
+<!-- 3. render -->
+<text x="470" y="28" font-size="14" font-weight="700" fill="#1a2229" text-anchor="middle">3. 궤적대로 렌더링</text>
+<rect x="400" y="50" width="76" height="56" rx="3" fill="#1a2229" fill-opacity=".06" stroke="#1a2229" stroke-opacity=".9" stroke-width="1.2"/>
+<rect x="430" y="64" width="76" height="56" rx="3" fill="#1a2229" fill-opacity=".06" stroke="#1a2229" stroke-opacity=".9" stroke-width="1.2"/>
+<rect x="460" y="78" width="76" height="56" rx="3" fill="#ffffff" fill-opacity="0" stroke="#1a2229" stroke-opacity=".9" stroke-width="1.2"/>
+<rect x="460" y="78" width="56" height="56" fill="#1a2229" fill-opacity=".14"/>
+<rect x="516" y="79" width="19" height="54" fill="none" stroke="#1a2229" stroke-opacity=".5" stroke-dasharray="3 3"/>
+<circle cx="500" cy="118" r="8" fill="none" stroke="#d24a1f" stroke-width="1.4" stroke-dasharray="3 2"/>
+<text x="470" y="160" font-size="12" fill="#1a2229" fill-opacity=".7" text-anchor="middle">깊이로 3D 점을 만들고</text>
+<text x="470" y="178" font-size="12" fill="#1a2229" fill-opacity=".7" text-anchor="middle">카메라마다 다시 찍음</text>
+<text x="470" y="196" font-size="12" fill="#1a2229" fill-opacity=".7" text-anchor="middle">점선 칸 = 새로 드러난 빈 곳</text>
+<text x="470" y="214" font-size="12" fill="#d24a1f" text-anchor="middle">사람은 지워서 빈 곳으로</text>
+
+<!-- 4. inpainting -> same DiT -->
+<text x="676" y="28" font-size="14" font-weight="700" fill="#1a2229" text-anchor="middle">4. 같은 DiT로 생성</text>
+<rect x="596" y="56" width="160" height="78" rx="5" fill="#1a2229" fill-opacity=".08"/>
+<text x="676" y="82" font-size="13" font-weight="700" fill="#1a2229" text-anchor="middle">DiT (고정)</text>
+<text x="676" y="100" font-size="12" fill="#d24a1f" text-anchor="middle">+ 카메라 adapter</text>
+<text x="676" y="120" font-size="12" fill="#1a2229" fill-opacity=".7" text-anchor="middle">inpainting 입력으로 받음</text>
+<text x="676" y="160" font-size="12" fill="#1a2229" fill-opacity=".7" text-anchor="middle">빈 곳을 채우고</text>
+<text x="676" y="178" font-size="12" fill="#1a2229" fill-opacity=".7" text-anchor="middle">사람의 움직임을 만듦</text>
+
+<!-- 5. video -->
+<text x="850" y="28" font-size="14" font-weight="700" fill="#1a2229" text-anchor="middle">5. 영상</text>
+<rect x="808" y="60" width="72" height="54" rx="3" fill="#1a2229" fill-opacity=".78"/>
+<circle cx="858" cy="100" r="6" fill="#d24a1f"/>
+<text x="844" y="140" font-size="12" fill="#1a2229" fill-opacity=".7" text-anchor="middle">카메라는 궤적대로</text>
+<text x="844" y="158" font-size="12" fill="#1a2229" fill-opacity=".7" text-anchor="middle">사람은 계속 걸음</text>
+
+<!-- forward arrows -->
+<g fill="none" stroke="#1a2229" stroke-width="1.5" marker-end="url(#ink)">
+<path d="M134 92 L182 76"/>
+<path d="M332 133 L394 100"/>
+<path d="M540 100 L590 96"/>
+<path d="M760 92 L802 88"/>
+</g>
+<text x="565" y="86" font-size="11" fill="#1a2229" fill-opacity=".6" text-anchor="middle">+ mask</text>
+
+<!-- same model loop -->
+<path d="M676 228 L676 246 L268 246 L268 200" fill="none" stroke="#d24a1f" stroke-width="1.4" stroke-dasharray="5 4"/>
+<path d="M676 190 L676 226" fill="none" stroke="#d24a1f" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="472" y="266" font-size="12" fill="#d24a1f" text-anchor="middle">깊이를 만드는 모델과 렌더링한 조건을 받는 모델이 같음 (외부 depth 모델 없음)</text>
+
+<!-- training box -->
+<rect x="20" y="288" width="880" height="84" rx="5" fill="#d24a1f" fill-opacity=".06" stroke="#d24a1f" stroke-opacity=".5" stroke-width="1"/>
+<text x="36" y="312" font-size="13" font-weight="700" fill="#d24a1f">학습 때의 깊이 맞추기</text>
+<text x="36" y="334" font-size="12" fill="#1a2229" fill-opacity=".8">예측한 깊이와 학습 영상에 적힌 실제 카메라로 첫 프레임 px를 나중 프레임 시점으로 옮겨 보고, 실제 프레임과 맞는지 비교(photometric loss).</text>
+<text x="36" y="354" font-size="12" fill="#1a2229" fill-opacity=".8">카메라 이동 거리가 궤적 단위로 적혀 있으니 맞는 깊이도 그 단위 하나뿐. 이 loss가 depth head와 카메라 adapter를 함께 학습시킴.</text>
+
+<line x1="20" y1="390" x2="900" y2="390" stroke="#1a2229" stroke-opacity=".16"/>
+<text x="20" y="410" font-size="12" fill="#1a2229" fill-opacity=".6">2번과 4번은 같은 모델(Wan2.1-Fun-14B-InP)이고, 학습하는 것은 카메라 adapter와 depth head뿐이다. 사람과 산 모양은 예시 그림이다.</text>
+</svg>

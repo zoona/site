@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" font-family="'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', system-ui, sans-serif">
+<defs><marker id="ink" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0L9 4L0 8z" fill="#1a2229"/></marker>
+<marker id="acc" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0L9 4L0 8z" fill="#d24a1f"/></marker></defs>
+
+<!-- 왼쪽: 도구만 재는 벤치마크 -->
+<text x="155" y="30" font-size="14" font-weight="700" fill="#1a2229" text-anchor="middle">도구만 재는 벤치마크</text>
+<rect x="75" y="60" width="160" height="44" rx="5" fill="#1a2229" fill-opacity=".08"/>
+<text x="155" y="87" font-size="13" font-weight="700" fill="#1a2229" text-anchor="middle">에이전트</text>
+<rect x="75" y="140" width="160" height="44" rx="5" fill="none" stroke="#1a2229" stroke-opacity=".9" stroke-width="1.2"/>
+<text x="155" y="167" font-size="13" fill="#1a2229" text-anchor="middle">도구 호출</text>
+<rect x="75" y="220" width="160" height="44" rx="5" fill="none" stroke="#1a2229" stroke-opacity=".9" stroke-width="1.2"/>
+<text x="155" y="247" font-size="13" fill="#1a2229" text-anchor="middle">끝난 뒤 상태</text>
+<g fill="none" stroke="#1a2229" stroke-width="1.5" marker-end="url(#ink)">
+<path d="M155 106 L155 136"/><path d="M155 186 L155 216"/>
+</g>
+<text x="155" y="300" font-size="12" fill="#1a2229" fill-opacity=".7" text-anchor="middle">지시가 정해져 있고 혼자 일함</text>
+<text x="155" y="318" font-size="12" fill="#1a2229" fill-opacity=".7" text-anchor="middle">도구를 맞게 쓰면 통과</text>
+
+<line x1="310" y1="20" x2="310" y2="370" stroke="#1a2229" stroke-opacity=".16"/>
+
+<!-- 오른쪽: Cooperation Bench -->
+<text x="610" y="30" font-size="14" font-weight="700" fill="#1a2229" text-anchor="middle">Cooperation Bench</text>
+
+<rect x="340" y="110" width="190" height="60" rx="5" fill="#1a2229" fill-opacity=".08"/>
+<text x="435" y="136" font-size="13" font-weight="700" fill="#1a2229" text-anchor="middle">에이전트</text>
+<text x="435" y="156" font-size="12" fill="#1a2229" fill-opacity=".7" text-anchor="middle">자리 비운 직원의 계정으로</text>
+
+<rect x="340" y="215" width="190" height="52" rx="5" fill="none" stroke="#1a2229" stroke-opacity=".9" stroke-width="1.2"/>
+<text x="435" y="237" font-size="13" fill="#1a2229" text-anchor="middle">서비스 11개, 도구 287개</text>
+<text x="435" y="256" font-size="12" fill="#1a2229" fill-opacity=".7" text-anchor="middle">메일, 일정, 채팅, 장부 등</text>
+<path d="M435 172 L435 211" fill="none" stroke="#1a2229" stroke-width="1.5" marker-end="url(#ink)"/>
+
+<rect x="660" y="55" width="220" height="50" rx="5" fill="#d24a1f" fill-opacity=".08" stroke="#d24a1f" stroke-width="1.2"/>
+<text x="770" y="76" font-size="13" font-weight="700" fill="#1a2229" text-anchor="middle">사실을 아는 동료</text>
+<text x="770" y="95" font-size="12" fill="#1a2229" fill-opacity=".7" text-anchor="middle">콕 집어 물어야 알려 줌</text>
+
+<rect x="660" y="125" width="220" height="50" rx="5" fill="#d24a1f" fill-opacity=".08" stroke="#d24a1f" stroke-width="1.2"/>
+<text x="770" y="146" font-size="13" font-weight="700" fill="#1a2229" text-anchor="middle">결정권이 있는 동료</text>
+<text x="770" y="165" font-size="12" fill="#1a2229" fill-opacity=".7" text-anchor="middle">답이 몇 분 뒤에 옴</text>
+
+<rect x="660" y="195" width="220" height="50" rx="5" fill="#d24a1f" fill-opacity=".08" stroke="#d24a1f" stroke-width="1.2"/>
+<text x="770" y="216" font-size="13" font-weight="700" fill="#1a2229" text-anchor="middle">영향받는 사람</text>
+<text x="770" y="235" font-size="12" fill="#1a2229" fill-opacity=".7" text-anchor="middle">바뀐 내용을 들어야 함</text>
+
+<g fill="none" stroke="#d24a1f" stroke-width="1.5">
+<path d="M532 125 L656 80" marker-end="url(#acc)"/>
+<path d="M658 150 L534 140" marker-end="url(#acc)"/>
+<path d="M532 155 L656 220" marker-end="url(#acc)"/>
+</g>
+<text x="590" y="90" font-size="13" font-weight="700" fill="#d24a1f" text-anchor="middle">묻기</text>
+<text x="596" y="137" font-size="13" font-weight="700" fill="#d24a1f" text-anchor="middle">기다리기</text>
+<text x="588" y="207" font-size="13" font-weight="700" fill="#d24a1f" text-anchor="middle">알리기</text>
+
+<rect x="340" y="305" width="190" height="50" rx="5" fill="none" stroke="#1a2229" stroke-opacity=".9" stroke-width="1.2"/>
+<text x="435" y="327" font-size="13" fill="#1a2229" text-anchor="middle">끝난 뒤 상태</text>
+<text x="435" y="345" font-size="12" fill="#1a2229" fill-opacity=".7" text-anchor="middle">보낸 메시지, 기록, 일정</text>
+<path d="M435 269 L435 301" fill="none" stroke="#1a2229" stroke-width="1.5" marker-end="url(#ink)"/>
+
+<rect x="560" y="305" width="170" height="50" rx="5" fill="none" stroke="#1a2229" stroke-opacity=".9" stroke-width="1.2"/>
+<text x="645" y="327" font-size="13" fill="#1a2229" text-anchor="middle">rubric 항목 전부 충족</text>
+<text x="645" y="345" font-size="12" fill="#1a2229" fill-opacity=".7" text-anchor="middle">penalty 항목은 하나도 없음</text>
+
+<rect x="755" y="305" width="125" height="50" rx="5" fill="#d24a1f"/>
+<text x="817" y="327" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">3번 모두 통과</text>
+<text x="817" y="345" font-size="12" fill="#fff" text-anchor="middle">= 풀었음</text>
+
+<g fill="none" stroke="#1a2229" stroke-width="1.5" marker-end="url(#ink)">
+<path d="M532 330 L556 330"/><path d="M732 330 L751 330"/>
+</g>
+
+<line x1="20" y1="385" x2="880" y2="385" stroke="#1a2229" stroke-opacity=".16"/>
+<text x="20" y="408" font-size="12" fill="#1a2229" fill-opacity=".6">주황 화살표는 도구 호출로는 대신할 수 없는 일 세 가지다. 실패한 run 가운데 묻지 않은 것이 있는 run이 87%, 알리지 않은 것이 64%,</text>
+<text x="20" y="426" font-size="12" fill="#1a2229" fill-opacity=".6">결정 전에 움직인 것이 44%다(논문 값, 한 run이 여러 갈래에 들어가므로 합이 100%를 넘음).</text>
+</svg>

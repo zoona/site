@@ -1,7 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://zoona.com/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://zoona.com/ai/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://zoona.com/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://zoona.com/ai/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://zoona.com/ai/refivu-papers/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://zoona.com/ai/xgboost/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://zoona.com/ai/vgg/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://zoona.com/ai/faster-rcnn/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://zoona.com/ai/gpt3/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://zoona.com/ai/clip/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://zoona.com/ai/videosrc/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://zoona.com/ai/llm-secret-leak/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://zoona.com/ai/memctrl/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://zoona.com/ai/harness-tax/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://zoona.com/ai/cooperation-bench/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://zoona.com/ai/owasp/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://zoona.com/ai/cisa-aof/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://zoona.com/ai/ai-attacks/</loc><lastmod>2026-12-15</lastmod></url>

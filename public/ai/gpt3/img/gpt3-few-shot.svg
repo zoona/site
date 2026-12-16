@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 372" font-family="'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', system-ui, sans-serif">
+
+<text x="20" y="28" font-size="14" font-weight="700" fill="#1a2229">1. 모델에 넣는 글 (few-shot)</text>
+
+<rect x="20" y="48" width="250" height="30" rx="3" fill="#1a2229" fill-opacity=".06" stroke="#1a2229" stroke-opacity=".9" stroke-width="1.2"/>
+<text x="32" y="68" font-size="13" fill="#1a2229">과제 설명: 영어를 프랑스어로</text>
+
+<rect x="20" y="88" width="250" height="30" rx="3" fill="none" stroke="#1a2229" stroke-opacity=".9" stroke-width="1.2"/>
+<text x="32" y="108" font-size="13" fill="#1a2229">예시 1: cat =&gt; chat</text>
+<rect x="20" y="124" width="250" height="30" rx="3" fill="none" stroke="#1a2229" stroke-opacity=".9" stroke-width="1.2"/>
+<text x="32" y="144" font-size="13" fill="#1a2229">예시 2: dog =&gt; chien</text>
+<text x="145" y="172" font-size="14" fill="#1a2229" fill-opacity=".7" text-anchor="middle">…</text>
+<rect x="20" y="182" width="250" height="30" rx="3" fill="none" stroke="#1a2229" stroke-opacity=".9" stroke-width="1.2"/>
+<text x="32" y="202" font-size="13" fill="#1a2229">예시 K: house =&gt; maison</text>
+
+<rect x="20" y="222" width="250" height="30" rx="3" fill="#1a2229" fill-opacity=".78"/>
+<text x="32" y="242" font-size="13" font-weight="700" fill="#fff">질문: bread =&gt;</text>
+<rect x="20" y="262" width="250" height="30" rx="3" fill="#d24a1f"/>
+<text x="32" y="282" font-size="13" font-weight="700" fill="#fff">모델이 이어 씀: pain</text>
+
+<g fill="none" stroke="#1a2229" stroke-opacity=".6" stroke-width="1.2">
+<path d="M282 88 H290 V212 H282"/>
+</g>
+<text x="298" y="138" font-size="12" fill="#1a2229" fill-opacity=".8">few-shot</text>
+<text x="298" y="155" font-size="12" fill="#1a2229" fill-opacity=".7">K는 보통 10~100</text>
+<text x="298" y="172" font-size="12" fill="#1a2229" fill-opacity=".7">one-shot은 1개</text>
+<text x="298" y="189" font-size="12" fill="#1a2229" fill-opacity=".7">zero-shot은 0개</text>
+<text x="298" y="250" font-size="12" fill="#d24a1f">가중치는 그대로,</text>
+<text x="298" y="267" font-size="12" fill="#d24a1f">글만 바꿈</text>
+
+<line x1="420" y1="20" x2="420" y2="300" stroke="#1a2229" stroke-opacity=".16"/>
+
+<text x="450" y="28" font-size="14" font-weight="700" fill="#1a2229">2. Winogrande 정확도와 모델 크기</text>
+
+<g stroke="#1a2229" stroke-opacity=".12" stroke-width="1">
+<line x1="500" y1="250" x2="870" y2="250"/><line x1="500" y1="198.6" x2="870" y2="198.6"/>
+<line x1="500" y1="147.1" x2="870" y2="147.1"/><line x1="500" y1="95.7" x2="870" y2="95.7"/>
+</g>
+<g font-size="11" fill="#1a2229" fill-opacity=".6" text-anchor="end">
+<text x="492" y="254">50%</text><text x="492" y="202.6">60%</text><text x="492" y="151.1">70%</text><text x="492" y="99.7">80%</text>
+</g>
+
+<line x1="500" y1="72" x2="870" y2="72" stroke="#1a2229" stroke-opacity=".45" stroke-width="1" stroke-dasharray="2 4"/>
+<text x="500" y="66" font-size="11" fill="#1a2229" fill-opacity=".6">fine-tuned 최고 기록 84.6</text>
+<line x1="500" y1="100.9" x2="870" y2="100.9" stroke="#1a2229" stroke-opacity=".7" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="500" y="89" font-size="11" fill="#1a2229" fill-opacity=".8">fine-tuned RoBERTa 79</text>
+
+<polyline fill="none" stroke="#1a2229" stroke-width="2" points="510,239.7 558,239.2 606,211.9 654,205.3 702,186.7 750,175.4 798,157.9 846,146.1"/>
+<polyline fill="none" stroke="#d24a1f" stroke-width="2.4" points="510,243.3 558,236.6 606,211.4 654,203.2 702,185.2 750,160.5 798,147.1 846,107.5"/>
+<g fill="#1a2229"><circle cx="846" cy="146.1" r="3.5"/></g>
+<g fill="#d24a1f"><circle cx="846" cy="107.5" r="4"/></g>
+<text x="790" y="118" font-size="12" font-weight="700" fill="#d24a1f" text-anchor="end">few-shot 77.7</text>
+<text x="846" y="191" font-size="12" font-weight="700" fill="#1a2229" text-anchor="end">zero-shot 70.2</text>
+
+<g font-size="11" fill="#1a2229" fill-opacity=".7" text-anchor="middle">
+<text x="510" y="270">125M</text><text x="558" y="270">350M</text><text x="606" y="270">760M</text><text x="654" y="270">1.3B</text>
+<text x="702" y="270">2.7B</text><text x="750" y="270">6.7B</text><text x="798" y="270">13B</text>
+<text x="846" y="270" font-weight="700" fill-opacity="1">175B</text>
+</g>
+<text x="685" y="292" font-size="12" fill="#1a2229" fill-opacity=".7" text-anchor="middle">모델 parameter 수 (GPT-3 8가지 크기)</text>
+
+<line x1="20" y1="314" x2="880" y2="314" stroke="#1a2229" stroke-opacity=".16"/>
+<text x="20" y="336" font-size="12" fill="#1a2229" fill-opacity=".6">왼쪽 번역 예시는 형식을 보이려고 만든 것이다. 오른쪽 수치는 논문 Table 3.5와 부록 H의 Winogrande dev 정확도(%)이고 one-shot은 뺐다.</text>
+<text x="20" y="354" font-size="12" fill="#1a2229" fill-opacity=".6">가로 간격은 크기 순서만 나타낸다. 가장 큰 모델에서 두 선의 차이가 가장 크다.</text>
+</svg>

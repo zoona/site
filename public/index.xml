@@ -5,7 +5,84 @@
   <link>https://zoona.com/</link>
   <description>AI로 일하고 드론을 날립니다. 찍은 영상과 사진, 만든 음악, 다녀온 곳, 본 영화를 적어 둡니다.</description>
   <language>ko</language>
-  <lastBuildDate>Wed, 16 Dec 2026 00:00:00 +0900</lastBuildDate>
+  <lastBuildDate>Thu, 17 Dec 2026 00:00:00 +0900</lastBuildDate>
+  <item>
+    <title>Refivu 논문 해설 모음</title>
+    <link>https://zoona.com/ai/refivu-papers/</link>
+    <guid isPermaLink="true">https://zoona.com/ai/refivu-papers/</guid>
+    <pubDate>Thu, 17 Dec 2026 00:00:00 +0900</pubDate>
+    <description>Refivu 계정 논문 릴스 해설 11편의 분야와 읽는 순서</description>
+  </item>
+  <item>
+    <title>XGBoost: 큰 데이터용 트리 부스팅 시스템</title>
+    <link>https://zoona.com/ai/xgboost/</link>
+    <guid isPermaLink="true">https://zoona.com/ai/xgboost/</guid>
+    <pubDate>Thu, 17 Dec 2026 00:00:00 +0900</pubDate>
+    <description>gradient boosting을 큰 데이터에서 빠르게 돌리는 XGBoost의 분할점 찾기와 데이터 배치</description>
+  </item>
+  <item>
+    <title>VGG: 작은 필터를 깊게 쌓은 CNN</title>
+    <link>https://zoona.com/ai/vgg/</link>
+    <guid isPermaLink="true">https://zoona.com/ai/vgg/</guid>
+    <pubDate>Thu, 17 Dec 2026 00:00:00 +0900</pubDate>
+    <description>3x3 필터만 깊게 쌓은 CNN이 큰 필터보다 정확한 이유와 receptive field</description>
+  </item>
+  <item>
+    <title>Faster R-CNN과 Region Proposal Network</title>
+    <link>https://zoona.com/ai/faster-rcnn/</link>
+    <guid isPermaLink="true">https://zoona.com/ai/faster-rcnn/</guid>
+    <pubDate>Thu, 17 Dec 2026 00:00:00 +0900</pubDate>
+    <description>물체 후보 영역을 CNN이 직접 뽑는 Region Proposal Network와 anchor</description>
+  </item>
+  <item>
+    <title>GPT-3와 few-shot 학습</title>
+    <link>https://zoona.com/ai/gpt3/</link>
+    <guid isPermaLink="true">https://zoona.com/ai/gpt3/</guid>
+    <pubDate>Thu, 17 Dec 2026 00:00:00 +0900</pubDate>
+    <description>모델을 키우면 예시 몇 개만으로 새 과제를 하는 few-shot 학습</description>
+  </item>
+  <item>
+    <title>CLIP, 사진과 캡션으로 배운 이미지 분류</title>
+    <link>https://zoona.com/ai/clip/</link>
+    <guid isPermaLink="true">https://zoona.com/ai/clip/</guid>
+    <pubDate>Thu, 17 Dec 2026 00:00:00 +0900</pubDate>
+    <description>사진과 캡션 짝 맞히기로 학습해 레이블 없이 분류하는 CLIP과 zero-shot</description>
+  </item>
+  <item>
+    <title>VideoSRC, 영상 생성 모델이 스스로 만든 깊이로 카메라 움직이기</title>
+    <link>https://zoona.com/ai/videosrc/</link>
+    <guid isPermaLink="true">https://zoona.com/ai/videosrc/</guid>
+    <pubDate>Thu, 17 Dec 2026 00:00:00 +0900</pubDate>
+    <description>영상 생성 모델이 스스로 추정한 깊이로 카메라 경로를 따라가는 방법</description>
+  </item>
+  <item>
+    <title>상관없는 답으로 새는 비밀 (subliminal leakage)</title>
+    <link>https://zoona.com/ai/llm-secret-leak/</link>
+    <guid isPermaLink="true">https://zoona.com/ai/llm-secret-leak/</guid>
+    <pubDate>Thu, 17 Dec 2026 00:00:00 +0900</pubDate>
+    <description>prompt 속 비밀이 상관없는 답의 token 확률에 남기는 흔적</description>
+  </item>
+  <item>
+    <title>MemCtrl, 에이전트 메모리의 잊기 요청</title>
+    <link>https://zoona.com/ai/memctrl/</link>
+    <guid isPermaLink="true">https://zoona.com/ai/memctrl/</guid>
+    <pubDate>Thu, 17 Dec 2026 00:00:00 +0900</pubDate>
+    <description>에이전트 메모리가 잊어 달라는 요청을 지키는지 재는 방법과 결과</description>
+  </item>
+  <item>
+    <title>HarnessTax, 코딩 에이전트 harness가 만드는 비용 차이</title>
+    <link>https://zoona.com/ai/harness-tax/</link>
+    <guid isPermaLink="true">https://zoona.com/ai/harness-tax/</guid>
+    <pubDate>Thu, 17 Dec 2026 00:00:00 +0900</pubDate>
+    <description>같은 모델이라도 코딩 에이전트 harness에 따라 달라지는 비용</description>
+  </item>
+  <item>
+    <title>Cooperation Bench</title>
+    <link>https://zoona.com/ai/cooperation-bench/</link>
+    <guid isPermaLink="true">https://zoona.com/ai/cooperation-bench/</guid>
+    <pubDate>Thu, 17 Dec 2026 00:00:00 +0900</pubDate>
+    <description>에이전트가 동료에게 묻고 기다리고 알리는 일을 얼마나 해내는지 재는 벤치마크</description>
+  </item>
   <item>
     <title>OWASP와 Top 10 목록</title>
     <link>https://zoona.com/ai/owasp/</link>

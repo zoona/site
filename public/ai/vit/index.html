@@ -53,6 +53,7 @@
         <div class="rail-inner">
           <dl class="meta">
             <dt>날짜</dt><dd><time class="num" datetime="2026-12-14">2026.12.14</time></dd>
+            <dt>고침</dt><dd><time class="num" datetime="2026-12-17">2026.12.17</time> <span class="ver">1판</span></dd>
           </dl>
           <nav class="toc" aria-label="이 글의 절">
             <h2>차례</h2>
@@ -96,17 +97,24 @@
 <table>
 <thead><tr><th scope="col">시각</th><th scope="col">내용</th></tr></thead>
 <tbody>
-<tr><td>0:00</td><td>주장: CNN 없이도 분류 가능, 대신 데이터가 많아야 함</td></tr>
-<tr><td>0:20</td><td>image를 patch로 자르고 vector로 바꿈</td></tr>
-<tr><td>0:31</td><td>position embedding과 class token</td></tr>
-<tr><td>0:40</td><td>Transformer encoder에 거의 그대로 넣음, convolution 없음</td></tr>
-<tr><td>0:48</td><td>inductive bias가 없어 공간 관계를 처음부터 배움</td></tr>
-<tr><td>0:58</td><td>ImageNet만으로는 ResNet보다 낮음</td></tr>
-<tr><td>1:05</td><td>JFT-300M으로 사전학습하면 뒤집힘, 88.55%</td></tr>
+<tr><td>0:00</td><td>주장: CNN 없이도 image를 조각내 단어처럼 넣으면 표준 Transformer가 분류함. 대신 inductive bias가 없어 데이터가 많아야 함</td></tr>
+<tr><td>0:15</td><td>논문이 내놓은 Vision Transformer(ViT) 소개</td></tr>
+<tr><td>0:19</td><td>image를 16x16 px 같은 고정 크기 patch로 자름. patch 하나가 단어 하나 역할</td></tr>
+<tr><td>0:27</td><td>patch마다 펼쳐서 vector 하나로 바꿈</td></tr>
+<tr><td>0:30</td><td>position embedding을 더해 이어 붙임</td></tr>
+<tr><td>0:34</td><td>맨 앞에 BERT처럼 class token을 붙이고, 그 마지막 출력으로 분류</td></tr>
+<tr><td>0:41</td><td>NLP에서 쓰던 Transformer encoder에 거의 그대로 넣음. convolution은 없음</td></tr>
+<tr><td>0:48</td><td>그래서 inductive bias도 거의 없음. 예로 locality</td></tr>
+<tr><td>0:55</td><td>patch 사이 공간 관계를 처음부터 스스로 배워야 함</td></tr>
+<tr><td>0:58</td><td>ImageNet 정도 데이터로만 학습하면 같은 크기 ResNet보다 몇 %p 낮음</td></tr>
+<tr><td>1:06</td><td>JFT-300M으로 사전학습하면 뒤집힘</td></tr>
+<tr><td>1:12</td><td>가장 큰 ViT가 ImageNet 88.55%로 CNN 계열 최신 모델보다 높음</td></tr>
+<tr><td>1:19</td><td>결론: convolution이 구조로 해 주던 일을 큰 데이터가 대신함</td></tr>
+<tr><td>1:23</td><td>정리: image도 patch로 자르면 언어용 Transformer로 그대로 분류할 수 있음</td></tr>
 </tbody>
 </table>
 </div>
-<p>0:20 이후 시각은 30초 단위 대본에서 문장 위치로 어림한 값이다.</p>
+<p>시각은 한국어 받아쓰기의 문장별 시작 시각이다.</p>
 <h2 id="image를-token으로-바꾸는-단계">image를 token으로 바꾸는 단계</h2>
 <p>Transformer는 token이 줄지어 들어오는 입력을 받는다. 문장은 단어가 token이다. image는 px가 token이 되면 너무 많다. 224x224 image는 px가 5만 개가 넘고, attention은 모든 token 쌍을 계산하므로 비용이 token 수의 제곱으로 는다.</p>
 <p>그래서 image를 16x16 px 조각으로 자른다. 이 조각이 patch다. 224x224 image라면 token이 5만 개에서 196개로 준다. patch 하나가 단어 하나 역할을 한다. 논문 제목의 &quot;16x16 Words&quot;가 이 뜻이다.</p>
@@ -115,7 +123,7 @@
 <p>attention은 token이 놓인 순서를 보지 않는다. patch를 어떤 순서로 넣어도 계산이 같다. 그대로 두면 모델은 각 patch가 image의 어디에 있던 조각인지 알 수 없다. 그래서 patch vector마다 &quot;몇 번째 자리&quot;를 나타내는 vector를 더한다. 이것이 position embedding이다.</p>
 <p>ViT의 position embedding은 사람이 정한 값이 아니라 학습되는 값이다. 처음에는 3번 자리와 4번 자리가 이웃이라는 정보도 없다. 어느 자리끼리 가까운지를 데이터에서 배운다.</p>
 <h2 id="class-token">class token</h2>
-<p>patch들 맨 앞에 patch가 아닌 token을 하나 더 붙인다. 이것이 class token이고 BERT에서 가져온 방식이다. 대본의 &quot;butt처럼&quot;은 &quot;BERT처럼&quot;을 잘못 받아쓴 것이다.</p>
+<p>patch들 맨 앞에 patch가 아닌 token을 하나 더 붙인다. 이것이 class token이고 BERT에서 가져온 방식이다. 대본의 &quot;버트처럼&quot;이 BERT다.</p>
 <p>class token은 image의 어느 부분도 아니다. encoder의 층을 지나면서 attention으로 모든 patch의 정보를 모은다. 마지막 층에서 이 자리의 출력 하나만 꺼내 분류기(vector를 받아 라벨별 점수를 내는 마지막 층)에 넣고 image가 무엇인지 맞힌다.</p>
 <h2 id="transformer-encoder">Transformer encoder</h2>
 <p>Transformer에는 encoder와 decoder가 있다. decoder는 다음 token을 하나씩 만들어 내는 쪽이고 GPT가 이 구조다. encoder는 입력 전체를 한 번에 읽고 token마다 문맥이 반영된 vector를 내놓는다. 분류는 만들어 낼 것이 없으니 encoder만 쓴다.</p>
@@ -131,7 +139,7 @@
 <li><strong>translation equivariance.</strong> 물체가 image 안에서 옮겨 가면, 필터가 찾아낸 특징의 위치도 그만큼 옮겨 갈 뿐 특징 자체는 달라지지 않는다. 같은 필터를 모든 위치에 쓰는 것이 이 가정이다. 영상에는 안 나오고 논문에 같이 나온다.</li>
 </ul>
 <p>가정이 맞으면 적은 데이터로도 잘 배운다. 배울 필요가 없는 것을 구조가 이미 알고 있기 때문이다.</p>
-<p>ViT에는 이 가정이 거의 없다. 첫 층부터 모든 patch가 서로를 본다. 어느 patch가 이웃인지, 가까운 것이 더 중요한지를 전부 데이터에서 배워야 한다. 대본의 &quot;patch 길이의 공간관계&quot;는 &quot;patch끼리의 공간 관계&quot;를 잘못 받아쓴 것으로 보인다.</p>
+<p>ViT에는 이 가정이 거의 없다. 첫 층부터 모든 patch가 서로를 본다. 어느 patch가 이웃인지, 가까운 것이 더 중요한지를 전부 데이터에서 배워야 한다. 대본의 &quot;패치 길이의 공간관계&quot;는 &quot;patch끼리의 공간 관계&quot;를 잘못 받아쓴 것으로 보인다.</p>
 <h2 id="사전학습과-데이터-크기">사전학습과 데이터 크기</h2>
 <p>사전학습(pre-training)은 큰 데이터로 먼저 학습해 두는 것이다. 그 뒤 풀려는 문제의 데이터로 조금 더 학습한다. 이 둘째 단계가 fine-tuning이다.</p>
 <div class="table" tabindex="0" role="region" aria-label="사전학습과 데이터 크기 표">
@@ -146,7 +154,7 @@
 <p>image 수는 논문에 적힌 값이다.</p>
 <p>영상의 88.55%는 가장 큰 모델(ViT-H/14)을 JFT-300M으로 사전학습하고 ImageNet으로 fine-tuning한 뒤 잰 ImageNet 정확도다. 논문 표에서 비교 대상인 CNN 계열 모델 둘은 87.54%(BiT-L)와 88.4~88.5%(Noisy Student)다. 차이는 크지 않다.</p>
 <p>&quot;몇 퍼센트 포인트&quot;는 정확도 수치의 차이를 말한다. 80%와 77%의 차이가 3 %p다.</p>
-<p>영상의 결론은 &quot;convolution이 구조로 해 주던 일을 큰 데이터가 대신했다&quot;이다. 가정을 구조에 넣어 두지 않아도, 데이터가 충분하면 모델이 그 관계를 데이터에서 배워 같은 수준의 정확도를 낸다는 뜻이다. ImageNet 130만 장은 그 관계까지 배우기에 부족했고 JFT-300M은 충분했다는 것이 영상의 설명이다. 데이터가 많을 때 왜 ViT가 CNN보다 오히려 높아지는지는 영상이 말하지 않는다.</p>
+<p>영상의 결론은 &quot;convolution이 구조로 해 주던 일을 큰 데이터가 대신했다&quot;이다. 가정을 구조에 넣어 두지 않아도, 데이터가 충분하면 모델이 그 관계를 데이터에서 배워 같은 수준의 정확도를 낸다는 뜻이다. ImageNet 정도 데이터로는 그 관계까지 배우기에 부족했고 JFT-300M은 충분했다는 것이 영상의 설명이다. 130만 장, 3억 300만 장이라는 크기는 영상에 나오지 않고 논문 값이다. 데이터가 많을 때 왜 ViT가 CNN보다 오히려 높아지는지는 영상이 말하지 않는다.</p>
 <h2 id="영상에-없는-내용">영상에 없는 내용</h2>
 <p>논문 원문에서 확인한 것이다.</p>
 <ul>
@@ -167,11 +175,15 @@
 </ol>
 <h2 id="이-글에-대해">이 글에 대해</h2>
 <ul>
-<li>원본: &quot;Refivu 논문 해설&quot; 계정의 <a href="https://www.instagram.com/reels/Dg4dGhlty5E/" rel="noopener">2026-12-13 릴스</a>, 1분 30초. 게시글에 따르면 AI가 논문을 정리해 만든 영상</li>
+<li>원본: &quot;Refivu 논문 해설&quot; 계정의 <a href="https://www.instagram.com/reel/Dg4dGhlty5E/" rel="noopener">2026-12-13 릴스</a>, 1분 30초. 게시글에 따르면 AI가 논문을 정리해 만든 영상</li>
 <li>논문: &quot;An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale&quot;(arXiv:2010.11929)</li>
-<li>근거: 음성을 받아쓴 대본과 게시글 설명. 영상 화면은 보지 않음. 수치는 논문 원문과 대조</li>
+<li>근거: 한국어 음성 받아쓰기 대본(mlx-whisper)과 게시글 설명. 영상 화면은 보지 않음. 수치는 논문 원문과 대조</li>
 <li>구성: 영상이 설명 없이 지나간 용어를 절마다 하나씩 풀이. 풀이에는 영상에 없는 설명이 들어 있음</li>
 <li>관련 글: Transformer, attention, MLP, embedding(단어를 숫자 목록으로 바꾼 것), encoder와 decoder는 <a href="/ai/transformer/">트랜스포머 동작 원리</a></li>
+</ul>
+<h3 id="고친-기록">고친 기록</h3>
+<ul>
+<li>1판, 2026-12-17: 한국어 대본으로 영상 구간과 영상 내용 대조. 영상 구간 시각을 문장별 시각으로 바꾸고, 영어 받아쓰기 기준이던 대본 인용 두 곳을 한국어 대본에 맞춤</li>
 </ul>
       </div>
     </div>
@@ -185,6 +197,17 @@
   <section class="more grid" aria-labelledby="h-more">
     <h2 id="h-more">AI의 다른 글</h2>
     <ol>
+      <li><a href="/ai/refivu-papers/"><time class="num" datetime="2026-12-17">2026.12.17</time><span class="t">Refivu 논문 해설 모음</span><span class="k">모음</span></a></li>
+      <li><a href="/ai/xgboost/"><time class="num" datetime="2026-12-17">2026.12.17</time><span class="t">XGBoost: 큰 데이터용 트리 부스팅 시스템</span><span class="k">논문 해설</span></a></li>
+      <li><a href="/ai/vgg/"><time class="num" datetime="2026-12-17">2026.12.17</time><span class="t">VGG: 작은 필터를 깊게 쌓은 CNN</span><span class="k">논문 해설</span></a></li>
+      <li><a href="/ai/faster-rcnn/"><time class="num" datetime="2026-12-17">2026.12.17</time><span class="t">Faster R-CNN과 Region Proposal Network</span><span class="k">논문 해설</span></a></li>
+      <li><a href="/ai/gpt3/"><time class="num" datetime="2026-12-17">2026.12.17</time><span class="t">GPT-3와 few-shot 학습</span><span class="k">논문 해설</span></a></li>
+      <li><a href="/ai/clip/"><time class="num" datetime="2026-12-17">2026.12.17</time><span class="t">CLIP, 사진과 캡션으로 배운 이미지 분류</span><span class="k">논문 해설</span></a></li>
+      <li><a href="/ai/videosrc/"><time class="num" datetime="2026-12-17">2026.12.17</time><span class="t">VideoSRC, 영상 생성 모델이 스스로 만든 깊이로 카메라 움직이기</span><span class="k">논문 해설</span></a></li>
+      <li><a href="/ai/llm-secret-leak/"><time class="num" datetime="2026-12-17">2026.12.17</time><span class="t">상관없는 답으로 새는 비밀 (subliminal leakage)</span><span class="k">논문 해설</span></a></li>
+      <li><a href="/ai/memctrl/"><time class="num" datetime="2026-12-17">2026.12.17</time><span class="t">MemCtrl, 에이전트 메모리의 잊기 요청</span><span class="k">논문 해설</span></a></li>
+      <li><a href="/ai/harness-tax/"><time class="num" datetime="2026-12-17">2026.12.17</time><span class="t">HarnessTax, 코딩 에이전트 harness가 만드는 비용 차이</span><span class="k">논문 해설</span></a></li>
+      <li><a href="/ai/cooperation-bench/"><time class="num" datetime="2026-12-17">2026.12.17</time><span class="t">Cooperation Bench</span><span class="k">논문 해설</span></a></li>
       <li><a href="/ai/owasp/"><time class="num" datetime="2026-12-16">2026.12.16</time><span class="t">OWASP와 Top 10 목록</span><span class="k">질문 정리</span></a></li>
       <li><a href="/ai/cisa-aof/"><time class="num" datetime="2026-12-16">2026.12.16</time><span class="t">CISA 경보 - 공격용 agent framework의 악용과 방어</span><span class="k">발표 해설</span></a></li>
       <li><a href="/ai/ai-attacks/"><time class="num" datetime="2026-12-15">2026.12.15</time><span class="t">AI를 이용한 사이버 공격</span><span class="k">질문 정리</span></a></li>

@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CLIP, 사진과 캡션으로 배운 이미지 분류 — zoona.com</title>
+<meta name="description" content="사진과 캡션 짝 맞히기로 학습해 레이블 없이 분류하는 CLIP과 zero-shot">
+<link rel="canonical" href="https://zoona.com/ai/clip/">
+<meta property="og:site_name" content="zoona.com">
+<meta property="og:type" content="article">
+<meta property="og:title" content="CLIP, 사진과 캡션으로 배운 이미지 분류">
+<meta property="og:description" content="사진과 캡션 짝 맞히기로 학습해 레이블 없이 분류하는 CLIP과 zero-shot">
+<meta property="og:url" content="https://zoona.com/ai/clip/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://zoona.com/og/clip.png?v=b49196c40a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CLIP, 사진과 캡션으로 배운 이미지 분류. AI 전시실 그림 아래에 제목과 한 줄 설명">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://zoona.com/og/clip.png?v=b49196c40a">
+<meta name="color-scheme" content="light dark">
+<link rel="alternate" type="application/rss+xml" title="zoona.com" href="/index.xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script src="/static/theme.js?v=680ceafd21"></script>
+<script defer src="/static/stats.js?v=ed299fcf83"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/static/base.css?v=21ea1ac28f">
+
+<meta property="article:published_time" content="2026-12-17">
+<link rel="stylesheet" href="/static/article.css?v=c18275037f">
+<script defer src="/static/article.js?v=57355cf343"></script>
+</head>
+<body>
+<header class="top">
+  <a href="/">Zoona</a>
+  <span class="r"><a href="/search/">Search</a>
+  <a class="back" href="/ai/"><span class="ln" aria-hidden="true"></span>AI</a></span>
+</header>
+
+<div class="page">
+  <article>
+    <header class="head grid">
+      <p class="kicker"><a href="/ai/">AI</a>논문 해설</p>
+      <h1>CLIP, 사진과 캡션으로 배운 이미지 분류</h1>
+      <p class="dek">사진과 캡션 짝 맞히기로 학습해 레이블 없이 분류하는 CLIP과 zero-shot</p>
+    </header>
+
+    <div class="layout grid">
+      <aside class="rail" aria-label="글 정보">
+        <div class="rail-inner">
+          <dl class="meta">
+            <dt>날짜</dt><dd><time class="num" datetime="2026-12-17">2026.12.17</time></dd>
+          </dl>
+          <nav class="toc" aria-label="이 글의 절">
+            <h2>차례</h2>
+            <ol>
+              <li><a href="#요약">요약</a></li>
+              <li><a href="#영상-구간">영상 구간</a></li>
+              <li><a href="#레이블과-고정된-클래스">레이블과 고정된 클래스</a></li>
+              <li><a href="#캡션을-supervision으로-쓰기">캡션을 supervision으로 쓰기</a></li>
+              <li><a href="#encoder와-embedding">encoder와 embedding</a></li>
+              <li><a href="#cosine-similarity">cosine similarity</a></li>
+              <li><a href="#배치-안에서-짝-고르기-contrastive-objective">배치 안에서 짝 고르기 (contrastive objective)</a></li>
+              <li><a href="#캡션-단어-맞히기와의-차이">캡션 단어 맞히기와의 차이</a></li>
+              <li><a href="#zero-shot-분류">zero-shot 분류</a></li>
+              <li><a href="#resnet-50과-비교한-정확도의-의미">ResNet-50과 비교한 정확도의 의미</a></li>
+              <li><a href="#영상에-없는-내용">영상에 없는 내용</a></li>
+              <li><a href="#확인-질문">확인 질문</a></li>
+              <li><a href="#이-글에-대해">이 글에 대해</a></li>
+            </ol>
+          </nav>
+        </div>
+      </aside>
+
+      <div class="prose">
+<h2 id="요약">요약</h2>
+<div class="table" tabindex="0" role="region" aria-label="요약 표">
+<table>
+<thead><tr><th scope="col">항목</th><th scope="col">내용</th></tr></thead>
+<tbody>
+<tr><td>주장</td><td>사람이 단 레이블 없이 인터넷의 사진과 캡션만으로 이미지 분류 모델을 만들 수 있음</td></tr>
+<tr><td>방법</td><td>image encoder와 text encoder를 같이 학습. 한 배치 안에서 어느 사진이 어느 캡션과 짝인지 고르게 함(contrastive objective)</td></tr>
+<tr><td>사용법</td><td>클래스 이름을 &quot;A photo of a dog.&quot; 같은 문장에 넣고, 사진과 가장 가까운 문장을 답으로 고름. 다시 학습하지 않음(zero-shot 분류)</td></tr>
+<tr><td>결과</td><td>ImageNet 학습 데이터를 하나도 쓰지 않고 ImageNet에서 원래 ResNet-50과 비슷한 정확도</td></tr>
+</tbody>
+</table>
+</div>
+<figure class="wide">
+<div class="fig-plate" tabindex="0" role="region" aria-label="그림, 좁은 화면에서는 가로로 밀어 볼 수 있음"><img src="/ai/clip/img/clip-image-text.svg" alt="CLIP의 학습과 분류" width="900" height="384" loading="lazy" decoding="async"></div>
+<figcaption><b>그림</b><span>CLIP의 학습과 분류</span><span class="hint">좁은 화면에서는 그림을 옆으로 밀어 봅니다</span></figcaption>
+</figure>
+<h2 id="영상-구간">영상 구간</h2>
+<div class="table" tabindex="0" role="region" aria-label="영상 구간 표">
+<table>
+<thead><tr><th scope="col">시각</th><th scope="col">내용</th></tr></thead>
+<tbody>
+<tr><td>0:00</td><td>주장: 레이블 없이 사진과 캡션만으로 분류 모델. ImageNet 레이블 없이 ResNet-50과 비슷한 정확도</td></tr>
+<tr><td>0:12</td><td>기존 vision 모델은 정해 둔 클래스만 맞힘. 새 개념마다 레이블 데이터를 다시 모아야 함</td></tr>
+<tr><td>0:20</td><td>image encoder와 text encoder를 같이 학습. 배치 안에서 사진과 캡션의 짝을 고름</td></tr>
+<tr><td>0:29</td><td>진짜 짝은 embedding이 가까워지고 엉뚱한 짝은 멀어짐</td></tr>
+<tr><td>0:33</td><td>캡션 단어를 맞히는 대신 짝만 고름. 이것이 contrastive objective</td></tr>
+<tr><td>0:39</td><td>분류: 클래스 이름을 문장에 넣고 text encoder로 embedding을 만듦. 사진과 가장 가까운 문장이 답</td></tr>
+<tr><td>0:49</td><td>클래스를 바꾸려면 문장만 바꿈. 다시 학습하지 않음. 이것이 zero-shot 분류</td></tr>
+<tr><td>0:56</td><td>분류기의 클래스는 학습 때가 아니라 추론 때 글로 정해짐. 인터넷 캡션이 supervision 역할을 함</td></tr>
+</tbody>
+</table>
+</div>
+<p>시각은 받아쓰기 프로그램이 문장마다 기록한 시작 시각이다. 대본의 &quot;이미지 낸&quot;은 ImageNet, &quot;레즈넷 P50&quot;은 ResNet-50, &quot;비존&quot;은 vision, &quot;마치도록&quot;은 &quot;맞히도록&quot;, &quot;인베딩&quot;은 embedding, &quot;컨트라스티브 오브젝티브&quot;는 contrastive objective, &quot;제로샵&quot;은 zero-shot, &quot;사람이 다 레이블&quot;은 &quot;사람이 단 레이블&quot;, &quot;슈퍼비전 요커&quot;는 &quot;supervision 역할&quot;을 잘못 받아쓴 것이다.</p>
+<h2 id="레이블과-고정된-클래스">레이블과 고정된 클래스</h2>
+<p>이미지 분류 모델은 보통 지도 학습(supervised learning)으로 만든다. 사진마다 사람이 &quot;개&quot;, &quot;고양이&quot; 같은 정답(레이블)을 달아 두고, 모델이 그 정답을 맞히도록 학습한다. ImageNet이 대표적인 데이터셋이고, 학습용 사진 128만 장에 사람이 레이블을 달았다.</p>
+<p>이렇게 만든 모델의 마지막 층은 클래스 수만큼 점수를 낸다. 클래스가 1,000개면 출력도 1,000개다. 그래서 모델이 고를 수 있는 답은 학습 전에 정한 목록 안에 갇힌다. 목록에 없는 &quot;전동 킥보드&quot;를 추가하려면 그 사진에 레이블을 달아 모으고, 마지막 층을 바꿔 다시 학습해야 한다. 영상이 0:12에서 말한 문제가 이것이다.</p>
+<h2 id="캡션을-supervision으로-쓰기">캡션을 supervision으로 쓰기</h2>
+<p>supervision은 모델이 무엇을 맞혀야 하는지 알려 주는 신호다. 지도 학습에서는 사람이 단 레이블이 그 신호다.</p>
+<p>인터넷에는 사진과 함께 올라온 글이 많다. 사진 설명, 대체 텍스트(alt text), 게시글 제목 같은 것들이다. 이 글은 누가 분류용으로 단 것이 아니지만 사진에 무엇이 있는지를 말해 준다. 논문 제목의 &quot;Natural Language Supervision&quot;은 이 글을 레이블 대신 신호로 쓴다는 뜻이다.</p>
+<p>캡션은 레이블보다 담는 정보가 많다. &quot;개&quot;라는 레이블 하나 대신 &quot;공원에서 원반을 무는 골든 리트리버&quot;처럼 품종, 장소, 동작이 함께 온다. 대신 정답이 한 단어로 정해져 있지 않아서, 모델이 캡션을 어떻게 맞혀야 하는지를 따로 정해야 한다. 그 방법이 아래의 contrastive objective다.</p>
+<h2 id="encoder와-embedding">encoder와 embedding</h2>
+<p>encoder는 입력을 받아 정해진 길이의 숫자 목록(vector)으로 바꾸는 신경망이다. 이 vector를 embedding이라고 한다. 비슷한 입력은 비슷한 embedding이 되도록 학습한다.</p>
+<p>CLIP에는 encoder가 둘 있다.</p>
+<ul>
+<li><strong>image encoder.</strong> 사진을 받아 embedding을 낸다. 논문은 ResNet 계열과 ViT 계열을 실험했다. ResNet은 convolution을 깊게 쌓은 CNN이고(<a href="/ai/vgg/">VGG와 깊은 CNN</a>), ViT는 사진을 patch로 잘라 Transformer에 넣는 구조다(<a href="/ai/vit/">Vision Transformer</a>).</li>
+<li><strong>text encoder.</strong> 캡션을 받아 embedding을 낸다. Transformer다(<a href="/ai/transformer/">트랜스포머 동작 원리</a>).</li>
+</ul>
+<p>두 encoder의 출력은 길이가 다르다. 그래서 각각 행렬을 한 번 곱해(linear projection) 같은 길이로 맞춘다. 이렇게 하면 사진과 글이 같은 공간 안의 점이 되고, 사진 embedding과 글 embedding 사이의 거리를 잴 수 있다. 영상의 &quot;embedding이 서로 가까워진다&quot;는 이 공간에서의 거리를 말한다.</p>
+<h2 id="cosine-similarity">cosine similarity</h2>
+<p>두 vector가 얼마나 가까운지를 재는 방법 중 하나다. 두 vector가 이루는 각도의 cosine 값이다. 같은 방향이면 1, 직각이면 0, 반대 방향이면 -1이다. vector의 길이는 보지 않고 방향만 본다.</p>
+<p>CLIP은 embedding의 길이를 1로 맞춘 뒤(L2 normalization) 내적을 계산한다. 길이가 1인 두 vector의 내적은 cosine similarity와 같다. 영상이 말하는 &quot;가깝다&quot;와 &quot;멀다&quot;는 이 값이 크고 작다는 뜻이다.</p>
+<h2 id="배치-안에서-짝-고르기-contrastive-objective">배치 안에서 짝 고르기 (contrastive objective)</h2>
+<p>학습은 배치 단위로 한다. 배치는 한 번에 모델에 넣는 데이터 묶음이다. CLIP의 배치에는 사진과 캡션 쌍이 N개 들어 있다.</p>
+<ol>
+<li><div>사진 N장을 image encoder에, 캡션 N개를 text encoder에 넣어 embedding을 만든다.</div></li>
+<li><div>모든 사진과 모든 캡션 사이의 cosine similarity를 계산한다. N x N 표가 나온다(그림 왼쪽).</div></li>
+<li><div>대각선 N칸이 진짜 짝이고, 나머지 N² - N칸은 엉뚱한 짝이다.</div></li>
+<li><div>사진 하나를 기준으로 그 행을 보면 &quot;캡션 N개 중 내 짝은 몇 번인가&quot;라는 N지선다 문제가 된다. 이 행에 softmax를 걸어 확률로 바꾸고, 정답 칸의 확률이 높아지도록 cross-entropy loss를 계산한다.</div></li>
+<li><div>캡션을 기준으로 열 방향에서도 같은 계산을 한다. 두 loss의 평균을 쓴다. 논문은 이것을 symmetric cross entropy loss라고 부른다.</div></li>
+</ol>
+<p>softmax는 점수 목록을 합이 1인 확률로 바꾸는 함수다. cross-entropy loss는 정답에 준 확률이 낮을수록 커지는 값이다. 학습은 이 loss를 줄이는 방향으로 encoder의 parameter를 고친다. 그 결과 진짜 짝은 점수가 오르고 엉뚱한 짝은 내려간다.</p>
+<p>contrastive는 &quot;대조하는&quot;이라는 뜻이다. 정답 하나를 오답 여러 개와 대조해서 배운다. 엉뚱한 짝은 따로 만들 필요가 없다. 같은 배치의 다른 캡션이 그대로 오답이 된다. 배치가 클수록 오답이 많아지고 문제가 어려워진다.</p>
+<p>softmax에 넣기 전에 cosine similarity에 곱하는 값이 하나 있다. temperature라고 부르고, 점수 차이를 얼마나 벌려서 확률로 바꿀지를 정한다. CLIP은 이 값도 사람이 정하지 않고 학습한다.</p>
+<h2 id="캡션-단어-맞히기와의-차이">캡션 단어 맞히기와의 차이</h2>
+<p>캡션으로 학습하는 가장 직접적인 방법은 사진을 보고 캡션을 단어 하나하나 만들어 내게 하는 것이다(captioning). 논문 기준으로 이 방법을 먼저 시도했는데 학습이 느렸다.</p>
+<p>같은 사진에 붙을 수 있는 캡션은 수없이 많다. &quot;개&quot;, &quot;우리 집 강아지&quot;, &quot;산책 중&quot; 모두 맞는 설명이다. 단어를 정확히 맞히게 하면 모델은 사진 내용과 상관없는 말투와 표현까지 맞혀야 한다. 짝 고르기는 &quot;이 캡션이 이 사진의 것인가&quot;만 판단하면 되므로 더 쉬운 문제다. 영상 0:33의 &quot;단어를 하나하나 맞히는 대신 짝만 고르게 했다&quot;가 이 비교다. 논문의 수치는 아래 &quot;영상에 없는 내용&quot;에 있다.</p>
+<h2 id="zero-shot-분류">zero-shot 분류</h2>
+<p>zero-shot은 풀려는 문제의 학습 예시를 하나도 보지 않고 푼다는 뜻이다. ImageNet 분류를 할 때 ImageNet 사진으로 한 번도 학습하지 않는다.</p>
+<p>순서는 이렇다(그림 오른쪽).</p>
+<ol>
+<li><div>클래스 이름마다 문장을 만든다. &quot;A photo of a dog.&quot;, &quot;A photo of a cat.&quot; 영상의 &quot;포토 오브 어 독&quot;이 이것이다.</div></li>
+<li><div>문장들을 text encoder에 넣어 embedding을 만든다.</div></li>
+<li><div>분류할 사진을 image encoder에 넣어 embedding을 만든다.</div></li>
+<li><div>사진 embedding과 가장 cosine similarity가 높은 문장의 클래스를 답으로 고른다.</div></li>
+</ol>
+<p>학습 때 하던 &quot;사진에 맞는 캡션 고르기&quot;를 그대로 쓰는 것이다. 후보 캡션이 클래스 이름 문장으로 바뀌었을 뿐이다.</p>
+<p>이 구조에서는 문장 목록이 곧 분류기다. 일반 분류 모델의 마지막 층은 클래스마다 weight vector 하나를 갖고 사진 vector와 내적해 점수를 낸다. CLIP에서는 text encoder가 만든 문장 embedding이 그 weight vector 자리에 들어간다. 그래서 클래스를 추가하거나 바꾸려면 문장만 바꾸면 되고, 모델은 다시 학습하지 않는다. 영상 0:56의 &quot;분류기의 클래스는 학습할 때 정해지지 않는다&quot;가 이 뜻이다.</p>
+<p>클래스 이름만 넣지 않고 문장에 넣는 이유도 있다. 학습 데이터의 캡션은 대부분 단어 하나가 아니라 문장이다. 단어 하나만 넣으면 학습 때 본 글과 모양이 달라진다.</p>
+<h2 id="resnet-50과-비교한-정확도의-의미">ResNet-50과 비교한 정확도의 의미</h2>
+<p>ResNet-50은 50층짜리 ResNet이고, ImageNet 128만 장과 레이블로 학습한 대표적인 기준 모델이다. 영상의 &quot;ResNet-50과 맞먹는 정확도&quot;는 ImageNet 사진을 한 장도 학습하지 않은 CLIP이 ImageNet을 학습한 ResNet-50과 ImageNet에서 비슷한 정확도를 냈다는 뜻이다.</p>
+<p>비교 대상은 논문이 &quot;original ResNet-50&quot;이라고 적은 원래 모델이다. ImageNet 최고 기록과 비교한 것은 아니다. 대신 ImageNet용 학습 없이 다른 데이터셋에도 같은 방식으로 바로 쓸 수 있다는 점이 다르다.</p>
+<h2 id="영상에-없는-내용">영상에 없는 내용</h2>
+<p>논문 원문에서 확인한 것이다.</p>
+<ul>
+<li><p><strong>학습 데이터.</strong> 인터넷에서 모은 사진과 글 4억 쌍(400 million)이다. 영어 위키백과에 100번 이상 나온 단어 등으로 만든 검색어 50만 개로 모았고, 검색어마다 최대 2만 쌍까지 넣었다. 논문은 이 데이터를 WIT(WebImageText)라고 부른다.</p></li>
+<li><p><strong>ImageNet 정확도.</strong> 가장 좋은 모델(ViT-L/14@336px)의 zero-shot ImageNet top-1 정확도는 76.2%다. 같은 방식의 앞선 연구(Visual N-Grams)는 11.5%였다. 논문은 원래 ResNet-50과 맞먹는다고만 적었고, ResNet-50의 수치는 이번에 원문에서 확인하지 않았다.</p></li>
+<li><p><strong>학습 효율.</strong> 사진을 보고 캡션을 그대로 만들어 내는 Transformer language model 방식은 캡션의 단어 목록(순서 없이 어떤 단어가 있는지)만 맞히는 방식보다 3배 느렸다. 단어 목록 맞히기를 짝 고르기로 바꾸자 다시 4배 빨라졌다. 여기서 빠르다는 것은 같은 수의 사진을 봤을 때 zero-shot ImageNet 정확도가 오르는 속도다.</p></li>
+<li><p><strong>배치 크기와 temperature.</strong> 배치는 32,768쌍이다. 한 배치에서 사진 하나가 32,767개의 오답 캡션과 대조된다(32,767은 계산한 값). temperature는 0.07에 해당하는 값에서 시작하고, 점수를 100배 넘게 키우지 않도록 막았다.</p></li>
+<li><p><strong>모델과 학습량.</strong> ResNet 5개(ResNet-50, ResNet-101, 그리고 ResNet-50의 약 4배, 16배, 64배 연산량인 RN50x4, RN50x16, RN50x64)와 ViT 3개(ViT-B/32, ViT-B/16, ViT-L/14)를 모두 32 epoch 학습했다. 가장 큰 ResNet은 V100 GPU 592개로 18일, 가장 큰 ViT는 256개로 12일 걸렸다. 두 encoder 모두 ImageNet 등으로 미리 학습한 가중치 없이 처음부터 학습했다.</p></li>
+<li><p><strong>text encoder.</strong> parameter 6,300만 개, 12층 Transformer다. 문장은 최대 76 token까지 넣고, 문장 끝 [EOS] token 자리의 출력을 문장 embedding으로 쓴다.</p></li>
+<li><p><strong>문장 틀의 효과.</strong> &quot;A photo of a {label}.&quot;을 쓰면 클래스 이름만 넣을 때보다 ImageNet 정확도가 1.3%p 오른다. &quot;A photo of a big {label}.&quot; 같은 문장 80개의 embedding을 평균하면(ensemble) 3.5%p가 더 올라, 합쳐서 5%p 가까이 오른다. 데이터셋에 맞춰 &quot;A photo of a {label}, a type of pet.&quot;처럼 바꾸기도 했다.</p></li>
+<li><p><strong>한 단어가 두 뜻일 때.</strong> ImageNet에는 건설용 크레인과 새 두루미가 둘 다 &quot;crane&quot;이라는 클래스로 있다. 클래스 이름만 넣으면 text encoder가 둘을 구별하지 못한다. 문장 틀에 맥락을 넣는 이유 중 하나다.</p></li>
+<li><p><strong>다른 데이터셋.</strong> 27개 데이터셋에서 zero-shot CLIP을 &quot;ResNet-50의 특징 위에 데이터셋마다 분류기(logistic regression)만 학습한 모델&quot;과 비교했고 16개에서 앞섰다. 영상 속 행동 인식(Kinetics700)에서는 14.5%p 앞섰다. 반대로 위성 사진 분류, 물체 개수 세기처럼 전문적이거나 추상적인 문제에서는 약했고, 손글씨 숫자(MNIST)는 88%에 그쳤다.</p></li>
+<li><p><strong>비교 대상 ResNet-50의 위치(기억 기준, 원문과 대조하지 않음).</strong> ResNet-50은 2015년에 나온 모델이고, 이 논문이 나온 2021년 당시 ImageNet 최고 성능 모델보다 정확도가 낮다.</p></li>
+</ul>
+<p>미확인: 이 논문(2021년) 이후 나온 CLIP 계열 모델과 공개 재현 결과는 이번에 찾아보지 않았다.</p>
+<h2 id="확인-질문">확인 질문</h2>
+<ol>
+<li><div>일반 분류 모델에 새 클래스를 추가하려면 무엇을 다시 해야 하나요? CLIP은 무엇만 바꾸면 되나요?</div></li>
+<li><div>배치에 사진과 캡션 쌍이 N개 있으면 cosine similarity 표의 칸은 몇 개이고, 그중 진짜 짝은 몇 칸인가요?</div></li>
+<li><div>contrastive objective에서 엉뚱한 짝(오답)은 어디서 오나요?</div></li>
+<li><div>zero-shot 분류에서 클래스 이름을 그대로 넣지 않고 &quot;A photo of a {label}.&quot; 같은 문장에 넣는 이유는 무엇인가요?</div></li>
+<li><div>캡션을 단어 하나하나 만들어 내게 하는 방식보다 짝 고르기가 쉬운 문제인 이유는 무엇인가요?</div></li>
+</ol>
+<h2 id="이-글에-대해">이 글에 대해</h2>
+<ul>
+<li>원본: &quot;Refivu 논문 해설&quot; 계정이 2026-12-16에 같은 영상을 두 번 올림. <a href="https://www.instagram.com/reel/DhASe8cT_T-/" rel="noopener">먼저 올린 릴스</a>와 약 30분 뒤 <a href="https://www.instagram.com/reel/DhAXLmYBorl/" rel="noopener">다시 올린 릴스</a>, 둘 다 1분 10초. 게시글에 따르면 AI가 논문을 정리해 만든 영상</li>
+<li>두 릴스의 차이: 받아쓴 대본, 문장별 시각, 길이, 게시글 설명이 같음. 음성 파일도 사실상 같은 소리(파형 차이가 아주 작음)이고, 영상 파일 크기만 조금 다름(1,045,678 바이트와 1,037,499 바이트). 화면이 다른지는 보지 않아 모름. 영상 구간 표는 두 대본 어느 쪽으로 써도 같음</li>
+<li>논문: &quot;Learning Transferable Visual Models From Natural Language Supervision&quot;(arXiv:2103.00020)</li>
+<li>근거: 음성을 받아쓴 대본과 게시글 설명. 영상 화면은 보지 않음. 수치는 arXiv의 초록과 논문 PDF 원문과 대조</li>
+<li>구성: 영상이 설명 없이 지나간 용어를 절마다 하나씩 풀이. 풀이에는 영상에 없는 설명이 들어 있음. &quot;영상에 없는 내용&quot;의 ResNet-50 발표 연도와 당시 ImageNet 최고 모델보다 낮다는 서술은 기억으로 덧붙인 사실이고 원문과 대조하지 않음</li>
+<li>미확인: 두 대본 모두 끝(1:07 이후)에 &quot;감사합니다&quot;가 여러 번 받아써져 있음. 음성이 끝난 뒤 받아쓰기 프로그램이 지어낸 글자로 보이지만 들어 보지 않아 확인하지 못함. 본문에는 쓰지 않음</li>
+<li>그림: 왼쪽은 학습 때 배치 안의 사진 x 캡션 점수 표와 진짜 짝, 오른쪽은 zero-shot 분류에서 문장 embedding과 사진 embedding을 비교하는 순서. 배치 4쌍, 클래스 3개, 막대 길이는 예시</li>
+<li>관련 글: image encoder로 쓴 ViT는 <a href="/ai/vit/">Vision Transformer</a>, ResNet과 깊은 CNN은 <a href="/ai/vgg/">VGG와 깊은 CNN</a>, text encoder의 Transformer와 attention은 <a href="/ai/transformer/">트랜스포머 동작 원리</a>, 언어 모델의 zero-shot과 few-shot은 <a href="/ai/gpt3/">GPT-3</a></li>
+</ul>
+      </div>
+    </div>
+  </article>
+
+  <nav class="after grid" aria-label="돌아가기">
+    <a class="back" href="/ai/"><span class="ln" aria-hidden="true"></span>AI 글 목록</a>
+    <a class="up" href="#">맨 위로</a>
+  </nav>
+
+  <section class="more grid" aria-labelledby="h-more">
+    <h2 id="h-more">AI의 다른 글</h2>
+    <ol>
+      <li><a href="/ai/refivu-papers/"><time class="num" datetime="2026-12-17">2026.12.17</time><span class="t">Refivu 논문 해설 모음</span><span class="k">모음</span></a></li>
+      <li><a href="/ai/xgboost/"><time class="num" datetime="2026-12-17">2026.12.17</time><span class="t">XGBoost: 큰 데이터용 트리 부스팅 시스템</span><span class="k">논문 해설</span></a></li>
+      <li><a href="/ai/vgg/"><time class="num" datetime="2026-12-17">2026.12.17</time><span class="t">VGG: 작은 필터를 깊게 쌓은 CNN</span><span class="k">논문 해설</span></a></li>
+      <li><a href="/ai/faster-rcnn/"><time class="num" datetime="2026-12-17">2026.12.17</time><span class="t">Faster R-CNN과 Region Proposal Network</span><span class="k">논문 해설</span></a></li>
+      <li><a href="/ai/gpt3/"><time class="num" datetime="2026-12-17">2026.12.17</time><span class="t">GPT-3와 few-shot 학습</span><span class="k">논문 해설</span></a></li>
+      <li><a href="/ai/videosrc/"><time class="num" datetime="2026-12-17">2026.12.17</time><span class="t">VideoSRC, 영상 생성 모델이 스스로 만든 깊이로 카메라 움직이기</span><span class="k">논문 해설</span></a></li>
+      <li><a href="/ai/llm-secret-leak/"><time class="num" datetime="2026-12-17">2026.12.17</time><span class="t">상관없는 답으로 새는 비밀 (subliminal leakage)</span><span class="k">논문 해설</span></a></li>
+      <li><a href="/ai/memctrl/"><time class="num" datetime="2026-12-17">2026.12.17</time><span class="t">MemCtrl, 에이전트 메모리의 잊기 요청</span><span class="k">논문 해설</span></a></li>
+      <li><a href="/ai/harness-tax/"><time class="num" datetime="2026-12-17">2026.12.17</time><span class="t">HarnessTax, 코딩 에이전트 harness가 만드는 비용 차이</span><span class="k">논문 해설</span></a></li>
+      <li><a href="/ai/cooperation-bench/"><time class="num" datetime="2026-12-17">2026.12.17</time><span class="t">Cooperation Bench</span><span class="k">논문 해설</span></a></li>
+      <li><a href="/ai/owasp/"><time class="num" datetime="2026-12-16">2026.12.16</time><span class="t">OWASP와 Top 10 목록</span><span class="k">질문 정리</span></a></li>
+      <li><a href="/ai/cisa-aof/"><time class="num" datetime="2026-12-16">2026.12.16</time><span class="t">CISA 경보 - 공격용 agent framework의 악용과 방어</span><span class="k">발표 해설</span></a></li>
+      <li><a href="/ai/ai-attacks/"><time class="num" datetime="2026-12-15">2026.12.15</time><span class="t">AI를 이용한 사이버 공격</span><span class="k">질문 정리</span></a></li>
+      <li><a href="/ai/world-models/"><time class="num" datetime="2026-12-15">2026.12.15</time><span class="t">월드모델(world model)</span><span class="k">질문 정리</span></a></li>
+      <li><a href="/ai/unlearning/"><time class="num" datetime="2026-12-15">2026.12.15</time><span class="t">머신 언러닝(machine unlearning)</span><span class="k">질문 정리</span></a></li>
+      <li><a href="/ai/gartner-2027/"><time class="num" datetime="2026-12-15">2026.12.15</time><span class="t">Gartner 2027년 전략 기술 트렌드</span><span class="k">발표 해설</span></a></li>
+      <li><a href="/ai/vit/"><time class="num" datetime="2026-12-14">2026.12.14</time><span class="t">Vision Transformer (ViT)</span><span class="k">논문 해설</span></a></li>
+      <li><a href="/ai/npu-gpu/"><time class="num" datetime="2026-12-14">2026.12.14</time><span class="t">NPU와 GPU</span><span class="k">질문 정리</span></a></li>
+      <li><a href="/ai/transformer/"><time class="num" datetime="2026-12-06">2026.12.06</time><span class="t">트랜스포머 동작 원리</span><span class="k">영상 해설</span></a></li>
+      <li><a href="/ai/ml-algorithms/"><time class="num" datetime="2026-12-01">2026.12.01</time><span class="t">머신러닝 알고리즘 5가지</span><span class="k">영상 해설</span></a></li>
+    </ol>
+  </section>
+
+  <footer class="colophon grid">
+    <span class="l"><a href="/">zoona.com</a>, <span class="num">2026</span></span>
+    <span class="r">발표 자료는 <a href="https://decks.zoona.com/">decks.zoona.com<span class="arr" aria-hidden="true">&#8599;</span></a></span>
+  </footer>
+</div>
+<script async src="https://vosne-romanee.tail2a32bf.ts.net:8766/embed.js?doc=clip-image-text"></script>
+</body>
+</html>

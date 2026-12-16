@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Faster R-CNN과 Region Proposal Network — zoona.com</title>
+<meta name="description" content="물체 후보 영역을 CNN이 직접 뽑는 Region Proposal Network와 anchor">
+<link rel="canonical" href="https://zoona.com/ai/faster-rcnn/">
+<meta property="og:site_name" content="zoona.com">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Faster R-CNN과 Region Proposal Network">
+<meta property="og:description" content="물체 후보 영역을 CNN이 직접 뽑는 Region Proposal Network와 anchor">
+<meta property="og:url" content="https://zoona.com/ai/faster-rcnn/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://zoona.com/og/faster-rcnn.png?v=bcde5b7f19">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Faster R-CNN과 Region Proposal Network. AI 전시실 그림 아래에 제목과 한 줄 설명">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://zoona.com/og/faster-rcnn.png?v=bcde5b7f19">
+<meta name="color-scheme" content="light dark">
+<link rel="alternate" type="application/rss+xml" title="zoona.com" href="/index.xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script src="/static/theme.js?v=680ceafd21"></script>
+<script defer src="/static/stats.js?v=ed299fcf83"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/static/base.css?v=21ea1ac28f">
+
+<meta property="article:published_time" content="2026-12-17">
+<link rel="stylesheet" href="/static/article.css?v=c18275037f">
+<script defer src="/static/article.js?v=57355cf343"></script>
+</head>
+<body>
+<header class="top">
+  <a href="/">Zoona</a>
+  <span class="r"><a href="/search/">Search</a>
+  <a class="back" href="/ai/"><span class="ln" aria-hidden="true"></span>AI</a></span>
+</header>
+
+<div class="page">
+  <article>
+    <header class="head grid">
+      <p class="kicker"><a href="/ai/">AI</a>논문 해설</p>
+      <h1>Faster R-CNN과 Region Proposal Network</h1>
+      <p class="dek">물체 후보 영역을 CNN이 직접 뽑는 Region Proposal Network와 anchor</p>
+    </header>
+
+    <div class="layout grid">
+      <aside class="rail" aria-label="글 정보">
+        <div class="rail-inner">
+          <dl class="meta">
+            <dt>날짜</dt><dd><time class="num" datetime="2026-12-17">2026.12.17</time></dd>
+          </dl>
+          <nav class="toc" aria-label="이 글의 절">
+            <h2>차례</h2>
+            <ol>
+              <li><a href="#요약">요약</a></li>
+              <li><a href="#영상-구간">영상 구간</a></li>
+              <li><a href="#분류와-object-detection의-차이">분류와 object detection의 차이</a></li>
+              <li><a href="#region-proposal과-두-단계-탐지">region proposal과 두 단계 탐지</a></li>
+              <li><a href="#selective-search">Selective Search</a></li>
+              <li><a href="#r-cnn-fast-r-cnn-faster-r-cnn">R-CNN, Fast R-CNN, Faster R-CNN</a></li>
+              <li><a href="#feature-map">feature map</a></li>
+              <li><a href="#region-proposal-network와-sliding-window">Region Proposal Network와 sliding window</a></li>
+              <li><a href="#anchor-box">anchor box</a></li>
+              <li><a href="#box-regression">box regression</a></li>
+              <li><a href="#objectness-점수">objectness 점수</a></li>
+              <li><a href="#학습-정답-박스와-iou">학습: 정답 박스와 IoU</a></li>
+              <li><a href="#후보-정리-nms">후보 정리: NMS</a></li>
+              <li><a href="#convolution-계산-공유와-그-학습">convolution 계산 공유와 그 학습</a></li>
+              <li><a href="#영상에-없는-내용">영상에 없는 내용</a></li>
+              <li><a href="#확인-질문">확인 질문</a></li>
+              <li><a href="#이-글에-대해">이 글에 대해</a></li>
+            </ol>
+          </nav>
+        </div>
+      </aside>
+
+      <div class="prose">
+<h2 id="요약">요약</h2>
+<div class="table" tabindex="0" role="region" aria-label="요약 표">
+<table>
+<thead><tr><th scope="col">항목</th><th scope="col">내용</th></tr></thead>
+<tbody>
+<tr><td>문제</td><td>탐지 네트워크(Fast R-CNN)는 이미 빨라졌는데, 그 앞에서 물체 후보 영역을 뽑는 Selective Search가 CPU에서 image 한 장에 2초 걸려 병목이 됨</td></tr>
+<tr><td>방법</td><td>탐지 네트워크가 이미 계산한 feature map 위에 작은 네트워크(RPN)를 얹어 후보 영역을 뽑음. 자리마다 anchor box 9개를 기준으로 박스 보정값과 objectness 점수를 예측</td></tr>
+<tr><td>공유</td><td>무거운 convolution 계산을 탐지 부분과 RPN이 나눠 씀. RPN이 더하는 것은 layer 몇 개</td></tr>
+<tr><td>결과</td><td>후보 영역 뽑는 시간이 image당 약 10 ms. VGG-16 기준 전체 시스템이 GPU에서 5 fps, 정확도는 Selective Search를 쓸 때보다 높음</td></tr>
+</tbody>
+</table>
+</div>
+<figure class="wide">
+<div class="fig-plate" tabindex="0" role="region" aria-label="그림, 좁은 화면에서는 가로로 밀어 볼 수 있음"><img src="/ai/faster-rcnn/img/faster-rcnn.svg" alt="Faster R-CNN에서 RPN이 feature map 한 자리에서 anchor 9개를 예측하는 방식과 전체 흐름" width="900" height="480" loading="lazy" decoding="async"></div>
+<figcaption><b>그림</b><span>Faster R-CNN에서 RPN이 feature map 한 자리에서 anchor 9개를 예측하는 방식과 전체 흐름</span><span class="hint">좁은 화면에서는 그림을 옆으로 밀어 봅니다</span></figcaption>
+</figure>
+<h2 id="영상-구간">영상 구간</h2>
+<div class="table" tabindex="0" role="region" aria-label="영상 구간 표">
+<table>
+<thead><tr><th scope="col">시각</th><th scope="col">내용</th></tr></thead>
+<tbody>
+<tr><td>0:00</td><td>주장: 물체가 있을 만한 영역 고르기는 탐지 네트워크가 이미 계산한 feature로 거의 공짜로 할 수 있음</td></tr>
+<tr><td>0:08</td><td>Faster R-CNN은 이 일을 RPN이라는 작은 네트워크에 맡김</td></tr>
+<tr><td>0:13</td><td>탐지기는 이미 빨라졌지만 Selective Search가 CPU에서 image당 2초, 탐지보다 후보 뽑기가 더 느림</td></tr>
+<tr><td>0:27</td><td>RPN은 image를 다시 보지 않음</td></tr>
+<tr><td>0:30</td><td>feature map 위를 작은 네트워크가 sliding window로 훑음</td></tr>
+<tr><td>0:36</td><td>자리마다 크기와 비율이 다른 anchor box 9개</td></tr>
+<tr><td>0:40</td><td>anchor마다 박스 보정값과 objectness 점수를 함께 예측</td></tr>
+<tr><td>0:47</td><td>convolution 계산을 탐지기와 나눠서 RPN이 더하는 것은 layer 몇 개</td></tr>
+<tr><td>0:53</td><td>image 한 장에서 후보 영역 뽑는 데 약 10 ms</td></tr>
+<tr><td>1:00</td><td>따로 돌던 느린 단계가 탐지 네트워크 위 layer 몇 개로 바뀜</td></tr>
+</tbody>
+</table>
+</div>
+<p>0:00과 0:30, 1:00 말고는 30초 단위 대본에서 문장 위치로 어림한 시각이다. 대본은 1:03 이후 같은 문장이 수십 번 반복되는데, 영상 길이(1:08)에 비해 너무 길어 받아쓰기 오류로 보인다.</p>
+<p>받아쓰기는 몇 곳이 틀렸다. &quot;이미 개선한 피처&quot;는 &quot;이미 계산한 feature&quot;(게시글 설명과 같음), &quot;피처말&quot;은 &quot;feature map&quot;, &quot;합성국 개선&quot;은 &quot;합성곱(convolution) 계산&quot;이다. 0:13의 &quot;패스터 RCNN 같은 탐지기는 이미 꽤 빨라졌습니다&quot;는 문맥상 Fast R-CNN을 가리킨다. 논문 초록도 SPPnet과 Fast R-CNN이 탐지 시간을 줄였다고 적었다. 영상이 실제로 Fast라고 했는지 받아쓰기가 Faster로 적었는지는 소리를 듣지 않아 모른다.</p>
+<h2 id="분류와-object-detection의-차이">분류와 object detection의 차이</h2>
+<p>image 분류는 image 한 장에 답 하나를 낸다. &quot;이 사진은 고양이&quot;처럼 라벨 하나다. <a href="/ai/vit/">ViT</a>나 <a href="/ai/vgg/">VGG</a> 같은 모델이 푸는 문제가 이것이다.</p>
+<p>object detection(물체 탐지)은 image 안에 있는 물체를 전부 찾아서, 물체마다 두 가지를 낸다.</p>
+<ul>
+<li><strong>무엇인지.</strong> 사람, 자동차, 개 같은 라벨.</li>
+<li><strong>어디 있는지.</strong> 물체를 둘러싼 직사각형. 이것을 bounding box라고 하고 보통 중심 좌표와 너비, 높이(또는 좌상단과 우하단 좌표) 네 숫자로 나타낸다.</li>
+</ul>
+<p>분류보다 어려운 점은 답의 개수가 정해져 있지 않다는 것이다. 사진에 사람이 0명일 수도 5명일 수도 있다. 위치와 크기도 제각각이다. 분류 모델처럼 &quot;출력 하나&quot;로 끝나는 구조로는 이 문제를 바로 풀 수 없다.</p>
+<h2 id="region-proposal과-두-단계-탐지">region proposal과 두 단계 탐지</h2>
+<p>이 문제를 푸는 오래된 방법이 두 단계로 나누는 것이다.</p>
+<ol>
+<li><div><strong>region proposal(후보 영역 뽑기).</strong> image에서 물체가 있을 만한 직사각형을 수백에서 수천 개 뽑는다. 이 단계는 무엇인지는 따지지 않고 &quot;뭔가 있을 것 같다&quot;만 본다.</div></li>
+<li><div><strong>영역별 분류.</strong> 후보 영역마다 분류 모델을 돌려 무엇인지 정하고, 박스 위치를 조금 다듬는다. 물체가 아니면 &quot;배경&quot;으로 버린다.</div></li>
+</ol>
+<p>이렇게 하면 개수 문제가 풀린다. 후보를 넉넉히 뽑고 남는 것만 답으로 낸다. Faster R-CNN도 이 두 단계 구조이고, 논문이 바꾼 것은 1단계다.</p>
+<p>후보를 뽑지 않고 image 전체에 일정한 간격으로 박스를 깔아 전부 검사하는 방법(sliding window 탐지)도 있었다. 위치와 크기, 비율을 다 따지면 박스가 너무 많아져 무거운 분류 모델을 박스마다 돌리기 어렵다. region proposal은 검사할 박스를 미리 줄이는 단계다.</p>
+<h2 id="selective-search">Selective Search</h2>
+<p>Selective Search는 Faster R-CNN 이전에 가장 널리 쓰인 region proposal 방법이다. 학습하는 신경망이 아니다. image를 색과 질감이 비슷한 작은 조각(superpixel)으로 나눈 뒤, 비슷한 이웃끼리 계속 합치면서 그 과정에서 생기는 영역을 후보로 내놓는다. 사람이 정한 규칙으로 동작한다.</p>
+<p>문제는 속도다. 영상이 말한 대로 CPU 구현에서 image 한 장에 2초가 걸렸다. 신경망이 아니라서 탐지 네트워크가 이미 해 둔 계산을 나눠 쓰지 못했다.</p>
+<h2 id="r-cnn-fast-r-cnn-faster-r-cnn">R-CNN, Fast R-CNN, Faster R-CNN</h2>
+<p>이름이 비슷한 세 논문이 차례로 나왔다. 세 개 모두 같은 연구 흐름이다.</p>
+<div class="table" tabindex="0" role="region" aria-label="R-CNN, Fast R-CNN, Faster R-CNN 표">
+<table class="t-wide">
+<thead><tr><th scope="col">모델</th><th scope="col">후보 영역</th><th scope="col">convolution 계산</th></tr></thead>
+<tbody>
+<tr><td>R-CNN</td><td>Selective Search</td><td>후보 영역마다 잘라서 CNN을 따로 돌림. 후보가 2,000개면 2,000번</td></tr>
+<tr><td>Fast R-CNN</td><td>Selective Search</td><td>image 전체에 CNN을 한 번 돌리고, 후보 영역 자리의 feature만 잘라 씀</td></tr>
+<tr><td>Faster R-CNN</td><td>RPN</td><td>Fast R-CNN과 같은 한 번의 계산을 후보 영역 뽑기에도 씀</td></tr>
+</tbody>
+</table>
+</div>
+<p>R-CNN의 2,000번은 Selective Search가 후보를 2,000개쯤 낸다는 것에서 나온 어림이다(논문 실험의 Selective Search 후보 수가 2,000개).</p>
+<p>Fast R-CNN에서 convolution 계산을 한 번으로 줄이자 탐지 부분은 빨라졌다. 그러자 Selective Search가 전체 시간의 대부분을 차지하게 됐다. 영상의 &quot;탐지보다 프로포절 뽑기가 더 느렸다&quot;가 이 상황이다. Faster R-CNN은 이 남은 병목을 없앴다.</p>
+<h2 id="feature-map">feature map</h2>
+<p>CNN의 convolution 층을 지난 출력은 image와 같은 모양의 격자인데 크기가 작고, 칸마다 숫자가 수백 개 들어 있다. 이것이 feature map이다. 칸 하나는 image의 한 영역에 대응하고, 그 칸의 숫자들은 그 영역에 어떤 무늬나 모양이 있는지를 담는다. CNN이 이 숫자를 어떻게 만드는지는 <a href="/ai/vgg/">VGG 글</a>에 있다.</p>
+<p>feature map 칸 하나가 image에서 몇 px 간격에 해당하는지를 stride라고 한다. 이 논문의 VGG-16 설정에서는 16 px이다. image가 1000x600 px이면 feature map은 대략 60x40 칸이 된다.</p>
+<p>Fast R-CNN은 이 feature map에서 후보 영역 자리를 잘라 정해진 크기로 줄인다. 이 단계가 RoI pooling이다(RoI는 region of interest, 관심 영역). 후보 영역 크기가 제각각이어도 뒤쪽 분류 층에는 같은 크기 입력이 들어간다.</p>
+<p>영상의 주장은 이 feature map에 이미 &quot;물체가 있는지&quot;를 판단할 정보가 들어 있다는 것이다. 탐지 부분이 물체 종류를 가릴 수 있을 만큼의 정보라면, 물체가 있는지 없는지 정도는 그 위에 작은 층만 얹어도 알아낼 수 있다.</p>
+<h2 id="region-proposal-network와-sliding-window">Region Proposal Network와 sliding window</h2>
+<p>RPN(Region Proposal Network)은 feature map을 입력으로 받아 후보 영역을 내는 작은 신경망이다. 영상이 &quot;RPN은 image를 다시 보지 않는다&quot;고 한 것은 입력이 원래 image가 아니라 feature map이라는 뜻이다.</p>
+<p>동작은 sliding window다. feature map 위에 작은 창(논문은 3x3 칸)을 놓고, 그 창 안의 숫자를 작은 네트워크에 넣는다. 창을 한 칸씩 옮겨 가며 feature map의 모든 자리에서 같은 계산을 한다. 창이 3x3 칸이어도 그 칸들이 image에서 보는 범위는 넓다(논문은 VGG에서 228 px라고 적었다). 앞쪽 convolution 층을 거치며 이미 넓은 영역의 정보가 모여 있기 때문이다.</p>
+<p>모든 자리에서 같은 계산을 반복하는 것은 곧 convolution이다. 그래서 RPN은 3x3 convolution 하나와 그 뒤의 1x1 convolution 두 개로 구현된다. 논문은 이것을 fully convolutional network라고 불렀다. 전부 convolution이라 입력 image 크기가 달라도 그대로 돌아간다.</p>
+<p>창 하나가 낸 vector(VGG-16에서 512개 숫자)는 두 갈래 출력으로 간다. 하나는 박스를 얼마나 고칠지, 다른 하나는 물체일 가능성이다. 둘 다 아래의 anchor box를 기준으로 한다.</p>
+<h2 id="anchor-box">anchor box</h2>
+<p>anchor box는 feature map 칸마다 미리 깔아 두는 기준 박스다. 영상의 &quot;위치마다 크기와 비율이 다른 앵커 박스를 9개씩&quot;이 이것이다. 9개는 크기 세 가지와 가로세로 비율 세 가지(1:1, 1:2, 2:1)를 조합한 수다.</p>
+<p>anchor가 필요한 이유는 물체의 크기와 모양이 다양해서다. 서 있는 사람은 세로로 길고, 자동차는 가로로 길고, 멀리 있는 물체는 작다. 창 하나가 박스 하나만 예측하게 하면 이 다양성을 다루기 어렵다. 대신 모양이 다른 기준 9개를 두고, 각 기준을 조금씩 고치게 한다. 큰 박스를 처음부터 맞히는 것보다 &quot;가장 비슷한 기준에서 얼마나 움직이고 늘릴지&quot;를 맞히는 것이 쉽다.</p>
+<p>이전 방법들은 크기 문제를 image를 여러 크기로 줄였다 늘려 반복 계산하는 방식(image pyramid)으로 풀었다. anchor를 쓰면 image 한 크기, 계산 한 번으로 여러 크기를 다룬다. 논문은 이것을 &quot;pyramid of anchors&quot;라고 불렀다.</p>
+<p>anchor는 feature map 모든 칸에 같은 방식으로 깔리고 같은 계산을 거친다. 그래서 물체가 image 안에서 옮겨 가도 같은 박스가 옮겨 간 자리에서 나온다. 논문은 이 성질을 translation invariant라고 적었다. CNN이 같은 필터를 모든 위치에 쓰는 것과 같은 생각이다. <a href="/ai/vit/">ViT 글</a>의 inductive bias 절에 같은 성질이 나온다.</p>
+<h2 id="box-regression">box regression</h2>
+<p>anchor마다 박스를 &quot;얼마나 고칠지&quot;를 예측하는 것이 box regression이다. 출력은 숫자 네 개로, 중심을 가로로 얼마나 옮길지, 세로로 얼마나 옮길지, 너비를 얼마나 늘릴지, 높이를 얼마나 늘릴지다. 옮기는 양은 anchor 크기에 비례한 비율로, 늘리는 양은 로그 비율로 나타낸다. 큰 anchor와 작은 anchor가 같은 크기의 숫자로 학습되게 하려는 것이다.</p>
+<p>regression은 분류와 달리 정해진 범주가 아니라 연속된 값을 맞히는 문제를 말한다. <a href="/ai/ml-algorithms/">머신러닝 알고리즘 5가지</a>의 선형 회귀와 같은 regression이다.</p>
+<h2 id="objectness-점수">objectness 점수</h2>
+<p>objectness는 그 anchor 자리에 &quot;어떤 물체든&quot; 있을 가능성이다. 사람인지 자동차인지는 따지지 않고 물체인지 배경인지만 본다. 종류를 가리는 일은 2단계의 탐지 부분이 한다.</p>
+<p>논문 구현은 anchor 하나당 &quot;물체&quot;와 &quot;배경&quot; 점수 두 개를 내고 softmax로 확률로 바꾼다. 그래서 feature map 한 칸의 출력은 objectness 18개(9 x 2)와 보정값 36개(9 x 4)다.</p>
+<h2 id="학습-정답-박스와-iou">학습: 정답 박스와 IoU</h2>
+<p>RPN을 학습시키려면 각 anchor가 &quot;물체&quot;인지 &quot;배경&quot;인지 정답이 있어야 한다. 사람이 그려 둔 정답 박스(ground truth)와 얼마나 겹치는지로 정한다.</p>
+<p>겹침은 IoU(Intersection over Union)로 잰다. 두 박스가 겹친 넓이를 두 박스를 합친 넓이로 나눈 값이다. 완전히 같으면 1, 전혀 안 겹치면 0이다.</p>
+<p>정답 박스와 많이 겹치는 anchor는 &quot;물체&quot;, 거의 안 겹치는 anchor는 &quot;배경&quot;으로 라벨을 붙이고, 중간인 anchor는 학습에 쓰지 않는다. &quot;물체&quot; anchor에 대해서만 정답 박스로 가는 보정값을 맞히도록 box regression을 학습한다. 배경 anchor는 고칠 박스가 없기 때문이다.</p>
+<p>loss는 두 가지를 더한 것이다. objectness를 맞히는 분류 loss와 보정값을 맞히는 regression loss다. 이렇게 여러 목표를 한 loss로 묶는 것을 multi-task loss라고 한다. Fast R-CNN의 탐지 부분도 같은 형태다.</p>
+<h2 id="후보-정리-nms">후보 정리: NMS</h2>
+<p>feature map 모든 칸에 anchor 9개씩이면 image 한 장에 수만 개의 박스가 나온다. 한 물체 주변에서 비슷한 박스가 여러 개 겹쳐 나온다.</p>
+<p>NMS(non-maximum suppression)로 이것을 정리한다. 점수가 가장 높은 박스를 고르고, 그 박스와 많이 겹치는 나머지 박스를 지운다. 이것을 반복하면 물체마다 대표 박스 하나쯤만 남는다. 그 뒤 점수 순으로 위에서 정해진 개수만 탐지 부분에 넘긴다.</p>
+<h2 id="convolution-계산-공유와-그-학습">convolution 계산 공유와 그 학습</h2>
+<p>영상이 &quot;무거운 합성곱 계산은 탐지기와 나눴다&quot;고 한 부분이 이 논문의 중심이다. image를 CNN에 한 번 통과시켜 feature map을 만들고, RPN과 탐지 부분이 같은 feature map을 쓴다. CNN 통과가 전체 계산의 대부분이라, 이것을 나눠 쓰면 RPN이 더하는 계산은 얹은 층 몇 개뿐이다. 영상의 &quot;10 ms&quot;가 이 추가분이다.</p>
+<p>다만 공유하려면 학습이 까다롭다. RPN은 &quot;물체인지&quot;를, 탐지 부분은 &quot;무슨 물체인지&quot;를 배우는데, 둘이 같은 convolution 층을 각자의 목적대로 바꾸려 한다. 논문은 이것을 번갈아 학습해서 풀었다(아래 &quot;영상에 없는 내용&quot;). 영상은 학습 방법을 말하지 않는다.</p>
+<h2 id="영상에-없는-내용">영상에 없는 내용</h2>
+<p>논문 원문에서 확인한 것이다.</p>
+<ul>
+<li><strong>2초와 10 ms의 출처.</strong> 2초는 논문 서론의 Selective Search 설명이다(CPU 구현). 같은 서론은 EdgeBoxes라는 다른 방법이 0.2초라고 적었다. 10 ms는 서론에 &quot;예를 들어 image당 10ms&quot;로 나온다.</li>
+<li><strong>실제 측정 시간.</strong> 표는 이 절 끝에 있다. 표에서 Selective Search는 1.5초다. 영상의 &quot;2초&quot;는 서론의 어림값이다. 더 작은 ZF 모델로는 전체 59 ms, 17 fps다. 논문 제목의 &quot;Real-Time&quot;은 이 속도를 말하고, VGG-16으로는 5 fps다.</li>
+<li><strong>후보 수.</strong> NMS의 겹침 기준은 IoU 0.7이고, 그 뒤 image당 약 2,000개가 남는다. 학습 때는 2,000개를 쓰고, 시험 때는 상위 300개만 써도 Selective Search 2,000개보다 정확했다. 영역별 처리 시간이 174 ms에서 47 ms로 준 것은 후보가 적은 영향으로 보인다(논문이 이유를 따로 적지는 않음).</li>
+<li><strong>anchor 설정.</strong> 크기는 넓이 128², 256², 512² px 세 가지, 비율은 1:1, 1:2, 2:1이다. image는 짧은 변을 600 px로 맞춘 뒤 넣는다. 1000x600 image에서 anchor는 약 2만 개(60 x 40 x 9)이고, image 경계를 넘는 것을 빼면 학습에 쓰는 것은 약 6,000개다.</li>
+<li><strong>라벨 기준.</strong> 정답 박스와 IoU 0.7 넘게 겹치거나 가장 많이 겹치는 anchor가 &quot;물체&quot;, 모든 정답 박스와 IoU 0.3 아래면 &quot;배경&quot;이다. 한 image에서 anchor 256개를 뽑아 한 번의 학습 단위로 쓰고, 물체와 배경을 최대 1:1로 맞춘다.</li>
+<li><strong>출력 층 크기.</strong> anchor 방식의 출력 층 parameter는 2.8만 개(512 x 6 x 9)로, 비교 대상인 MultiBox(anchor 800개를 k-means로 만듦)의 610만 개보다 두 자릿수 적다. 논문은 그래서 작은 데이터셋에서 overfitting 위험이 적다고 적었다.</li>
+<li><strong>4단계 번갈아 학습.</strong> (1) ImageNet으로 사전학습한 모델에서 시작해 RPN을 학습. (2) 그 RPN의 후보로 Fast R-CNN을 따로 학습. 이때까지는 convolution 층을 공유하지 않음. (3) Fast R-CNN의 convolution 층을 가져와 고정하고 RPN 고유 층만 다시 학습. (4) 같은 convolution 층을 고정한 채 Fast R-CNN 고유 층만 다시 학습. 이렇게 두 네트워크가 같은 convolution 층을 갖게 된다.</li>
+<li><strong>정확도.</strong> PASCAL VOC 2007 test에서 Selective Search 2,000개를 쓴 Fast R-CNN은 mAP 66.9%, RPN 300개를 쓰고 convolution을 공유한 Faster R-CNN은 69.9%다. VOC 2007과 2012 학습 데이터를 합치면 73.2%다. mAP는 물체 종류마다 탐지가 얼마나 정확한지(놓친 것과 잘못 찾은 것을 모두 반영)를 낸 뒤 평균한 값이다. MS COCO 결과와 2015년 ILSVRC, COCO 대회 여러 부문 1위 팀의 기반이 됐다는 내용도 초록에 있다.</li>
+<li><strong>attention이라는 표현.</strong> 초록은 RPN이 통합 네트워크에게 &quot;어디를 볼지&quot; 알려 준다며 당시 유행하던 &#x27;attention&#x27;이라는 말을 빌려 썼다. <a href="/ai/transformer/">Transformer</a>의 attention 연산과는 다른 것이다.</li>
+<li><strong>영상에 안 나온 이름들.</strong> 게시글 해시태그의 FastRCNN과 SelectiveSearch는 본문의 Selective Search 절과 R-CNN 절에 있다. 논문이 실험한 backbone은 ZF(convolution 층 5개)와 VGG-16(공유하는 convolution 층 13개)이다.</li>
+</ul>
+<p>K40 GPU, VGG-16에서 잰 시간이다(논문 표 5).</p>
+<div class="table" tabindex="0" role="region" aria-label="영상에 없는 내용 표">
+<table class="t-wide">
+<thead><tr><th scope="col">구성</th><th scope="col">convolution</th><th scope="col">후보 영역</th><th scope="col">영역별 처리</th><th scope="col">전체</th><th scope="col">속도</th></tr></thead>
+<tbody>
+<tr><td>Selective Search + Fast R-CNN</td><td>146 ms</td><td>1,510 ms (CPU)</td><td>174 ms</td><td>1,830 ms</td><td>0.5 fps</td></tr>
+<tr><td>RPN + Fast R-CNN</td><td>141 ms</td><td>10 ms</td><td>47 ms</td><td>198 ms</td><td>5 fps</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="확인-질문">확인 질문</h2>
+<ol>
+<li><div>object detection은 image 분류와 출력이 어떻게 다른가요? 출력 개수가 정해져 있지 않다는 것이 왜 문제인가요?</div></li>
+<li><div>Fast R-CNN이 나온 뒤 Selective Search가 병목이 된 이유는 무엇인가요?</div></li>
+<li><div>RPN이 &quot;image를 다시 보지 않는다&quot;는 것은 RPN의 입력이 무엇이라는 뜻인가요?</div></li>
+<li><div>anchor box를 한 자리에 9개씩 두는 이유는 무엇인가요? box regression은 anchor를 기준으로 무엇을 예측하나요?</div></li>
+<li><div>RPN이 더하는 계산이 layer 몇 개뿐일 수 있는 이유를 convolution 계산 공유로 설명하면 어떻게 되나요?</div></li>
+</ol>
+<h2 id="이-글에-대해">이 글에 대해</h2>
+<ul>
+<li>원본: &quot;Refivu 논문 해설&quot; 계정의 <a href="https://www.instagram.com/reel/Dg15T3dsPr_/" rel="noopener">2026-12-12 릴스</a>, 1분 8초. 게시글에 따르면 AI가 논문을 정리해 만든 영상</li>
+<li>논문: &quot;Faster R-CNN: Towards Real-Time Object Detection with Region Proposal Networks&quot;(arXiv:1506.01497)</li>
+<li>근거: 음성을 받아쓴 대본과 게시글 설명. 영상 화면은 보지 않음. 초록과 논문 본문(arXiv PDF)과 대조</li>
+<li>구성: object detection이 무엇인지부터 시작해 영상이 설명 없이 지나간 개념을 절마다 하나씩 풀이. 풀이에는 영상에 없는 설명이 들어 있음</li>
+<li>미확인: 0:13에서 영상이 Fast R-CNN이라고 했는지 Faster R-CNN이라고 했는지(소리를 듣지 않음). 1:03 이후 영상 내용(대본이 반복 오류로 망가짐)</li>
+<li>그림: RPN이 feature map 한 자리에서 anchor 9개에 대해 무엇을 예측하는지와, feature map을 RPN과 탐지 부분이 함께 쓰는 전체 흐름</li>
+<li>관련 글: CNN과 VGG-16은 <a href="/ai/vgg/">VGG</a>, 분류 모델과 inductive bias는 <a href="/ai/vit/">ViT</a>, regression은 <a href="/ai/ml-algorithms/">머신러닝 알고리즘 5가지</a></li>
+</ul>
+      </div>
+    </div>
+  </article>
+
+  <nav class="after grid" aria-label="돌아가기">
+    <a class="back" href="/ai/"><span class="ln" aria-hidden="true"></span>AI 글 목록</a>
+    <a class="up" href="#">맨 위로</a>
+  </nav>
+
+  <section class="more grid" aria-labelledby="h-more">
+    <h2 id="h-more">AI의 다른 글</h2>
+    <ol>
+      <li><a href="/ai/refivu-papers/"><time class="num" datetime="2026-12-17">2026.12.17</time><span class="t">Refivu 논문 해설 모음</span><span class="k">모음</span></a></li>
+      <li><a href="/ai/xgboost/"><time class="num" datetime="2026-12-17">2026.12.17</time><span class="t">XGBoost: 큰 데이터용 트리 부스팅 시스템</span><span class="k">논문 해설</span></a></li>
+      <li><a href="/ai/vgg/"><time class="num" datetime="2026-12-17">2026.12.17</time><span class="t">VGG: 작은 필터를 깊게 쌓은 CNN</span><span class="k">논문 해설</span></a></li>
+      <li><a href="/ai/gpt3/"><time class="num" datetime="2026-12-17">2026.12.17</time><span class="t">GPT-3와 few-shot 학습</span><span class="k">논문 해설</span></a></li>
+      <li><a href="/ai/clip/"><time class="num" datetime="2026-12-17">2026.12.17</time><span class="t">CLIP, 사진과 캡션으로 배운 이미지 분류</span><span class="k">논문 해설</span></a></li>
+      <li><a href="/ai/videosrc/"><time class="num" datetime="2026-12-17">2026.12.17</time><span class="t">VideoSRC, 영상 생성 모델이 스스로 만든 깊이로 카메라 움직이기</span><span class="k">논문 해설</span></a></li>
+      <li><a href="/ai/llm-secret-leak/"><time class="num" datetime="2026-12-17">2026.12.17</time><span class="t">상관없는 답으로 새는 비밀 (subliminal leakage)</span><span class="k">논문 해설</span></a></li>
+      <li><a href="/ai/memctrl/"><time class="num" datetime="2026-12-17">2026.12.17</time><span class="t">MemCtrl, 에이전트 메모리의 잊기 요청</span><span class="k">논문 해설</span></a></li>
+      <li><a href="/ai/harness-tax/"><time class="num" datetime="2026-12-17">2026.12.17</time><span class="t">HarnessTax, 코딩 에이전트 harness가 만드는 비용 차이</span><span class="k">논문 해설</span></a></li>
+      <li><a href="/ai/cooperation-bench/"><time class="num" datetime="2026-12-17">2026.12.17</time><span class="t">Cooperation Bench</span><span class="k">논문 해설</span></a></li>
+      <li><a href="/ai/owasp/"><time class="num" datetime="2026-12-16">2026.12.16</time><span class="t">OWASP와 Top 10 목록</span><span class="k">질문 정리</span></a></li>
+      <li><a href="/ai/cisa-aof/"><time class="num" datetime="2026-12-16">2026.12.16</time><span class="t">CISA 경보 - 공격용 agent framework의 악용과 방어</span><span class="k">발표 해설</span></a></li>
+      <li><a href="/ai/ai-attacks/"><time class="num" datetime="2026-12-15">2026.12.15</time><span class="t">AI를 이용한 사이버 공격</span><span class="k">질문 정리</span></a></li>
+      <li><a href="/ai/world-models/"><time class="num" datetime="2026-12-15">2026.12.15</time><span class="t">월드모델(world model)</span><span class="k">질문 정리</span></a></li>
+      <li><a href="/ai/unlearning/"><time class="num" datetime="2026-12-15">2026.12.15</time><span class="t">머신 언러닝(machine unlearning)</span><span class="k">질문 정리</span></a></li>
+      <li><a href="/ai/gartner-2027/"><time class="num" datetime="2026-12-15">2026.12.15</time><span class="t">Gartner 2027년 전략 기술 트렌드</span><span class="k">발표 해설</span></a></li>
+      <li><a href="/ai/vit/"><time class="num" datetime="2026-12-14">2026.12.14</time><span class="t">Vision Transformer (ViT)</span><span class="k">논문 해설</span></a></li>
+      <li><a href="/ai/npu-gpu/"><time class="num" datetime="2026-12-14">2026.12.14</time><span class="t">NPU와 GPU</span><span class="k">질문 정리</span></a></li>
+      <li><a href="/ai/transformer/"><time class="num" datetime="2026-12-06">2026.12.06</time><span class="t">트랜스포머 동작 원리</span><span class="k">영상 해설</span></a></li>
+      <li><a href="/ai/ml-algorithms/"><time class="num" datetime="2026-12-01">2026.12.01</time><span class="t">머신러닝 알고리즘 5가지</span><span class="k">영상 해설</span></a></li>
+    </ol>
+  </section>
+
+  <footer class="colophon grid">
+    <span class="l"><a href="/">zoona.com</a>, <span class="num">2026</span></span>
+    <span class="r">발표 자료는 <a href="https://decks.zoona.com/">decks.zoona.com<span class="arr" aria-hidden="true">&#8599;</span></a></span>
+  </footer>
+</div>
+<script async src="https://vosne-romanee.tail2a32bf.ts.net:8766/embed.js?doc=faster-rcnn"></script>
+</body>
+</html>
