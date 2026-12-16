@@ -4,7 +4,7 @@
   var A = window.DArt, Q = new URLSearchParams(location.search);
   var theme = document.documentElement.getAttribute("data-theme");
   var reduced = matchMedia("(prefers-reduced-motion: reduce)").matches || Q.get("motion") === "0";
-  var KEY = document.body.dataset.room, BASE = document.body.dataset.mode || undefined;
+  var KEY = document.body.dataset.room, BASE = document.body.dataset.mode || undefined; // 그림 주제는 전시실마다 하나로 고정
   var ri = 0;
   for (var k = 0; k < A.ROOMS.length; k++) if (A.ROOMS[k].key === KEY) ri = k;
   var pal = A.palette(theme, ri), room = A.ROOMS[ri];
@@ -55,14 +55,6 @@
     if (ptr.on) { ptr.x = (x - h[0]) / h[2]; ptr.y = (y - h[1]) / h[3]; }
     if (reduced && ptr.on) still();
   });
-  // 글에 올리면 그림 주제가 바뀐다
-  var links = document.querySelectorAll(".list a");
-  function setMode(m) { if (!m || st.mode === m) return; st.mode = m; if (reduced) still(); }
-  links.forEach(function (a) {
-    a.addEventListener("pointerenter", function () { setMode(a.dataset.mode); });
-    a.addEventListener("focus", function () { setMode(a.dataset.mode); });
-  });
-  document.querySelector(".list").addEventListener("pointerleave", function () { if (!document.activeElement || !document.activeElement.closest(".list")) setMode(BASE); });
   addEventListener("keydown", function (e) { if (e.key === "Escape") location.href = "/" + (window.__keepQuery || "") + "#" + KEY; });
 
   layout();
