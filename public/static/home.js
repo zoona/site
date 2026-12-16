@@ -317,8 +317,9 @@
     $cbar.style.width = (c / (N - 1) * 100) + "%";
   }
   function frame(now) {
-    var dt = Math.min(0.05, (now - lastT) / 1000); lastT = now;
-    var t = (now - t0) / 1000;
+    var dt = Math.max(0, Math.min(0.05, (now - lastT) / 1000)); lastT = now;
+    // 화면 갱신 시각(now)은 이 스크립트가 시작한 t0보다 조금 이를 수 있다. 음수 시간이면 그림 쪽에서 없는 칸을 읽어 멈추므로 0에서 자른다.
+    var t = Math.max(0, (now - t0) / 1000);
     var prev = S.cur;
     if (!S.enter) S.cur += (S.target - S.cur) * (1 - Math.exp(-dt * 6.2));
     if (Math.abs(S.target - S.cur) < 0.0005) S.cur = S.target;
@@ -358,7 +359,7 @@
           } else alpha = 1 - Math.min(1, E.e * 1.6);
         }
         if (!visible || alpha <= 0.001) { p.card.style.opacity = 0; return; }
-        paint(p, t);
+        try { paint(p, t); } catch (err) { reportOnce(err); }
         gl.bindTexture(gl.TEXTURE_2D, p.tex);
         gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, p.c);
         gl.uniform4f(loc.r, r[0], r[1], r[2], r[3]);
@@ -370,7 +371,7 @@
         gl.uniform1f(loc.par, Math.max(-0.018, Math.min(0.018, (p.i - S.cur) * 0.02)));
         gl.drawElements(gl.TRIANGLES, icount, gl.UNSIGNED_SHORT, 0);
         placeCard(p, alpha);
-        paintMini(p, t);
+        try { paintMini(p, t); } catch (err) { reportOnce(err); }
       });
     } else {
       plates.forEach(function (p) {
@@ -405,6 +406,9 @@
     return [m, mob ? 62 : 80, w, h, mob ? 8 : 12];
   }
   function lerpRect(r, T, e) { return [r[0] + (T[0] - r[0]) * e, r[1] + (T[1] - r[1]) * e, r[2] + (T[2] - r[2]) * e, r[3] + (T[3] - r[3]) * e]; }
+  // 그림 하나의 오류가 그리기 반복 전체를 멈추지 않게 한다. 콘솔에는 한 번만 남긴다.
+  var reported = false;
+  function reportOnce(err) { if (!reported) { reported = true; console.error(err); } }
   function placeCard(p, alpha) {
     var r = plateRect(p.i), d = p.i - S.cur;
     var x = r[0] + r[2] * (L.mob ? 0.56 : 0.64) + d * L.S * 0.14, y = r[1] + r[3] - L.ch * (L.mob ? 0.42 : 0.46);

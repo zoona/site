@@ -398,7 +398,7 @@
       var g = pr([gx, F.floor, gz]); if (g[2] < 1.8) continue; var r = clamp(1.6 * u * (3.5 / g[2]), 0.5 * u, 2 * u);
       ctx.fillRect(g[0] - r / 2, g[1] - r / 2, r, r);
     }
-    var head = Math.floor((t * 30) % N), trail = 420, w = 0.06;
+    var head = ((Math.floor(t * 30) % N) + N) % N, trail = 420, w = 0.06; // 음수 시간에도 0..N-1
     // 전체 궤적: 리본 가장자리 두 줄
     var Lp = [], Rp = [];
     for (var i = 0; i < N; i += 2) {

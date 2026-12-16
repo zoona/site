@@ -34,7 +34,7 @@
   function ease(k) { return k < .5 ? 16 * k * k * k * k * k : 1 - Math.pow(-2 * k + 2, 5) / 2; }
 
   function frame(now) {
-    var t = tOff + (now - t0) / 1000, e = 1;
+    var t = tOff + Math.max(0, (now - t0) / 1000), e = 1; // 첫 장면의 now가 t0보다 이를 수 있다
     if (anim) { e = ease(Math.min(1, (now - anim.s) / anim.d)); }
     var h = L.hero, r = [h[0] * e, h[1] * e, L.vw + (h[2] - L.vw) * e, L.vh + (h[3] - L.vh) * e], rad = L.rad * e;
     c.style.clipPath = "inset(" + r[1] + "px " + (L.vw - r[0] - r[2]) + "px " + (L.vh - r[1] - r[3]) + "px " + r[0] + "px round " + rad + "px)";
