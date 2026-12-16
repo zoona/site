@@ -279,7 +279,9 @@
   function arrive(i) {
     if (ROOMS[i].href) {
       try { sessionStorage.setItem("d-enter", JSON.stringify({ t: (performance.now() - t0) / 1000, at: Date.now() })); } catch (e) {}
-      location.href = ROOMS[i].href + KEEP; return;
+      location.href = ROOMS[i].href + KEEP;
+      // 이동이 취소되거나(뒤로 가기를 빨리 누름 등) 이 페이지가 그대로 남으면 들어가기 상태를 풀어 다시 조작되게 한다.
+      setTimeout(resetEnter, 4000); return;
     }
     S.inRoom = i;
     document.getElementById("soonT").textContent = ROOMS[i].en;
@@ -385,7 +387,7 @@
     }
 
     if (E && E.done) {
-      if (S.enter.dir > 0) { var ei = S.enter.i; S.enter = null; arrive(ei); if (ROOMS[ei].href) return; }
+      if (S.enter.dir > 0) { var ei = S.enter.i; S.enter = null; arrive(ei); if (ROOMS[ei].href) { running = false; return; } }
       else { S.enter = null; document.body.classList.remove("entering"); document.getElementById("enter").focus({ preventScroll: true }); }
     }
     var moving = Math.abs(S.target - S.cur) > 0.0005 || Math.abs(S.vel) > 0.002 || S.enter;
@@ -394,7 +396,9 @@
   function placeCard(p, alpha) {
     var r = plateRect(p.i), d = p.i - S.cur;
     var x = r[0] + r[2] * (L.mob ? 0.56 : 0.64) + d * L.S * 0.14, y = r[1] + r[3] - L.ch * (L.mob ? 0.42 : 0.46);
-    var o = Math.max(0, 1 - Math.abs(d) * 1.2) * alpha;
+    // 작은 카드는 휘지 않는 DOM이라, 판이 움직이며 휘는 동안 그대로 보이면 판 밖으로 삐져나온 사각형과 그림자가 남는다.
+    // 넘기는 동안은 빨리 사라지고 멈춘 뒤에 다시 나타나게 한다.
+    var o = Math.max(0, 1 - Math.abs(d) * 4) * Math.max(0, 1 - Math.abs(S.bend) * 12) * alpha;
     p.card.style.opacity = o;
     p.card.style.transform = "translate3d(" + x + "px," + y + "px,0) skewX(" + (-S.bend * 6) + "deg)";
   }
@@ -421,5 +425,7 @@
     kick();
   });
   // 다른 탭에서 돌아왔을 때 들어가기 상태 정리
-  addEventListener("pageshow", function (e) { if (e.persisted) { S.enter = null; S.inRoom = -1; document.body.classList.remove("entering"); kick(); } });
+  // 뒤로 가기로 이 페이지가 캐시에서 그대로 살아났을 때 들어가기 상태를 풀고 그리기를 다시 시작한다.
+  function resetEnter() { S.enter = null; S.inRoom = -1; document.body.classList.remove("entering"); running = false; kick(); }
+  addEventListener("pageshow", function (e) { if (e.persisted) resetEnter(); });
 })();
