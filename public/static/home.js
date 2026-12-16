@@ -86,7 +86,7 @@
     ].join("\n");
     var fs = [
       "#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\nvarying vec2 v; uniform sampler2D tex; uniform vec4 r; uniform vec2 tsz;",
-      "uniform float rad, vel, alpha, zoom, par, time;",
+      "uniform float rad, vel, alpha, zoom, par, time, fx;",
       "void main(){",
       " vec2 px=(v-0.5)*r.zw; vec2 hb=r.zw*0.5; vec2 q=abs(px)-hb+rad;",
       " float d=length(max(q,0.0))+min(max(q.x,q.y),0.0)-rad; float m=clamp(0.5-d,0.0,1.0);",
@@ -95,15 +95,15 @@
       " float s=vel*0.0035;",
       " vec3 col=vec3(texture2D(tex,uv+vec2(s,0.0)).r, texture2D(tex,uv).g, texture2D(tex,uv-vec2(s,0.0)).b);",
       " float g=fract(sin(dot(gl_FragCoord.xy+vec2(time*61.0,time*17.0),vec2(12.9898,78.233)))*43758.5453);",
-      " col += (g-0.5)*0.022;",
-      " float e=1.0-smoothstep(0.35,0.9,length((v-0.5)*vec2(1.0,1.2))); col*=0.965+0.035*e;",
+      " col += (g-0.5)*0.022*fx;",
+      " float e=1.0-smoothstep(0.35,0.9,length((v-0.5)*vec2(1.0,1.2))); col*=1.0-0.035*fx*(1.0-e);",
       " gl_FragColor=vec4(col*m*alpha, m*alpha); }"
     ].join("\n");
     function sh(type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; }
     prog = gl.createProgram(); gl.attachShader(prog, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(prog);
     if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error("link");
     gl.useProgram(prog);
-    ["r", "res", "vel", "tex", "tsz", "rad", "alpha", "zoom", "par", "time"].forEach(function (k) { loc[k] = gl.getUniformLocation(prog, k); });
+    ["r", "res", "vel", "tex", "tsz", "rad", "alpha", "zoom", "par", "time", "fx"].forEach(function (k) { loc[k] = gl.getUniformLocation(prog, k); });
     var GX = 40, GY = 24, verts = [], idx = [];
     for (var y = 0; y <= GY; y++) for (var x = 0; x <= GX; x++) verts.push(x / GX, y / GY);
     for (y = 0; y < GY; y++) for (x = 0; x < GX; x++) { var a = y * (GX + 1) + x, b = a + 1, c = a + GX + 1, d = c + 1; idx.push(a, b, c, b, d, c); }
@@ -349,13 +349,20 @@
       gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
       gl.uniform2f(loc.res, L.vw, L.vh); gl.uniform1f(loc.time, t);
       plates.forEach(function (p) {
-        var r = plateRect(p.i), alpha = 1, rad = L.rad, bend = S.bend;
+        var r = plateRect(p.i), alpha = 1, rad = L.rad, bend = S.bend, tw = L.W, th = L.H, fx = 1, zoom = 1.04, par = Math.max(-0.018, Math.min(0.018, (p.i - S.cur) * 0.02));
         var visible = r[0] + r[2] > -40 && r[0] < L.vw + 40;
         if (E) {
           if (p.i === E.i) {
             var T = goal(E.i);
             r = lerpRect(r, T, E.e);
             rad = L.rad + (T[4] - L.rad) * E.e + 0.0001; bend = S.enter ? Math.sin(E.e * Math.PI) * 0.12 * S.enter.dir : 0; visible = true;
+            if (ROOMS[E.i].href) {
+              // 커지는 동안 판 그림을 지금 자리의 크기와 비율로 다시 그린다. 판 비율로 그린 그림을 잘라 늘리면
+              // 마지막 장면이 전시실 페이지의 첫 장면(같은 그림을 그 자리 비율로 그림)과 달라 바뀌는 순간 깜빡인다.
+              var cw = Math.max(2, Math.round(r[2] * L.dpr)), ch = Math.max(2, Math.round(r[3] * L.dpr));
+              if (p.c.width !== cw || p.c.height !== ch) { p.c.width = cw; p.c.height = ch; }
+              tw = r[2]; th = r[3]; zoom = 1; par = 0; bend *= 1 - E.e; fx = 1 - E.e; // 입자와 가장자리 어둡게도 전시실 페이지에는 없다
+            }
           } else alpha = 1 - Math.min(1, E.e * 1.6);
         }
         if (!visible || alpha <= 0.001) { p.card.style.opacity = 0; return; }
@@ -363,12 +370,13 @@
         gl.bindTexture(gl.TEXTURE_2D, p.tex);
         gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, p.c);
         gl.uniform4f(loc.r, r[0], r[1], r[2], r[3]);
-        gl.uniform2f(loc.tsz, L.W, L.H);
+        gl.uniform2f(loc.tsz, tw, th);
         gl.uniform1f(loc.vel, bend);
         gl.uniform1f(loc.rad, rad);
         gl.uniform1f(loc.alpha, alpha);
-        gl.uniform1f(loc.zoom, 1.04);
-        gl.uniform1f(loc.par, Math.max(-0.018, Math.min(0.018, (p.i - S.cur) * 0.02)));
+        gl.uniform1f(loc.zoom, zoom);
+        gl.uniform1f(loc.par, par);
+        gl.uniform1f(loc.fx, fx);
         gl.drawElements(gl.TRIANGLES, icount, gl.UNSIGNED_SHORT, 0);
         placeCard(p, alpha);
         try { paintMini(p, t); } catch (err) { reportOnce(err); }
@@ -442,6 +450,6 @@
   });
   // 다른 탭에서 돌아왔을 때 들어가기 상태 정리
   // 뒤로 가기로 이 페이지가 캐시에서 그대로 살아났을 때 들어가기 상태를 풀고 그리기를 다시 시작한다.
-  function resetEnter() { S.enter = null; S.inRoom = -1; document.body.classList.remove("entering"); running = false; kick(); }
+  function resetEnter() { S.enter = null; S.inRoom = -1; document.body.classList.remove("entering"); sizeCanvases(); running = false; kick(); }
   addEventListener("pageshow", function (e) { if (e.persisted) resetEnter(); });
 })();
