@@ -273,7 +273,7 @@
     if (reduced || MODE === "dom" && reduced) { arrive(i); return; }
     S.cur = S.target = i; // 정렬된 상태에서 시작
     document.body.classList.add("entering");
-    S.enter = { i: i, t: performance.now(), dur: MODE === "gl" ? 1250 : 900, dir: 1 };
+    S.enter = { i: i, t: performance.now(), dur: MODE === "gl" ? 950 : 800, dir: 1 };
     kick();
   }
   function arrive(i) {
@@ -352,8 +352,9 @@
         var visible = r[0] + r[2] > -40 && r[0] < L.vw + 40;
         if (E) {
           if (p.i === E.i) {
-            r = [r[0] + (0 - r[0]) * E.e, r[1] + (0 - r[1]) * E.e, r[2] + (L.vw - r[2]) * E.e, r[3] + (L.vh - r[3]) * E.e];
-            rad = L.rad * (1 - E.e) + 0.0001; bend = S.enter ? Math.sin(E.e * Math.PI) * 0.22 * S.enter.dir : 0; visible = true;
+            var T = goal(E.i);
+            r = lerpRect(r, T, E.e);
+            rad = L.rad + (T[4] - L.rad) * E.e + 0.0001; bend = S.enter ? Math.sin(E.e * Math.PI) * 0.12 * S.enter.dir : 0; visible = true;
           } else alpha = 1 - Math.min(1, E.e * 1.6);
         }
         if (!visible || alpha <= 0.001) { p.card.style.opacity = 0; return; }
@@ -375,7 +376,7 @@
       plates.forEach(function (p) {
         var r = plateRect(p.i), rad = L.rad, op = 1;
         if (E) {
-          if (p.i === E.i) { r = [r[0] * (1 - E.e), r[1] * (1 - E.e), r[2] + (L.vw - r[2]) * E.e, r[3] + (L.vh - r[3]) * E.e]; rad = L.rad * (1 - E.e); }
+          if (p.i === E.i) { var T2 = goal(E.i); r = lerpRect(r, T2, E.e); rad = L.rad + (T2[4] - L.rad) * E.e; }
           else op = 1 - Math.min(1, E.e * 1.6);
         }
         p.el.style.transform = "translate3d(" + r[0] + "px," + r[1] + "px,0) scale(" + (r[2] / L.W) + "," + (r[3] / L.H) + ")";
@@ -393,6 +394,17 @@
     var moving = Math.abs(S.target - S.cur) > 0.0005 || Math.abs(S.vel) > 0.002 || S.enter;
     if (MODE === "gl" || moving) requestAnimationFrame(frame); else running = false;
   }
+  // 판이 커져서 닿을 자리. 글이 있는 전시실은 그 페이지 맨 위 그림 자리(room.js layout의 hero와 같은 계산)까지만
+  // 커진다. 화면 전체로 커졌다가 다음 페이지에서 다시 줄어드는 왕복이 없고, 페이지가 바뀌는 순간 같은 자리에 같은 그림이 있다.
+  // 준비 중인 전시실은 안내 화면이 덮으므로 화면 전체로 커진다.
+  function goal(i) {
+    var vw = L.vw, vh = L.vh;
+    if (!ROOMS[i].href) return [0, 0, vw, vh, 0];
+    var mob = vw < 760, m = Math.max(20, Math.min(46, vw * 0.032)), w = vw - m * 2;
+    var h = Math.round(mob ? Math.min(vh * 0.44, vw * 1.05) : Math.min(vh * 0.56, w * 0.44));
+    return [m, mob ? 62 : 80, w, h, mob ? 8 : 12];
+  }
+  function lerpRect(r, T, e) { return [r[0] + (T[0] - r[0]) * e, r[1] + (T[1] - r[1]) * e, r[2] + (T[2] - r[2]) * e, r[3] + (T[3] - r[3]) * e]; }
   function placeCard(p, alpha) {
     var r = plateRect(p.i), d = p.i - S.cur;
     var x = r[0] + r[2] * (L.mob ? 0.56 : 0.64) + d * L.S * 0.14, y = r[1] + r[3] - L.ch * (L.mob ? 0.42 : 0.46);

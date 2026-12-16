@@ -15,7 +15,8 @@
   var st = { mode: BASE }, ptr = { x: .5, y: .5, on: false };
   var L = {}, enter = window.__enter || null;
   var tOff = enter ? enter.t : 0, t0 = performance.now();
-  var anim = enter && !reduced ? { s: performance.now(), d: 1300 } : null;
+  // 첫 화면에서 들어오면 그림이 이미 제자리 크기로 와 있다(home.js goal). 여기서는 더 움직이지 않고 글 목록만 올린다.
+  var anim = null;
 
   function layout() {
     var vw = document.documentElement.clientWidth, vh = innerHeight, mob = vw < 760;
@@ -67,11 +68,11 @@
   layout();
   addEventListener("resize", function () { layout(); if (reduced) still(); });
   var ready = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
-  if (enter) frame(performance.now()); // 첫 장면을 바로 화면 전체로
-  Promise.race([ready, new Promise(function (r) { setTimeout(r, 1200); })]).then(function () {
+  if (enter) frame(performance.now()); // 첫 장면을 바로 그려 페이지가 바뀌는 순간 빈 화면이 없게
+  Promise.race([ready, new Promise(function (r) { setTimeout(r, enter ? 300 : 1200); })]).then(function () {
     if (reduced) { still(); document.documentElement.classList.add("go"); return; }
     if (anim) anim.s = performance.now();
     requestAnimationFrame(frame);
-    setTimeout(function () { document.documentElement.classList.add("go"); }, anim ? 520 : 0);
+    setTimeout(function () { document.documentElement.classList.add("go"); }, enter ? 60 : 0);
   });
 })();

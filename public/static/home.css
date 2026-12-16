@@ -124,3 +124,9 @@ body.entering .card { opacity: 0 !important; transition: opacity .35s ease; }
   .hint { display: none; }
   .count { bottom: 18px; }
 }
+
+/* 첫 화면과 전시실 사이를 오갈 때 페이지 바뀜을 깜빡임 없이 겹쳐 잇는다(두 페이지가 모두 켜야 동작). */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .3s; }
+}
