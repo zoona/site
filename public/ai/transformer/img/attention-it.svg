@@ -1,31 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 330" font-family="-apple-system, 'Apple SD Gothic Neo', sans-serif">
-  <rect width="960" height="330" fill="#ffffff"/>
-  <text x="20" y="30" font-size="14" fill="#4b5563">"it"의 query를 다른 토큰의 key와 비교해 나온 비율 (영상의 예시 값)</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 324" font-family="'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', system-ui, sans-serif">
+<text x="20" y="24" font-size="13" font-weight="700" fill="#1a2229" fill-opacity=".6">"it"의 query를 다른 토큰의 key와 비교해 나온 비율 (영상의 예시 값)</text>
 
-  <!-- 토큰 줄 -->
-  <g font-size="17" text-anchor="middle" fill="#1f2937">
-    <g><rect x="20" y="230" width="66" height="40" rx="8" fill="#f3f4f6" stroke="#c9ced6"/><text x="53" y="256">The</text></g>
-    <g><rect x="96" y="230" width="92" height="40" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text x="142" y="256" font-weight="700">animal</text></g>
-    <g><rect x="198" y="230" width="80" height="40" rx="8" fill="#f3f4f6" stroke="#c9ced6"/><text x="238" y="256">didn't</text></g>
-    <g><rect x="288" y="230" width="76" height="40" rx="8" fill="#f3f4f6" stroke="#c9ced6"/><text x="326" y="256">cross</text></g>
-    <g><rect x="374" y="230" width="58" height="40" rx="8" fill="#f3f4f6" stroke="#c9ced6"/><text x="403" y="256">the</text></g>
-    <g><rect x="442" y="230" width="84" height="40" rx="8" fill="#eef2ff" stroke="#93a3d8"/><text x="484" y="256">street</text></g>
-    <g><rect x="536" y="230" width="100" height="40" rx="8" fill="#f3f4f6" stroke="#c9ced6"/><text x="586" y="256">because</text></g>
-    <g><rect x="646" y="230" width="48" height="40" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><text x="670" y="256" font-weight="700">it</text></g>
-    <g><rect x="704" y="230" width="60" height="40" rx="8" fill="#f3f4f6" stroke="#c9ced6"/><text x="734" y="256">was</text></g>
-    <g><rect x="774" y="230" width="52" height="40" rx="8" fill="#f3f4f6" stroke="#c9ced6"/><text x="800" y="256">too</text></g>
-    <g><rect x="836" y="230" width="72" height="40" rx="8" fill="#f3f4f6" stroke="#c9ced6"/><text x="872" y="256">tired</text></g>
-  </g>
+<path d="M538 216 C538 58 119 58 119 216" fill="none" stroke="#1a2229" stroke-opacity=".78" stroke-width="8" stroke-linecap="round"/>
+<path d="M538 216 C538 138 391 138 391 216" fill="none" stroke="#1a2229" stroke-opacity=".45" stroke-width="2.5" stroke-linecap="round"/>
+<text x="328" y="86" font-size="15" font-weight="700" fill="#1a2229" text-anchor="middle">75%</text>
+<text x="464" y="150" font-size="13" font-weight="700" fill="#1a2229" fill-opacity=".7" text-anchor="middle">17%</text>
 
-  <!-- 주목 선: it에서 animal, street로 -->
-  <path d="M670,228 C670,60 142,60 142,228" fill="none" stroke="#2563eb" stroke-width="9" stroke-linecap="round" opacity="0.85"/>
-  <path d="M670,228 C670,140 484,140 484,228" fill="none" stroke="#93a3d8" stroke-width="3" stroke-linecap="round"/>
+<rect x="22" y="220" width="52" height="34" rx="5" fill="#1a2229" fill-opacity=".08"/><text x="48" y="242" font-size="14" fill="#1a2229" text-anchor="middle">The</text>
+<rect x="84" y="220" width="70" height="34" rx="5" fill="#1a2229" fill-opacity=".78"/><text x="119" y="242" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">animal</text>
+<rect x="164" y="220" width="62" height="34" rx="5" fill="#1a2229" fill-opacity=".08"/><text x="195" y="242" font-size="14" fill="#1a2229" text-anchor="middle">didn't</text>
+<rect x="236" y="220" width="58" height="34" rx="5" fill="#1a2229" fill-opacity=".08"/><text x="265" y="242" font-size="14" fill="#1a2229" text-anchor="middle">cross</text>
+<rect x="304" y="220" width="46" height="34" rx="5" fill="#1a2229" fill-opacity=".08"/><text x="327" y="242" font-size="14" fill="#1a2229" text-anchor="middle">the</text>
+<rect x="360" y="220" width="62" height="34" rx="5" fill="none" stroke="#1a2229" stroke-opacity=".9" stroke-width="1.2"/><text x="391" y="242" font-size="14" fill="#1a2229" text-anchor="middle">street</text>
+<rect x="432" y="220" width="76" height="34" rx="5" fill="#1a2229" fill-opacity=".08"/><text x="470" y="242" font-size="14" fill="#1a2229" text-anchor="middle">because</text>
+<rect x="518" y="220" width="40" height="34" rx="5" fill="#d24a1f"/><text x="538" y="242" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">it</text>
+<rect x="568" y="220" width="50" height="34" rx="5" fill="#1a2229" fill-opacity=".08"/><text x="593" y="242" font-size="14" fill="#1a2229" text-anchor="middle">was</text>
+<rect x="628" y="220" width="44" height="34" rx="5" fill="#1a2229" fill-opacity=".08"/><text x="650" y="242" font-size="14" fill="#1a2229" text-anchor="middle">too</text>
+<rect x="682" y="220" width="56" height="34" rx="5" fill="#1a2229" fill-opacity=".08"/><text x="710" y="242" font-size="14" fill="#1a2229" text-anchor="middle">tired</text>
 
-  <text x="406" y="84" font-size="22" font-weight="700" fill="#2563eb" text-anchor="middle">75%</text>
-  <text x="577" y="151" font-size="16" font-weight="700" fill="#6b7fbf" text-anchor="middle">17%</text>
-
-  <text x="670" y="296" font-size="13" fill="#b45309" text-anchor="middle">query: 누구를 가리키나</text>
-  <text x="142" y="296" font-size="13" fill="#2563eb" text-anchor="middle">key: 생물, 지칠 수 있음</text>
-  <text x="484" y="296" font-size="13" fill="#6b7fbf" text-anchor="middle">key: 장소</text>
-  <text x="20" y="320" font-size="13" fill="#6b7280">tired를 wide로 바꾸면 비율이 뒤집혀 street 쪽이 커진다. 나머지 토큰은 남은 8%를 나눠 갖는다.</text>
+<text x="538" y="276" font-size="12" fill="#d24a1f" text-anchor="middle">query: 누구를 가리키나</text>
+<text x="119" y="276" font-size="12" fill="#1a2229" fill-opacity=".78" text-anchor="middle">key: 생물, 지칠 수 있음</text>
+<text x="391" y="276" font-size="12" fill="#1a2229" fill-opacity=".78" text-anchor="middle">key: 장소</text>
+<line x1="20" y1="292" x2="740" y2="292" stroke="#1a2229" stroke-opacity=".16"/>
+<text x="20" y="314" font-size="12" fill="#1a2229" fill-opacity=".6">tired를 wide로 바꾸면 비율이 뒤집혀 street 쪽이 커진다. 나머지 토큰은 남은 8%를 나눠 갖는다.</text>
 </svg>

@@ -1,78 +1,68 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" font-family="-apple-system, 'Apple SD Gothic Neo', sans-serif">
-  <rect width="960" height="560" fill="#ffffff"/>
-  <defs>
-    <marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0L10 4L0 8z" fill="#444"/></marker>
-    <marker id="b" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0L10 4L0 8z" fill="#c2410c"/></marker>
-  </defs>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 424" font-family="'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', system-ui, sans-serif">
+<defs><marker id="ink" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0L9 4L0 8z" fill="#1a2229"/></marker>
+<marker id="acc" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0L9 4L0 8z" fill="#d24a1f"/></marker></defs>
+<text x="20" y="24" font-size="15" font-weight="700" fill="#1a2229">학습과 추론의 계산 차이</text>
 
-  <text x="40" y="40" font-size="20" font-weight="700" fill="#111">학습과 추론의 계산 차이</text>
+<text x="20" y="62" font-size="14" font-weight="700" fill="#1a2229">추론</text>
+<text x="20" y="80" font-size="12" fill="#1a2229" fill-opacity=".7">forward만, 낮은 정밀도</text>
+<rect x="160" y="44" width="92" height="40" rx="5" fill="#1a2229" fill-opacity=".08"/><text x="206" y="69" font-size="13" fill="#1a2229" text-anchor="middle">입력</text>
+<rect x="282" y="44" width="92" height="40" rx="5" fill="#1a2229" fill-opacity=".78"/><text x="328" y="69" font-size="13" fill="#fff" text-anchor="middle">층 1</text>
+<rect x="404" y="44" width="92" height="40" rx="5" fill="#1a2229" fill-opacity=".78"/><text x="450" y="69" font-size="13" fill="#fff" text-anchor="middle">층 2</text>
+<rect x="526" y="44" width="92" height="40" rx="5" fill="#1a2229" fill-opacity=".78"/><text x="572" y="69" font-size="13" fill="#fff" text-anchor="middle">층 N</text>
+<rect x="648" y="44" width="92" height="40" rx="5" fill="#1a2229" fill-opacity=".08"/><text x="694" y="69" font-size="13" fill="#1a2229" text-anchor="middle">출력</text>
+<g fill="none" stroke="#1a2229" stroke-width="1.5" marker-end="url(#ink)">
+<path d="M252 64 L278 64"/><path d="M374 64 L400 64"/><path d="M496 64 L522 64"/><path d="M618 64 L644 64"/>
+</g>
 
-  <!-- 추론 -->
-  <text x="40" y="84" font-size="16" font-weight="700" fill="#1d4ed8">추론</text>
-  <text x="40" y="106" font-size="13" fill="#555">forward만, 낮은 정밀도</text>
-  <g font-size="14" fill="#111" text-anchor="middle">
-    <rect x="200" y="66" width="100" height="48" rx="6" fill="#f3f4f6" stroke="#9ca3af"/><text x="250" y="95">입력</text>
-    <rect x="350" y="66" width="100" height="48" rx="6" fill="#dbeafe" stroke="#1d4ed8"/><text x="400" y="95">층 1</text>
-    <rect x="500" y="66" width="100" height="48" rx="6" fill="#dbeafe" stroke="#1d4ed8"/><text x="550" y="95">층 2</text>
-    <rect x="650" y="66" width="100" height="48" rx="6" fill="#dbeafe" stroke="#1d4ed8"/><text x="700" y="95">층 N</text>
-    <rect x="800" y="66" width="100" height="48" rx="6" fill="#f3f4f6" stroke="#9ca3af"/><text x="850" y="95">출력</text>
-  </g>
-  <g stroke="#444" stroke-width="1.5" marker-end="url(#a)">
-    <line x1="300" y1="90" x2="348" y2="90"/><line x1="450" y1="90" x2="498" y2="90"/>
-    <line x1="600" y1="90" x2="648" y2="90"/><line x1="750" y1="90" x2="798" y2="90"/>
-  </g>
+<text x="20" y="130" font-size="14" font-weight="700" fill="#1a2229">학습</text>
+<text x="20" y="148" font-size="12" fill="#1a2229" fill-opacity=".7">forward + backward</text>
+<text x="20" y="164" font-size="12" fill="#1a2229" fill-opacity=".7">주로 16bit 이상</text>
+<rect x="160" y="112" width="92" height="40" rx="5" fill="#1a2229" fill-opacity=".08"/><text x="206" y="137" font-size="13" fill="#1a2229" text-anchor="middle">입력</text>
+<rect x="282" y="112" width="92" height="40" rx="5" fill="#d24a1f"/><text x="328" y="137" font-size="13" fill="#fff" text-anchor="middle">층 1</text>
+<rect x="404" y="112" width="92" height="40" rx="5" fill="#d24a1f"/><text x="450" y="137" font-size="13" fill="#fff" text-anchor="middle">층 2</text>
+<rect x="526" y="112" width="92" height="40" rx="5" fill="#d24a1f"/><text x="572" y="137" font-size="13" fill="#fff" text-anchor="middle">층 N</text>
+<rect x="648" y="112" width="92" height="40" rx="5" fill="#1a2229" fill-opacity=".08"/><text x="694" y="137" font-size="13" fill="#1a2229" text-anchor="middle">오차</text>
+<g fill="none" stroke="#1a2229" stroke-width="1.5" marker-end="url(#ink)">
+<path d="M252 123 L278 123"/><path d="M374 123 L400 123"/><path d="M496 123 L522 123"/><path d="M618 123 L644 123"/>
+</g>
+<g fill="none" stroke="#d24a1f" stroke-width="1.5" marker-end="url(#acc)">
+<path d="M648 142 L622 142"/><path d="M526 142 L500 142"/><path d="M404 142 L378 142"/>
+</g>
+<text x="328" y="172" font-size="12" fill="#d24a1f" text-anchor="middle">중간값 보관</text>
+<text x="450" y="172" font-size="12" fill="#d24a1f" text-anchor="middle">중간값 보관</text>
+<text x="572" y="172" font-size="12" fill="#d24a1f" text-anchor="middle">중간값 보관</text>
+<text x="328" y="188" font-size="12" fill="#d24a1f" text-anchor="middle">가중치 수정</text>
+<text x="450" y="188" font-size="12" fill="#d24a1f" text-anchor="middle">가중치 수정</text>
+<text x="572" y="188" font-size="12" fill="#d24a1f" text-anchor="middle">가중치 수정</text>
 
-  <!-- 학습 -->
-  <text x="40" y="184" font-size="16" font-weight="700" fill="#c2410c">학습</text>
-  <text x="40" y="206" font-size="13" fill="#555">forward + backward</text>
-  <text x="40" y="224" font-size="13" fill="#555">주로 16bit 이상</text>
-  <g font-size="14" fill="#111" text-anchor="middle">
-    <rect x="200" y="166" width="100" height="48" rx="6" fill="#f3f4f6" stroke="#9ca3af"/><text x="250" y="195">입력</text>
-    <rect x="350" y="166" width="100" height="48" rx="6" fill="#ffedd5" stroke="#c2410c"/><text x="400" y="195">층 1</text>
-    <rect x="500" y="166" width="100" height="48" rx="6" fill="#ffedd5" stroke="#c2410c"/><text x="550" y="195">층 2</text>
-    <rect x="650" y="166" width="100" height="48" rx="6" fill="#ffedd5" stroke="#c2410c"/><text x="700" y="195">층 N</text>
-    <rect x="800" y="166" width="100" height="48" rx="6" fill="#f3f4f6" stroke="#9ca3af"/><text x="850" y="195">오차</text>
-  </g>
-  <g stroke="#444" stroke-width="1.5" marker-end="url(#a)">
-    <line x1="300" y1="180" x2="348" y2="180"/><line x1="450" y1="180" x2="498" y2="180"/>
-    <line x1="600" y1="180" x2="648" y2="180"/><line x1="750" y1="180" x2="798" y2="180"/>
-  </g>
-  <g stroke="#c2410c" stroke-width="1.5" marker-end="url(#b)">
-    <line x1="800" y1="202" x2="752" y2="202"/><line x1="650" y1="202" x2="602" y2="202"/>
-    <line x1="500" y1="202" x2="452" y2="202"/>
-  </g>
-  <g font-size="12" fill="#c2410c" text-anchor="middle">
-    <text x="400" y="236">중간값 보관</text><text x="550" y="236">중간값 보관</text><text x="700" y="236">중간값 보관</text>
-    <text x="400" y="254">가중치 수정</text><text x="550" y="254">가중치 수정</text><text x="700" y="254">가중치 수정</text>
-  </g>
+<line x1="20" y1="214" x2="740" y2="214" stroke="#1a2229" stroke-opacity=".16"/>
+<text x="20" y="246" font-size="15" font-weight="700" fill="#1a2229">NPU가 모델을 실행하기까지</text>
 
-  <line x1="40" y1="290" x2="920" y2="290" stroke="#e5e7eb"/>
+<rect x="20" y="262" width="158" height="96" rx="5" fill="#1a2229" fill-opacity=".08"/>
+<text x="99" y="288" font-size="14" font-weight="700" fill="#1a2229" text-anchor="middle">1. 학습</text>
+<text x="99" y="312" font-size="13" fill="#1a2229" fill-opacity=".78" text-anchor="middle">GPU에서</text>
+<text x="99" y="330" font-size="13" fill="#1a2229" fill-opacity=".78" text-anchor="middle">가중치가 정해짐</text>
 
-  <text x="40" y="330" font-size="20" font-weight="700" fill="#111">NPU가 모델을 실행하기까지</text>
-  <g font-size="14" fill="#111" text-anchor="middle">
-    <rect x="40" y="360" width="180" height="110" rx="8" fill="#f3f4f6" stroke="#9ca3af"/>
-    <text x="130" y="392" font-weight="700">1. 학습</text>
-    <text x="130" y="418" font-size="13" fill="#444">GPU에서</text>
-    <text x="130" y="438" font-size="13" fill="#444">가중치가 정해짐</text>
+<rect x="207" y="262" width="158" height="96" rx="5" fill="#d24a1f"/>
+<text x="286" y="288" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">2. compiler</text>
+<text x="286" y="312" font-size="13" fill="#fff" fill-opacity=".9" text-anchor="middle">quantization</text>
+<text x="286" y="330" font-size="13" fill="#fff" fill-opacity=".9" text-anchor="middle">계산 순서와</text>
+<text x="286" y="348" font-size="13" fill="#fff" fill-opacity=".9" text-anchor="middle">memory 배치 결정</text>
 
-    <rect x="270" y="360" width="180" height="110" rx="8" fill="#fef9c3" stroke="#a16207"/>
-    <text x="360" y="392" font-weight="700">2. compiler</text>
-    <text x="360" y="418" font-size="13" fill="#444">quantization</text>
-    <text x="360" y="438" font-size="13" fill="#444">계산 순서와</text>
-    <text x="360" y="456" font-size="13" fill="#444">memory 배치 결정</text>
+<rect x="394" y="262" width="158" height="96" rx="5" fill="none" stroke="#1a2229" stroke-opacity=".9" stroke-width="1.2"/>
+<text x="473" y="288" font-size="14" font-weight="700" fill="#1a2229" text-anchor="middle">3. NPU에 올림</text>
+<text x="473" y="312" font-size="13" fill="#1a2229" fill-opacity=".78" text-anchor="middle">가중치가</text>
+<text x="473" y="330" font-size="13" fill="#1a2229" fill-opacity=".78" text-anchor="middle">칩 memory에 놓임</text>
 
-    <rect x="500" y="360" width="180" height="110" rx="8" fill="#dbeafe" stroke="#1d4ed8"/>
-    <text x="590" y="392" font-weight="700">3. NPU에 올림</text>
-    <text x="590" y="418" font-size="13" fill="#444">가중치가</text>
-    <text x="590" y="438" font-size="13" fill="#444">칩 memory에 놓임</text>
+<rect x="581" y="262" width="159" height="96" rx="5" fill="#1a2229" fill-opacity=".78"/>
+<text x="660" y="288" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">4. 실행</text>
+<text x="660" y="312" font-size="13" fill="#fff" fill-opacity=".85" text-anchor="middle">정해진 순서대로</text>
+<text x="660" y="330" font-size="13" fill="#fff" fill-opacity=".85" text-anchor="middle">forward만 반복</text>
 
-    <rect x="730" y="360" width="190" height="110" rx="8" fill="#dbeafe" stroke="#1d4ed8"/>
-    <text x="825" y="392" font-weight="700">4. 실행</text>
-    <text x="825" y="418" font-size="13" fill="#444">정해진 순서대로</text>
-    <text x="825" y="438" font-size="13" fill="#444">forward만 반복</text>
-  </g>
-  <g stroke="#444" stroke-width="1.5" marker-end="url(#a)">
-    <line x1="220" y1="415" x2="268" y2="415"/><line x1="450" y1="415" x2="498" y2="415"/><line x1="680" y1="415" x2="728" y2="415"/>
-  </g>
-  <text x="40" y="510" font-size="13" fill="#555">1~3은 모델마다 한 번, 4는 요청마다(LLM은 token마다). compiler가 모르는 연산이 모델에 있으면 그 부분은 CPU로 넘어간다.</text>
+<g fill="none" stroke="#1a2229" stroke-width="1.5" marker-end="url(#ink)">
+<path d="M180 310 L203 310"/><path d="M367 310 L390 310"/><path d="M554 310 L577 310"/>
+</g>
+<line x1="20" y1="374" x2="740" y2="374" stroke="#1a2229" stroke-opacity=".16"/>
+<text x="20" y="394" font-size="12" fill="#1a2229" fill-opacity=".6">1~3은 모델마다 한 번, 4는 요청마다(LLM은 token마다).</text>
+<text x="20" y="412" font-size="12" fill="#1a2229" fill-opacity=".6">compiler가 모르는 연산이 모델에 있으면 그 부분은 CPU로 넘어간다.</text>
 </svg>
